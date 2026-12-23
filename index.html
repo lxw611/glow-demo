@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Glow Agent × 灵感广场 × 资产库 × 账号档案 · 可点击 Demo v0.7。演示数据、预置 AI 结果，不接真实模型。" />
+  <meta name="description" content="Glow Agent × 灵感广场 × 资产库 × 账号档案 · 可点击 Demo v0.8。演示数据、预置 AI 结果，不接真实模型。" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta property="og:title" content="Glow Agent × 灵感广场 × 资产库 Demo v0.7" />
+  <meta property="og:title" content="Glow Agent × 灵感广场 × 资产库 Demo v0.8" />
   <meta property="og:description" content="从灵感广场选风格、从对话/爆款视频创建技能，再用产品与账号上下文交给 Agent 生成脚本。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lxw611.github.io/glow-demo/og-image.png" />
-  <title>Glow · Agent × 灵感广场 × 资产库 × 账号档案 Demo v0.7</title>
+  <title>Glow · Agent × 灵感广场 × 资产库 × 账号档案 Demo v0.8</title>
   <style>
 :root {
   --bg: #f4f6fa;
@@ -1222,6 +1222,42 @@ p { margin-bottom: 0; }
 .skill-account-note b { color: #e9eef6; font-weight: 650; }
 .skill-account-note .mode-badge { font-size: 8px; padding: 3px 5px; }
 
+/* v0.8 Agent 首页输入 → 创作对话页 / 顶端模式切换 */
+.agent-composer > .agent-mode-switch { margin: -2px 0 12px; align-self: flex-start; }
+.agent-identity { color: #8a97aa; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; margin-right: 2px; }
+.agent-chat-page { max-width: 1120px; margin: 0 auto; }
+.agent-chat-topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 4px 0 10px; }
+.agent-chat-top-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.agent-chat-title { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: #26364a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.agent-chat-title .icon { width: 15px; height: 15px; color: #6f7cf1; }
+.agent-chat-top-actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.agent-chat-mode-row { display: flex; justify-content: center; margin: 0 0 12px; }
+.agent-chat-mode-row .agent-mode-switch { margin-top: 0; }
+.agent-chat-shell { max-width: 1040px; margin: 0 auto; }
+.agent-chat-thread { min-height: 300px; height: calc(100vh - 460px); max-height: 660px; }
+.chat-assistant-body { min-width: 0; max-width: 86%; }
+.chat-msg.assistant .chat-assistant-body .chat-bubble { max-width: none; }
+.chat-steps { display: flex; flex-direction: column; gap: 4px; margin: 0 0 7px; }
+.chat-step { display: flex; align-items: center; gap: 5px; color: #99a4b4; font-size: 9px; line-height: 1.45; }
+.chat-step-icon { width: 12px; height: 12px; display: inline-flex; align-items: center; justify-content: center; color: #a2adbd; }
+.chat-step-icon .icon { width: 11px; height: 11px; }
+.chat-step-detail { color: #b4bdc9; font-size: 8.5px; margin-left: 4px; }
+.chat-thinking { display: flex; align-items: center; gap: 7px; color: #8d99aa; font-size: 10px; padding: 6px 2px 0 35px; }
+.chat-thinking .spinner { width: 12px; height: 12px; border-width: 1.5px; }
+.agent-chat-page .agent-footnote { margin-top: 10px; }
+@media (max-width: 700px) {
+  .agent-chat-topbar { align-items: flex-start; flex-direction: column; }
+  .agent-chat-top-actions { align-self: flex-end; }
+  .agent-chat-title { white-space: normal; }
+}
+.chat-skill-card { border: 1px solid #e1e8f2; border-radius: 12px; padding: 12px; background: #fbfdff; }
+.chat-skill-name-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.chat-skill-name { flex: 1; border: 1px solid #e2e9f3; border-radius: 8px; background: #fff; padding: 8px 9px; font-family: inherit; font-size: 13px; font-weight: 650; color: #2b3b50; outline: 0; }
+.chat-skill-name:focus, .chat-skill-desc:focus { border-color: #9eb5e8; box-shadow: 0 0 0 3px rgba(111,124,241,.08); }
+.chat-skill-count { color: #a4afbe; font-size: 9px; flex: 0 0 auto; }
+.chat-skill-desc { width: 100%; min-height: 130px; resize: vertical; border: 1px solid #e2e9f3; border-radius: 8px; background: #fff; padding: 9px 10px; font-family: inherit; font-size: 11px; line-height: 1.6; color: #40506a; outline: 0; }
+.chat-skill-desc-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+
 </style>
 </head>
 <body>
@@ -1308,6 +1344,7 @@ p { margin-bottom: 0; }
         <section id="view-accounts" class="view" hidden></section>
         <section id="view-account" class="view" hidden></section>
         <section id="view-script" class="view" hidden></section>
+        <section id="view-agent-chat" class="view" hidden></section>
         <section id="view-humans" class="view" hidden></section>
         <section id="view-brand" class="view" hidden></section>
         <section id="view-create" class="view" hidden></section>
@@ -2107,6 +2144,8 @@ const state = {
   chatBusy: false,
   chatLive: false,
   chatHealthChecked: false,
+  chatTitle: '创作对话',
+  chatAutoRespond: false,
   skillUpload: null,
   skillSaveReturn: 'script',
   newAccount: null, newRequirement: null, agentAccountRegion: '全部',
@@ -2178,7 +2217,7 @@ function currentViewEl(view) {
 }
 
 function showView(view) {
-  ['products', 'sku', 'humans', 'brand', 'create', 'accounts', 'account', 'script'].forEach(v => {
+  ['products', 'sku', 'humans', 'brand', 'create', 'agent-chat', 'accounts', 'account', 'script'].forEach(v => {
     const el = currentViewEl(v);
     if (el) el.hidden = v !== view;
   });
@@ -2192,7 +2231,7 @@ function navTo(view) {
 }
 
 function setNavActive(view) {
-  const active = view === 'sku' ? 'products' : (view === 'account' ? 'accounts' : (view === 'script' ? 'create' : view));
+  const active = view === 'sku' ? 'products' : (view === 'account' ? 'accounts' : (view === 'script' || view === 'agent-chat' ? 'create' : view));
   $$('.nav-item[data-nav]').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === active));
 }
 
@@ -2206,6 +2245,7 @@ function setCrumb(view, product) {
   else if (view === 'accounts') { root.textContent = '账号档案'; leaf.textContent = '账号库'; }
   else if (view === 'account') { root.textContent = '账号档案'; leaf.textContent = product ? product.nameZh : '账号'; }
   else if (view === 'script') { root.textContent = '创作'; leaf.textContent = '脚本与生成计划'; }
+  else if (view === 'agent-chat') { root.textContent = '创作'; leaf.textContent = '创作对话'; }
   else { root.textContent = '创作'; leaf.textContent = 'Agent'; }
 }
 
@@ -2239,10 +2279,12 @@ function route() {
     state.accountId = a.id;
   }
   else if (parts[0] === 'script') view = 'script';
+  else if (parts[0] === 'agent-chat') { view = 'agent-chat'; state.agentMode = 'create'; }
   else if (parts[0] === 'brand') view = 'brand';
   else if (parts[0] === 'create') view = 'create';
   else view = 'products';
   showView(view);
+  window.scrollTo(0, 0);
   setNavActive(view);
   if (view !== 'account' && state.accountEditing) { state.accountEditing = false; state.accountDraft = null; }
   const p = view === 'sku' ? getProduct(state.currentSku) : (view === 'account' && state.accountId ? getAccount(state.accountId) : null);
@@ -2254,6 +2296,7 @@ function route() {
   if (view === 'accounts') renderAccounts();
   if (view === 'account') renderAccountProfile();
   if (view === 'script') renderScriptPage();
+  if (view === 'agent-chat') renderAgentChat();
   if (view === 'create') renderAgent();
 }
 
@@ -2888,7 +2931,7 @@ function handleAction(action, el) {
   }
   if (action === 'close-agent-assets') {
     closeModal();
-    if (state.view === 'create') renderAgent();
+    if (state.view === 'create' || state.view === 'agent-chat') renderAgent();
     return;
   }
   if (action === 'remove-agent-product') {
@@ -2903,7 +2946,16 @@ function handleAction(action, el) {
     state.creation.accountId = null;
     renderAgent(); return;
   }
-  if (action === 'agent-mode') { state.agentMode = el.dataset.mode === 'batch' ? 'batch' : 'create'; renderAgent(); return; }
+  if (action === 'agent-mode') {
+    const mode = el.dataset.mode === 'batch' ? 'batch' : 'create';
+    state.agentMode = mode;
+    if (state.view === 'agent-chat') { if (mode === 'batch') location.hash = 'create'; else renderAgentChat(); }
+    else renderAgent();
+    return;
+  }
+  if (action === 'agent-chat-start') { agentChatStart(); return; }
+  if (action === 'open-chat-skill') { openChatSkillModal(); return; }
+  if (action === 'confirm-chat-skill') { confirmChatSkill(); return; }
   if (action === 'agent-chat-send') { agentChatSend(); return; }
   if (action === 'agent-chat-clear') { state.chatMessages = []; state.chatBusy = false; state.chatInput = ''; renderAgentChat(); return; }
   if (action === 'agent-chat-suggestion') {
@@ -3928,6 +3980,7 @@ function agentSummaryHtml(p, ref, a, skill) {
 
 function renderBatchAgent() {
   const view = currentViewEl('create');
+  const isBatch = state.agentMode === 'batch';
   const p = state.creation.productId ? getProduct(state.creation.productId) : null;
   let ref = p ? getRef(p, state.creation.refSetId) : null;
   if (p && !ref && p.refSets.length) {
@@ -3950,12 +4003,12 @@ function renderBatchAgent() {
       <div class="agent-hero">
         <div class="agent-kicker"><span class="dotmark"></span> GLOW AGENT · 当前角色 ${esc(state.role)}</div>
         <h1>让产品内容，有据可依。</h1>
-        <p>描述你要做的视频，从左下角打开灵感广场选风格、引用产品资产和账号档案；数字人会在脚本生成后自动匹配。</p>
-        ${agentModeSwitch()}
+        <p>${isBatch ? '批量生成模式：先配置产品、账号、风格等结构化条件，再生成脚本与计划。' : '创作模式：先在首页输入灵感，发送后进入 Agent 对话；产品、账号、风格都可以后补。'}</p>
       </div>
       <div class="agent-composer">
+        ${agentModeSwitch()}
         <div class="agent-selected">${chips}${emptyHint}</div>
-        <textarea id="agentPrompt" class="agent-textarea" placeholder="描述你想制作的视频，例如：为 OpenPods 做一条 15 秒产品卖点视频">${esc(state.agentPrompt)}</textarea>
+        <textarea id="agentPrompt" class="agent-textarea" placeholder="${isBatch ? '描述批量需求，例如：为 OpenPods 做 3 条不同账号的卖点视频' : '描述你的灵感，支持引用产品、账号与风格技能；发送后进入 Agent 对话'}">${esc(state.agentPrompt)}</textarea>
         <div class="agent-toolbar">
           <div class="agent-tools">
             <button class="agent-icon-btn admin-only" data-action="open-add-menu" title="添加产品 / 账号">+</button>
@@ -3964,14 +4017,15 @@ function renderBatchAgent() {
             <span class="agent-tool-hint">风格 / 灵感 / 资产</span>
           </div>
           <div class="agent-send">
+            <span class="agent-identity">∞ Glow Agent</span>
             <select class="agent-mode" aria-label="执行方式"><option>标准 · 先脚本后视频</option><option>快速 · 直接执行</option></select>
-            <button class="agent-send-btn" data-action="agent-generate" title="生成脚本">${icon('arrow-right')}</button>
+            <button class="agent-send-btn" data-action="${isBatch ? 'agent-generate' : 'agent-chat-start'}" title="${isBatch ? '生成脚本' : '发送并进入对话'}">${icon('arrow-right')}</button>
           </div>
         </div>
       </div>
-      <div class="agent-summary">${summary ? `${summary}<span class="agent-summary-note">${icon('sparkle')} 数字人：脚本生成后自动匹配</span>` : '<span>引用产品资产和账号档案后，生成脚本会直接带上它们。</span>'}</div>
+      <div class="agent-summary">${summary ? `${summary}<span class="agent-summary-note">${icon('sparkle')} 数字人：脚本生成后自动匹配</span>` : '<span>不上传、不选数字人；脚本生成后按账号地区 / 语言自动匹配。</span>'}</div>
       <div class="agent-suggestions">${suggestions.map(text => `<button class="agent-suggestion" data-action="agent-suggestion" data-prompt="${esc(text)}">${esc(text)}</button>`).join('')}</div>
-      <div class="agent-footnote">GLOW AGENT · <b>产品资产 × 账号档案</b> · 脚本后自动匹配数字人 / 场景物品 · 本演示不接真实视频生成</div>
+      <div class="agent-footnote">GLOW AGENT · <b>${isBatch ? '批量生成模式' : '创作模式'}</b> · ${isBatch ? '结构化条件' : '首页发送后进入对话'} · 本演示不接真实视频生成</div>
     </div>
   `;
   const ta = document.getElementById('agentPrompt');
@@ -3983,21 +4037,21 @@ function agentModeSwitch() {
   const mode = state.agentMode === 'batch' ? 'batch' : 'create';
   return `<div class="agent-mode-switch" role="tablist" aria-label="Agent 模式">
     <button class="agent-mode-tab ${mode === 'create' ? 'active' : ''}" data-action="agent-mode" data-mode="create">${icon('sparkle')} 创作模式 <span>对话 · 不强选资产</span></button>
-    <button class="agent-mode-tab ${mode === 'batch' ? 'active' : ''}" data-action="agent-mode" data-mode="batch">${icon('layers')} 批量模式 <span>结构化 · 按批量要求配置</span></button>
+    <button class="agent-mode-tab ${mode === 'batch' ? 'active' : ''}" data-action="agent-mode" data-mode="batch">${icon('layers')} 批量生成模式 <span>结构化 · 按批量要求配置</span></button>
   </div>`;
 }
 
 function renderAgent() {
-  if (state.agentMode === 'batch') return renderBatchAgent();
-  renderAgentChat();
+  if (state.view === 'agent-chat') return renderAgentChat();
+  renderBatchAgent();
 }
 
 function renderAgentChat() {
-  const view = currentViewEl('create');
+  const view = currentViewEl('agent-chat'); if (!view) return;
   if (window.__GLOW_AGENT_BRIDGE__ && !state.chatHealthChecked) {
     state.chatHealthChecked = true;
     fetch(window.__GLOW_AGENT_BRIDGE__ + '/health').then(r => r.json()).then(d => {
-      if (d && d.ok) { state.chatLive = true; if (state.view === 'create' && state.agentMode !== 'batch') renderAgentChat(); }
+      if (d && d.ok) { state.chatLive = true; if (state.view === 'agent-chat' && state.agentMode !== 'batch') renderAgentChat(); }
     }).catch(() => {});
   }
   const p = state.creation.productId ? getProduct(state.creation.productId) : null;
@@ -4012,56 +4066,72 @@ function renderAgentChat() {
   ].filter(Boolean).join('');
   const messages = (state.chatMessages || []).map(m => {
     if (m.role === 'user') return `<div class="chat-msg user"><div class="chat-bubble">${esc(m.text)}</div></div>`;
-    const tools = (m.tools || []).map(t => `<div class="chat-tool"><span class="chat-tool-dot"></span><b>${esc(t.label)}</b><span>${esc(t.detail || '')}</span></div>`).join('');
-    return `<div class="chat-msg assistant"><div class="chat-avatar">${icon('sparkle')}</div><div class="chat-bubble"><div class="chat-tool-list">${tools}</div><div class="chat-text">${esc(m.text)}</div></div></div>`;
+    const tools = (m.tools || []).map(t => `<div class="chat-step"><span class="chat-step-icon">${icon('check')}</span><span>已执行 ${esc(t.label)}</span>${t.detail ? `<span class="chat-step-detail">${esc(t.detail)}</span>` : ''}</div>`).join('');
+    return `<div class="chat-msg assistant"><div class="chat-avatar">${icon('sparkle')}</div><div class="chat-assistant-body">${tools ? `<div class="chat-steps">${tools}</div>` : ''}<div class="chat-bubble">${esc(m.text)}</div></div></div>`;
   }).join('');
   const empty = !(state.chatMessages || []).length;
+  const busy = state.chatBusy;
   view.innerHTML = `
-    <div class="agent-page agent-chat-page">
-      <div class="agent-hero">
-        <div class="agent-kicker"><span class="dotmark"></span> GLOW AGENT · 当前角色 ${esc(state.role)}</div>
-        <h1>让产品内容，有据可依。</h1>
-        <p>创作模式直接对话：不必先选好所有资产；需要时把产品、账号、风格作为上下文带进来。</p>
-        ${agentModeSwitch()}
+    <div class="agent-chat-page">
+      <div class="agent-chat-topbar">
+        <div class="agent-chat-top-left"><button class="account-back" data-nav="create">${icon('arrow-left')} 返回首页</button><div class="agent-chat-title">${icon('sparkle')} ${esc(state.chatTitle || '创作对话')}</div></div>
+        <div class="agent-chat-top-actions"><button class="btn btn-small" data-action="open-chat-skill">${icon('sparkle')} 保存为技能</button></div>
       </div>
+      <div class="agent-chat-mode-row">${agentModeSwitch()}</div>
       <div class="agent-chat-shell">
         <div class="agent-chat-head">
-          <div><b>${icon('sparkle')} 创作对话</b><span>${state.chatBusy ? 'Agent 正在思考…' : (state.chatLive ? 'AIGC Agent 已连接 · 只转发对话能力' : 'AIGC Agent 对话能力 · 当前为演示对话')}</span></div>
+          <div><b>${icon('sparkle')} ${esc(state.chatTitle || '创作对话')}</b><span>${busy ? 'Glow Agent 正在思考…' : (state.chatLive ? 'AIGC Agent 已连接 · 只转发对话能力' : 'AIGC Agent 对话能力 · 当前为演示对话')}</span></div>
           <div class="agent-chat-head-actions"><button class="btn btn-small" data-action="open-skill-gallery">${icon('sparkle')} 灵感广场</button><button class="btn btn-small" data-action="open-agent-assets">${icon('box')} 资产库 ${(p ? 1 : 0) + (a ? 1 : 0)}</button><button class="btn btn-small" data-action="agent-chat-clear">清空</button></div>
         </div>
         <div class="agent-chat-context"><span class="context-label">对话上下文（选填）</span>${chips || '<span class="agent-empty">还没有引用资产：可以直接描述想法，或添加产品/账号</span>'}</div>
         <div class="agent-chat-thread" id="agentChatThread">
-          ${empty ? `<div class="chat-welcome"><div class="chat-welcome-icon">${icon('sparkle')}</div><h2>继续说你想做什么</h2><p>你不需要先把产品、账号、风格全部选好。直接描述想法，Agent 会在对话里继续确认；需要拍板时才停下来问你。</p><div class="chat-welcome-tags"><span>${icon('clock')} 对话式</span><span>${icon('box')} 资产可后补</span><span>${icon('sparkle')} 工具卡 / 人审</span></div></div>` : `<div class="chat-message-list">${messages}</div>`}
+          ${empty ? `<div class="chat-welcome"><div class="chat-welcome-icon">${icon('sparkle')}</div><h2>继续说你想做什么</h2><p>Agent 会在对话里继续确认；需要拍板时才停下来问你。</p><div class="chat-welcome-tags"><span>${icon('clock')} 对话式</span><span>${icon('box')} 资产可后补</span><span>${icon('sparkle')} 工具卡 / 人审</span></div></div>` : `<div class="chat-message-list">${messages}${busy ? `<div class="chat-thinking"><span class="spinner"></span> Glow Agent 努力生成中…</div>` : ''}</div>`}
         </div>
         <div class="agent-chat-composer">
-          <textarea id="agentChatInput" class="agent-chat-input" placeholder="直接说你想做什么，例如：为 OpenPods 做一条尼日利亚剧情短视频，但不用先帮我选完所有账号资产">${esc(state.chatInput || '')}</textarea>
-          <div class="agent-chat-composer-foot"><div class="agent-chat-composer-hint">${icon('info')} ${state.chatLive ? 'AIGC Agent 已连接：只接入对话/工具事件，不带作品墙、资产和成本页。' : '当前为静态演示对话；本机启动 bridge 后切真实 AIGC Agent。'}</div><button class="agent-chat-send" data-action="agent-chat-send" ${state.chatBusy ? 'disabled' : ''}>${state.chatBusy ? '思考中…' : '发送'} ${state.chatBusy ? '' : icon('arrow-right')}</button></div>
+          <textarea id="agentChatInput" class="agent-chat-input" placeholder="${busy ? 'Glow Agent 努力生成中…' : '继续描述你的想法，或补充产品 / 账号 / 风格'}">${esc(state.chatInput || '')}</textarea>
+          <div class="agent-chat-composer-foot"><div class="agent-chat-composer-hint">${icon('info')} ${state.chatLive ? 'AIGC Agent 已连接：只接入对话/工具事件，不带作品墙、资产和成本页。' : '当前为静态演示对话；本机启动 bridge 后切真实 AIGC Agent。'}</div><button class="agent-chat-send" data-action="agent-chat-send" ${busy ? 'disabled' : ''}>${busy ? '生成中…' : '发送'} ${busy ? '' : icon('arrow-right')}</button></div>
         </div>
       </div>
-      <div class="agent-suggestions">${['先聊创意，再补资产', '用这个账号的口吻写脚本', '先给我 2 个脚本方向'].map(text => `<button class="agent-suggestion" data-action="agent-chat-suggestion" data-prompt="${esc(text)}">${esc(text)}</button>`).join('')}</div>
       <div class="agent-footnote">GLOW AGENT · <b>创作模式</b> · 对话上下文可选 · 真实 Agent 接入走 chat-only bridge · 本演示不接真实视频生成</div>
     </div>`;
   const ta = document.getElementById('agentChatInput');
   if (ta) {
     ta.addEventListener('input', e => { state.chatInput = e.target.value; });
-    ta.focus();
+    if (!busy) ta.focus({ preventScroll: true });
   }
   const thread = document.getElementById('agentChatThread');
   if (thread) thread.scrollTop = thread.scrollHeight;
   applyRole();
+  if (state.chatAutoRespond) { state.chatAutoRespond = false; agentChatRespond(); }
+}
+
+function agentChatStart() {
+  const text = (state.agentPrompt || '').trim();
+  if (!text) return toast('先在首页描述你的灵感');
+  state.agentMode = 'create';
+  state.chatMessages = [{ role: 'user', text }];
+  state.chatTitle = text.replace(/\s+/g, ' ').slice(0, 30) || '创作对话';
+  state.chatInput = ''; state.agentPrompt = '';
+  state.chatBusy = true; state.chatAutoRespond = true;
+  if (location.hash === '#agent-chat') renderAgentChat(); else location.hash = 'agent-chat';
 }
 
 function agentChatSend() {
   if (state.chatBusy) return;
   const text = (state.chatInput || '').trim();
   if (!text) return toast('先输入一句你想做什么');
-  const p = state.creation.productId ? getProduct(state.creation.productId) : null;
-  const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
-  const skill = getSkill(state.agentSkillId);
   state.chatMessages.push({ role: 'user', text });
   state.chatInput = ''; state.chatBusy = true;
   renderAgentChat();
-  const ctx = { text,
+  agentChatRespond();
+}
+
+function agentChatRespond() {
+  const p = state.creation.productId ? getProduct(state.creation.productId) : null;
+  const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
+  const skill = getSkill(state.agentSkillId);
+  const lastUser = [...(state.chatMessages || [])].reverse().find(m => m.role === 'user');
+  const ctx = { text: lastUser ? lastUser.text : '',
     product: p ? { name: p.name, sellingPoints: p.sellingPoints || '', category: p.category || '' } : null,
     account: a ? { name: a.nameZh, region: a.region, positioningTitle: a.positioningTitle || '', positioning: a.positioning || '', contentMode: getContentMode(a.contentMode).label, storyWorld: a.storyWorld ? { title: a.storyWorld.title, season: a.storyWorld.season, nextEpisode: a.storyWorld.nextEpisode, currentArc: a.storyWorld.currentArc, forbidden: a.storyWorld.forbidden || [] } : null } : null,
     skill: skill ? skill.name : null };
@@ -4091,6 +4161,38 @@ function agentChatSend() {
   go();
 }
 
+function openChatSkillModal() {
+  const msgs = (state.chatMessages || []).filter(m => m.role === 'assistant');
+  if (!msgs.length) return toast('先等 Agent 回复一轮，再保存为技能');
+  const last = msgs[msgs.length - 1];
+  const name = state.chatTitle && state.chatTitle !== '创作对话' ? state.chatTitle : 'Agent 对话技能';
+  const desc = String(last.text || '').replace(/\s+/g, ' ').trim().slice(0, 200) || '从 Agent 对话中提取的可复用创作方法。';
+  openModal(`<div class="modal-head"><div><h2>保存为技能</h2><p>从当前创作对话提取；名称和说明可以继续编辑。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body"><div class="chat-skill-card">
+      <div class="chat-skill-name-row"><input id="chatSkillName" class="chat-skill-name" value="${esc(name)}" maxlength="30" /><span id="chatSkillNameCount" class="chat-skill-count">${name.length}/30</span></div>
+      <textarea id="chatSkillDesc" class="chat-skill-desc" maxlength="200" placeholder="说明这个技能可以复用什么">${esc(desc)}</textarea>
+      <div class="chat-skill-desc-row"><span class="small muted">说明将作为技能在灵感广场展示</span><span id="chatSkillDescCount" class="chat-skill-count">${desc.length}/200</span></div>
+    </div></div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">取消</button><button class="btn btn-primary" data-action="confirm-chat-skill">${icon('check')} 保存</button></div>`, 'narrow');
+  const nameEl = document.getElementById('chatSkillName'); const descEl = document.getElementById('chatSkillDesc');
+  if (nameEl) nameEl.addEventListener('input', () => { const c = document.getElementById('chatSkillNameCount'); if (c) c.textContent = `${nameEl.value.length}/30`; });
+  if (descEl) descEl.addEventListener('input', () => { const c = document.getElementById('chatSkillDescCount'); if (c) c.textContent = `${descEl.value.length}/200`; });
+}
+function confirmChatSkill() {
+  const nameEl = document.getElementById('chatSkillName'); const descEl = document.getElementById('chatSkillDesc');
+  const name = ((nameEl && nameEl.value) || '').trim();
+  if (!name) return toast('先给技能起个名字');
+  const desc = ((descEl && descEl.value) || '').trim() || '从 Agent 对话中提取的可复用创作方法。';
+  const p = state.creation.productId ? getProduct(state.creation.productId) : null;
+  const style = getSkill(state.agentSkillId);
+  CUSTOM_SKILLS.unshift({
+    id: 'custom_chat_' + Date.now(), name, image: p ? p.image : (style ? style.image : null),
+    origin: 'agent', source: '当前 Agent 对话', desc,
+    tags: [style ? style.name : '通用', '对话任务'], shots: state.script ? state.script.shots : [],
+    replaceable: ['产品', '账号', '数字人', '字幕', 'CTA'], createdAt: '刚刚'
+  });
+  closeModal(); toast('已保存到灵感广场：' + name);
+}
 
 function openAgentAssets(tab = 'products') {
   state.agentPanelTab = tab || 'products';
