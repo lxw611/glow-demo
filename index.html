@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Glow Agent × 灵感广场 × 资产库 × 账号档案 · 可点击 Demo v0.6。演示数据、预置 AI 结果，不接真实模型。" />
+  <meta name="description" content="Glow Agent × 灵感广场 × 资产库 × 账号档案 · 可点击 Demo v0.7。演示数据、预置 AI 结果，不接真实模型。" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta property="og:title" content="Glow Agent × 灵感广场 × 资产库 Demo v0.6" />
+  <meta property="og:title" content="Glow Agent × 灵感广场 × 资产库 Demo v0.7" />
   <meta property="og:description" content="从灵感广场选风格、从对话/爆款视频创建技能，再用产品与账号上下文交给 Agent 生成脚本。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lxw611.github.io/glow-demo/og-image.png" />
-  <title>Glow · Agent × 灵感广场 × 资产库 × 账号档案 Demo v0.6</title>
+  <title>Glow · Agent × 灵感广场 × 资产库 × 账号档案 Demo v0.7</title>
   <style>
 :root {
   --bg: #f4f6fa;
@@ -1062,6 +1062,166 @@ p { margin-bottom: 0; }
   .skill-analysis-grid { grid-template-columns: 1fr; }
 }
 
+/* 账号定位 / 制作模式 / 剧情世界观 */
+.mode-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; padding: 4px 7px; font-size: 9px; font-weight: 700; line-height: 1.2; white-space: nowrap; background: #eef3ff; color: #315bd8; }
+.mode-badge.mode-official_product { background: #eaf4ff; color: #1f62c4; }
+.mode-badge.mode-storyworld { background: #f0eaff; color: #6b3fd6; }
+.mode-badge.mode-lifestyle { background: #e9f8ef; color: #14784a; }
+.mode-badge.mode-review { background: #fff1e8; color: #b45b18; }
+.mode-badge.mode-guide_kos { background: #e7f8f5; color: #0d7f70; }
+.mode-badge.mode-entertainment { background: #ffeef6; color: #b9417b; }
+.mode-badge.mode-behind_the_scenes { background: #f4f1e8; color: #7c6228; }
+.mode-badge.mode-ugc_community, .mode-badge.mode-founder, .mode-badge.mode-support, .mode-badge.mode-tutorial, .mode-badge.mode-news, .mode-badge.mode-partner, .mode-badge.mode-brand_ip { background: #f1f4f8; color: #5c6c82; }
+.ac-mode { margin-top: 5px; }
+.account-card .ac-mode .mode-badge { padding: 3px 6px; font-size: 8.5px; }
+.account-positioning-banner { margin: 12px 0 16px; padding: 18px 20px; border-radius: 16px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.9fr); gap: 18px; background: linear-gradient(120deg, #f4f7ff 0%, #fbfcff 55%, #fff8f2 100%); border: 1px solid #e5ecf7; }
+.account-positioning-banner.mode-storyworld { background: linear-gradient(120deg, #17152d 0%, #2e2557 55%, #4a3b8a 100%); border-color: #3d3268; color: #f3efff; }
+.account-positioning-banner.mode-storyworld p, .account-positioning-banner.mode-storyworld .pos-kicker { color: #c7bce9; }
+.account-positioning-banner.mode-storyworld .pos-tags span { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.18); color: #ede7ff; }
+.account-positioning-banner.mode-storyworld .pos-title-line h2 { color: #fff; }
+.account-positioning-banner.mode-storyworld .pos-side-label { color: #bcb0df; }
+.account-positioning-banner.mode-storyworld .pos-banner-side { border-left-color: rgba(255,255,255,.14); }
+.pos-kicker { display: flex; align-items: center; gap: 5px; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; color: #7687a4; margin-bottom: 9px; text-transform: uppercase; }
+.pos-kicker .icon { width: 12px; height: 12px; }
+.pos-title-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 7px; }
+.pos-title-line h2 { margin: 0; font-size: 18px; letter-spacing: -.025em; }
+.pos-banner-main p { margin: 0; color: #56667d; font-size: 11px; line-height: 1.65; max-width: 700px; }
+.pos-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+.pos-tags span { display: inline-flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #e2e9f4; border-radius: 6px; padding: 4px 6px; font-size: 9px; color: #64738a; }
+.pos-tags .icon { width: 11px; height: 11px; }
+.pos-banner-side { border-left: 1px solid #e6edf8; padding-left: 16px; display: flex; flex-direction: column; gap: 9px; }
+.pos-side-block { min-width: 0; }
+.pos-side-label { color: #92a0b3; font-size: 8.5px; font-weight: 600; margin-bottom: 4px; }
+.pos-role { font-size: 10.5px; color: #46566e; font-weight: 650; }
+.pos-style-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.pos-style-tags span { background: #f2f6fc; border: 1px solid #e2e9f4; border-radius: 5px; padding: 3px 5px; color: #68778d; font-size: 8.5px; }
+.pos-story-mini { display: flex; align-items: center; gap: 6px; color: #d2c8ef; font-size: 9px; }
+.pos-story-mini b { color: #fff; font-weight: 650; }
+.content-mix-bar { display: flex; height: 7px; border-radius: 99px; overflow: hidden; background: #e9eef5; }
+.content-mix-seg { height: 100%; }
+.content-mix-seg.mode-official_product { background: #4b8ef0; }
+.content-mix-seg.mode-storyworld { background: #8c67e8; }
+.content-mix-seg.mode-lifestyle { background: #35b678; }
+.content-mix-seg.mode-review { background: #e58942; }
+.content-mix-seg.mode-guide_kos { background: #23b3a1; }
+.content-mix-seg.mode-entertainment { background: #df6da4; }
+.content-mix-seg.mode-other, .content-mix-seg.mode-news, .content-mix-seg.mode-support, .content-mix-seg.mode-founder, .content-mix-seg.mode-partner, .content-mix-seg.mode-brand_ip { background: #9aa8ba; }
+.content-mix-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
+.content-mix-legend span { display: inline-flex; align-items: center; gap: 3px; color: #7c8a9d; font-size: 8.5px; }
+.mix-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.mix-dot.mode-official_product { background: #4b8ef0; } .mix-dot.mode-storyworld { background: #8c67e8; } .mix-dot.mode-lifestyle { background: #35b678; } .mix-dot.mode-review { background: #e58942; } .mix-dot.mode-guide_kos { background: #23b3a1; } .mix-dot.mode-entertainment { background: #df6da4; } .mix-dot.mode-other, .mix-dot.mode-news, .mix-dot.mode-support, .mix-dot.mode-founder, .mix-dot.mode-partner, .mix-dot.mode-brand_ip { background: #9aa8ba; }
+.positioning-detail-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 0.9fr); gap: 18px; }
+.positioning-detail-main { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pos-detail { background: #fbfcfe; border: 1px solid #e7edf6; border-radius: 9px; padding: 9px 10px; }
+.pos-detail .k { color: #97a4b6; font-size: 8.5px; margin-bottom: 3px; }
+.pos-detail .v { color: #485971; font-size: 10.5px; line-height: 1.5; }
+.positioning-detail-side { display: flex; flex-direction: column; gap: 12px; }
+.positioning-linkage { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 13px; border-top: 1px solid var(--line-2); padding-top: 11px; }
+.positioning-linkage span { display: inline-flex; align-items: center; gap: 4px; background: #f7faff; border: 1px solid #e3ebf6; border-radius: 6px; padding: 4px 6px; color: #65758d; font-size: 8.5px; }
+.positioning-linkage .icon { width: 11px; height: 11px; color: #7391c5; }
+.account-edit-section-label { font-size: 10.5px; font-weight: 700; color: #44556e; margin: 4px 0 9px; }
+.positioning-edit-block { margin-top: 17px; border-top: 1px solid var(--line-2); padding-top: 14px; }
+.storyworld-card { margin-top: 14px; border-radius: 14px; padding: 16px; background: linear-gradient(120deg, #18152c 0%, #302758 65%, #453a78 100%); color: #efebff; }
+.storyworld-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.storyworld-head .eyebrow { display: block; color: #bdb0e4; font-size: 8.5px; letter-spacing: .12em; margin-bottom: 5px; }
+.storyworld-head h3 { margin: 0 0 5px; font-size: 18px; color: #fff; letter-spacing: -.02em; }
+.storyworld-head p { margin: 0; color: #c9bfe7; font-size: 10.5px; line-height: 1.65; max-width: 700px; }
+.storyworld-episode { flex: 0 0 auto; text-align: right; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 11px; padding: 9px 12px; min-width: 92px; }
+.storyworld-episode span { display: block; color: #b9acdf; font-size: 8.5px; }
+.storyworld-episode strong { display: block; font-size: 22px; color: #fff; letter-spacing: -.04em; line-height: 1.2; }
+.storyworld-episode small { color: #c8bce7; font-size: 8.5px; }
+.storyworld-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr 1.25fr; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.13); }
+.storyworld-grid .k { color: #b4a8d7; font-size: 8.5px; margin-bottom: 3px; }
+.storyworld-grid .v { color: #f1edff; font-size: 10px; line-height: 1.5; }
+.cast-list { display: flex; flex-wrap: wrap; gap: 5px; }
+.cast-chip { display: inline-flex; align-items: center; gap: 5px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08); color: #f4f0ff; border-radius: 7px; padding: 4px 6px; cursor: pointer; font-family: inherit; }
+.cast-chip:hover { background: rgba(255,255,255,.15); }
+.cast-avatar { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; object-position: center 18%; }
+.cast-chip span { display: flex; flex-direction: column; text-align: left; line-height: 1.25; }
+.cast-chip b { font-size: 9px; font-weight: 650; }
+.cast-chip small { font-size: 8px; color: #c5b8e6; }
+.storyworld-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 13px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.13); }
+.storyworld-rules h4 { margin: 0 0 6px; color: #dcd2f5; font-size: 9.5px; }
+.storyworld-rules ul { margin: 0; padding-left: 15px; }
+.storyworld-rules li { color: #c6bce2; font-size: 9.5px; line-height: 1.6; margin-bottom: 2px; }
+.account-positioning-banner .mode-badge { background: #fff; }
+.account-positioning-banner.mode-storyworld .mode-badge { background: #fff; color: #5b36bf; }
+@media (max-width: 980px) {
+  .account-positioning-banner { grid-template-columns: 1fr; }
+  .pos-banner-side { border-left: 0; border-top: 1px solid #e6edf8; padding-left: 0; padding-top: 12px; }
+  .positioning-detail-grid { grid-template-columns: 1fr; }
+  .storyworld-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .positioning-detail-main { grid-template-columns: 1fr; }
+  .storyworld-head { flex-direction: column; }
+  .storyworld-episode { text-align: left; }
+  .storyworld-grid, .storyworld-rules { grid-template-columns: 1fr; }
+}
+
+/* Agent 双模式 / 创作对话 */
+.agent-mode-switch { display: inline-flex; gap: 6px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.78); border: 1px solid #dfe7f4; margin-top: 16px; }
+.agent-mode-tab { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; border-radius: 8px; padding: 8px 11px; color: #6a788d; font-family: inherit; font-size: 11px; font-weight: 650; cursor: pointer; }
+.agent-mode-tab span { color: #96a2b3; font-weight: 500; font-size: 9px; }
+.agent-mode-tab .icon { width: 13px; height: 13px; }
+.agent-mode-tab.active { background: #111827; color: #fff; box-shadow: 0 5px 12px rgba(17,24,39,.15); }
+.agent-mode-tab.active span { color: #c3cbda; }
+.agent-chat-shell { max-width: 1040px; margin: 0 auto; border: 1px solid #dfe7f3; border-radius: 16px; background: #fff; box-shadow: 0 10px 35px rgba(28,50,90,.06); overflow: hidden; }
+.agent-chat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-bottom: 1px solid var(--line-2); }
+.agent-chat-head > div:first-child { display: flex; align-items: center; gap: 7px; font-size: 11px; color: #4b5b72; }
+.agent-chat-head > div:first-child b { display: inline-flex; align-items: center; gap: 5px; }
+.agent-chat-head > div:first-child span { color: #97a4b6; font-size: 9.5px; }
+.agent-chat-head .icon { width: 14px; height: 14px; color: #6f7cf1; }
+.agent-chat-head-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.agent-chat-head-actions .btn { font-size: 10px; padding: 6px 8px; }
+.agent-chat-context { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px 16px; background: #fbfdff; border-bottom: 1px solid var(--line-2); }
+.agent-chat-context .context-label { color: #9aa6b7; font-size: 9px; margin-right: 2px; }
+.agent-chat-context .agent-chip { margin: 0; }
+.agent-chat-thread { height: 420px; overflow-y: auto; padding: 22px 24px; background: #fff; }
+.chat-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 30px 20px; }
+.chat-welcome-icon { width: 42px; height: 42px; border-radius: 13px; background: linear-gradient(135deg, #edf2ff, #fff8ef); border: 1px solid #e2e8f4; display: flex; align-items: center; justify-content: center; color: #687bf2; margin-bottom: 12px; }
+.chat-welcome-icon .icon { width: 20px; height: 20px; }
+.chat-welcome h2 { margin: 0 0 7px; font-size: 22px; letter-spacing: -.035em; }
+.chat-welcome p { margin: 0; max-width: 490px; color: #7b8799; font-size: 11px; line-height: 1.65; }
+.chat-welcome-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 13px; }
+.chat-welcome-tags span { display: inline-flex; align-items: center; gap: 4px; background: #f7f9fd; border: 1px solid #e5ecf5; border-radius: 6px; padding: 4px 6px; color: #75849a; font-size: 9px; }
+.chat-welcome-tags .icon { width: 11px; height: 11px; }
+.chat-message-list { display: flex; flex-direction: column; gap: 14px; }
+.chat-msg { display: flex; gap: 8px; align-items: flex-start; }
+.chat-msg.user { justify-content: flex-end; }
+.chat-msg .chat-bubble { max-width: 82%; border-radius: 14px; padding: 10px 12px; font-size: 11.5px; line-height: 1.65; }
+.chat-msg.user .chat-bubble { background: #f1f4fa; color: #37465c; border-bottom-right-radius: 4px; white-space: pre-wrap; }
+.chat-msg.assistant .chat-bubble { background: #fbfcff; border: 1px solid #e6edf7; color: #43536b; border-top-left-radius: 4px; }
+.chat-msg.assistant .chat-avatar { width: 27px; height: 27px; flex: 0 0 auto; border-radius: 9px; background: #eef2ff; color: #687bf2; display: flex; align-items: center; justify-content: center; }
+.chat-msg.assistant .chat-avatar .icon { width: 14px; height: 14px; }
+.chat-text { white-space: pre-wrap; }
+.chat-tool-list { display: flex; flex-direction: column; gap: 5px; margin-bottom: 9px; }
+.chat-tool { display: flex; align-items: center; gap: 6px; border: 1px solid #e6edf7; border-radius: 7px; padding: 5px 7px; background: #fff; font-size: 9px; color: #8290a4; }
+.chat-tool b { color: #4e5e76; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 600; }
+.chat-tool-dot { width: 5px; height: 5px; border-radius: 50%; background: #6f7cf1; }
+.agent-chat-composer { border-top: 1px solid var(--line-2); padding: 12px 14px 10px; background: #fff; }
+.agent-chat-input { width: 100%; min-height: 62px; max-height: 150px; resize: vertical; border: 0; outline: 0; border-radius: 10px; padding: 9px 10px; background: #f7f9fd; color: #26354a; font-family: inherit; font-size: 11.5px; line-height: 1.55; }
+.agent-chat-composer-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.agent-chat-composer-hint { display: flex; align-items: center; gap: 4px; color: #9aa7b8; font-size: 8.5px; }
+.agent-chat-composer-hint .icon { width: 11px; height: 11px; }
+.agent-chat-send { border: 0; border-radius: 9px; background: #111827; color: #fff; padding: 8px 11px; font-family: inherit; font-size: 10.5px; font-weight: 650; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+.agent-chat-send[disabled] { opacity: .5; cursor: wait; }
+.agent-chat-send .icon { width: 12px; height: 12px; }
+.agent-chat-page .agent-suggestions { justify-content: center; margin-top: 10px; }
+@media (max-width: 700px) {
+  .agent-mode-switch { width: 100%; flex-direction: column; }
+  .agent-mode-tab { justify-content: center; }
+  .agent-chat-head { align-items: flex-start; flex-direction: column; }
+  .agent-chat-head-actions { justify-content: flex-start; }
+  .agent-chat-thread { height: 360px; padding: 16px; }
+  .chat-msg .chat-bubble { max-width: 90%; }
+  .agent-chat-composer-foot { align-items: flex-start; flex-direction: column; }
+}
+.style-recommend { position: absolute; left: 7px; top: 7px; z-index: 3; border-radius: 5px; background: #fff7eb; border: 1px solid #f2d6b4; color: #99571c; font-size: 8px; font-weight: 650; padding: 3px 5px; }
+.skill-account-note { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 13px; background: #141b25; border: 1px solid #2a3444; border-radius: 9px; padding: 7px 9px; color: #8896a9; font-size: 9px; }
+.skill-account-note b { color: #e9eef6; font-weight: 650; }
+.skill-account-note .mode-badge { font-size: 8px; padding: 3px 5px; }
+
 </style>
 </head>
 <body>
@@ -1107,7 +1267,7 @@ p { margin-bottom: 0; }
         <button class="nav-item" data-nav="create"><svg class="icon"><use href="#i-create"></use></svg><span>创作</span></button>
         <button class="nav-item" data-nav="products"><svg class="icon"><use href="#i-box"></use></svg><span>产品资产库</span></button>
         <button class="nav-item" data-nav="humans"><svg class="icon"><use href="#i-users"></use></svg><span>数字人资产库</span><span class="nav-badge" data-badge="humans">13</span></button>
-        <button class="nav-item" data-nav="accounts"><svg class="icon"><use href="#i-account"></use></svg><span>账号档案</span><span class="nav-badge" data-badge="accounts">3</span></button>
+        <button class="nav-item" data-nav="accounts"><svg class="icon"><use href="#i-account"></use></svg><span>账号档案</span><span class="nav-badge" data-badge="accounts">4</span></button>
         <button class="nav-item" data-nav="brand"><svg class="icon"><use href="#i-shield"></use></svg><span>品牌公共素材</span></button>
       </nav>
 
@@ -1222,6 +1382,199 @@ const SKILLS = [
 ];
 let CUSTOM_SKILLS = [];
 const getAllSkills = () => [...SKILLS, ...CUSTOM_SKILLS];
+
+const ACCOUNT_ROLES = [
+  '品牌官方', '门店 / 区域号', '导购 / 员工 KOS', '创始人 / 高管',
+  '达人 / 创作者', '客服 / 服务', '社区 / 粉丝', '经销商 / 合作伙伴'
+];
+
+const CONTENT_MODES = [
+  {
+    id: 'official_product', label: '官方产品介绍 / 展示', short: '官方产品', group: '产品型', productRole: 'hero',
+    desc: '以产品为主角：产品展示、功能卖点、官方信息、新品/促销。产品真值和 CTA 优先。',
+    skills: ['tvc', 'detail', 'turntable', 'scene-switch', 'unboxing'],
+    production: {
+      structure: 'Hook → 产品英雄镜头 → 卖点证明 → CTA',
+      visual: '产品特写 / 白底图 / 使用场景 / 规格字幕',
+      persona: '品牌主持或产品特写；可选固定主持',
+      format: '15 秒 / 9:16', cta: '购买 / 门店 / 优惠', cadence: '按新品 / 活动',
+      approvals: ['产品真值', '价格 / 促销', '本地化']
+    }
+  },
+  {
+    id: 'storyworld', label: '剧情 / 世界观', short: '剧情世界观', group: '叙事型', productRole: 'soft_placement',
+    desc: '整号发生在固定世界观里：连续剧集、固定角色、连续性优先；产品是故事里的真实物件，不做硬广。',
+    skills: ['drama', 'brand', 'creator'],
+    production: {
+      structure: '冷开场 → 前情/世界规则 → 世界内冲突 → 产品软连接 → 下集悬念',
+      visual: '电影感 / 固定场景 / 固定角色 / 夜色或世界观氛围',
+      persona: '固定角色与固定演员；不可随意换角',
+      format: '45–60 秒 / 9:16', cta: '追更 / 下一集 / 轻度产品引导', cadence: '每周 2–3 集',
+      approvals: ['世界观连续性', '品牌', '角色 / 肖像授权']
+    }
+  },
+  {
+    id: 'review', label: '测评 / 对比', short: '测评对比', group: '产品型', productRole: 'multiple',
+    desc: '真实测评、对比、选购建议；证据、测试条件和利益披露优先。',
+    skills: ['talking', 'creator', 'detail'],
+    production: {
+      structure: '问题 / 结论前置 → 测试证据 → 对比 → 推荐 / 不推荐',
+      visual: '实测 / 对比表 / 特写 / 评测环境',
+      persona: '专家 / 测评人（可固定）',
+      format: '30–90 秒 / 9:16', cta: '结论 / 选购', cadence: '新品 / 对比节点',
+      approvals: ['证据 / 测试条件', '利益披露', '产品真值']
+    }
+  },
+  {
+    id: 'tutorial', label: '教程 / 知识', short: '教程知识', group: '产品型', productRole: 'supporting',
+    desc: '步骤化教学、使用技巧、FAQ；强调可操作、可跟做。',
+    skills: ['talking', 'photo-motion'],
+    production: {
+      structure: '问题 → 步骤 → 结果 / 提示',
+      visual: '屏幕录制 / 步骤编号 / 手部或产品特写',
+      persona: '讲解者 / 手部 / 无人物',
+      format: '20–60 秒', cta: '收藏 / 使用', cadence: '常青',
+      approvals: ['步骤准确', '产品真值']
+    }
+  },
+  {
+    id: 'lifestyle', label: '生活方式 / 品牌态度', short: '生活方式', group: '品牌型', productRole: 'supporting',
+    desc: '人物、场景和审美表达品牌态度；产品自然融入，不堆参数。',
+    skills: ['brand', 'creator', 'photo-motion'],
+    production: {
+      structure: '情绪开场 → 场景 → 产品自然出现 → 品牌态度',
+      visual: '生活方式 / 自然光 / 人物 / 环境',
+      persona: '品牌人物 / 达人 / 可选固定角色',
+      format: '15–30 秒', cta: '品牌认同 / 探索', cadence: '每周 2–3 条',
+      approvals: ['品牌调性', '本地化', '产品真值']
+    }
+  },
+  {
+    id: 'guide_kos', label: '门店导购 / 员工种草', short: '导购KOS', group: '关系型', productRole: 'hero_local',
+    desc: '门店导购或员工的个人视角：真实体验、本地门店和优惠；强调信任与到店。',
+    skills: ['talking', 'creator', 'photo-motion'],
+    production: {
+      structure: '门店/本人开场 → 本地需求 → 真实体验 → 门店优惠',
+      visual: '门店实拍 / 本人 / 手持 / 本地语言',
+      persona: '门店导购本人（需授权）或固定 KOS',
+      format: '15–30 秒', cta: '到店 / 私信 / 优惠', cadence: '每日 / 每周',
+      approvals: ['门店信息', '本人授权', '价格 / 优惠']
+    }
+  },
+  {
+    id: 'ugc_community', label: 'UGC / 社区', short: 'UGC社区', group: '关系型', productRole: 'supporting',
+    desc: '用户故事、客户证言、社区活动；UGC 共创和授权优先。',
+    skills: ['creator', 'photo-motion'],
+    production: {
+      structure: '用户原声 / 故事 → 产品体验 → 社区 / 结尾',
+      visual: 'UGC / 真实场景 / 截图',
+      persona: '真实用户 / 员工 / 社区成员',
+      format: '15–60 秒', cta: '参与 / 分享', cadence: '持续',
+      approvals: ['用户授权', '真实性', '品牌']
+    }
+  },
+  {
+    id: 'entertainment', label: '娱乐 / 短剧 / 梗', short: '娱乐短剧', group: '叙事型', productRole: 'prop',
+    desc: '短剧、喜剧、梗和趋势；娱乐优先，品牌轻植入。',
+    skills: ['drama', 'creator'],
+    production: {
+      structure: '冲突 / 笑点 → 反转 / 梗 → 品牌轻露出',
+      visual: '强节奏 / 场面 / 梗 / 字幕',
+      persona: '演员 / 固定 IP / 达人',
+      format: '15–60 秒', cta: '关注 / 转发', cadence: '热点',
+      approvals: ['品牌调性', '版权 / 音乐', '本地文化']
+    }
+  },
+  {
+    id: 'behind_the_scenes', label: '幕后 / 制作过程', short: '幕后制作', group: '品牌型', productRole: 'supporting',
+    desc: '员工、工艺、制作、门店幕后；真实、透明、有人味。',
+    skills: ['photo-motion', 'creator'],
+    production: {
+      structure: '幕后视角 → 过程 / 细节 → 人 / 品牌',
+      visual: '纪录片 / 手机 / 工艺 / 员工',
+      persona: '员工 / 制作人',
+      format: '30–90 秒', cta: '了解 / 信任', cadence: '系列',
+      approvals: ['员工授权', '拍摄许可', '品牌']
+    }
+  },
+  {
+    id: 'support', label: '客服 / FAQ', short: '客服FAQ', group: '服务型', productRole: 'supporting',
+    desc: 'FAQ、使用帮助、售后、操作说明；准确和效率优先。',
+    skills: ['talking', 'photo-motion'],
+    production: {
+      structure: '问题 → 解决步骤 → 注意 / 链接',
+      visual: '屏幕录制 / 步骤 / 客服',
+      persona: '客服 / 讲解者',
+      format: '15–60 秒', cta: '联系客服 / 查看帮助', cadence: '高频更新',
+      approvals: ['产品 / 政策准确', '客服口径']
+    }
+  },
+  {
+    id: 'news', label: '新闻 / 热点', short: '新闻热点', group: '其他', productRole: 'none',
+    desc: '行业动态、热点评论、趋势解读；速度和来源优先。',
+    skills: ['talking'],
+    production: {
+      structure: '新闻点 → 事实 / 来源 → 观点 / 影响',
+      visual: '新闻截图 / 图表 / 口播',
+      persona: '评论人 / 记者',
+      format: '30–60 秒', cta: '关注 / 讨论', cadence: '即时',
+      approvals: ['事实来源', '引用', '品牌']
+    }
+  },
+  {
+    id: 'founder', label: '创始人 / 行业观点', short: '创始人观点', group: '关系型', productRole: 'supporting',
+    desc: '创始人/高管的个人观点、创业故事、行业洞察；个人表达不等于官方腔。',
+    skills: ['talking', 'brand'],
+    production: {
+      structure: '观点 / 故事 → 论据 → 品牌 / 邀请',
+      visual: '人物口播 / 办公 / 现场',
+      persona: '创始人 / 高管',
+      format: '30–90 秒', cta: '关注 / 交流', cadence: '每周',
+      approvals: ['本人授权', '品牌 / 法务']
+    }
+  },
+  {
+    id: 'partner', label: '经销商 / 合作伙伴', short: '渠道伙伴', group: '渠道型', productRole: 'hero_local',
+    desc: '经销商、合作伙伴、本地渠道的产品、服务与活动；渠道政策审核优先。',
+    skills: ['talking', 'tvc'],
+    production: {
+      structure: '本地需求 → 产品 / 服务 → 渠道活动',
+      visual: '本地渠道 / 门店 / 产品',
+      persona: '渠道伙伴',
+      format: '15–30 秒', cta: '到店 / 联系', cadence: '本地活动',
+      approvals: ['品牌授权', '渠道政策', '价格']
+    }
+  },
+  {
+    id: 'brand_ip', label: '品牌 IP / 虚拟角色', short: '品牌IP', group: '叙事型', productRole: 'prop',
+    desc: '品牌吉祥物、虚拟角色、固定 IP 的持续内容与人设。',
+    skills: ['drama', 'brand'],
+    production: {
+      structure: '角色设定 → 日常 / 故事 → 品牌',
+      visual: 'IP / 3D / 动画 / 固定形象',
+      persona: '固定 IP 角色',
+      format: '15–60 秒', cta: '关注 / 互动', cadence: '系列',
+      approvals: ['IP 设定', '版权', '品牌']
+    }
+  }
+];
+
+const getContentMode = id => CONTENT_MODES.find(m => m.id === id) || CONTENT_MODES[0];
+const getAccountProduction = acc => {
+  const mode = getContentMode(acc && acc.contentMode);
+  return { ...(mode.production || {}), ...((acc && acc.productionProfile) || {}) };
+};
+const getAccountRecommendedSkills = acc => {
+  if (acc && Array.isArray(acc.recommendedSkillIds) && acc.recommendedSkillIds.length) return acc.recommendedSkillIds;
+  return getContentMode(acc && acc.contentMode).skills || [];
+};
+const getAccountProductRole = acc => (acc && acc.productRole) || getContentMode(acc && acc.contentMode).productRole;
+const PRODUCT_ROLE_LABELS = { hero: '产品主角', hero_local: '本地产品主角', supporting: '辅助角色', soft_placement: '软性融入', prop: '道具', multiple: '多产品对比', none: '无' };
+const modeBadge = (id, cls = '') => {
+  const m = getContentMode(id);
+  return `<span class="mode-badge mode-${esc(m.id)} ${cls}">${esc(m.label)}</span>`;
+};
+
 
 const PRODUCTS = [
   {
@@ -1505,7 +1858,7 @@ const HUMANS = [
 const ACCOUNTS = [
   {
     id: 'acc_ng', nameZh: 'oraimo 尼日利亚官方号', nameEn: 'oraimo Nigeria', handle: '@oraimo_ng', platform: 'TikTok',
-    brand: 'oraimo', accountType: '品牌官方', owner: 'EMEA Content Team', status: '持续运营', region: 'Nigeria', city: 'Lagos',
+    brand: 'oraimo', accountType: '品牌官方', contentMode: 'official_product', positioningTitle: '官方产品介绍 / 展示', contentMix: [{ mode: 'official_product', pct: 80 }, { mode: 'lifestyle', pct: 20 }], recommendedSkillIds: ['tvc', 'detail', 'turntable', 'scene-switch'], productRole: 'hero', productPolicyNote: '产品为主角；必须出现真实形态与白底/细节；价格和促销需另行确认。', productionProfile: { format: '15 秒 / 9:16', cadence: '每周 2–3 条' }, owner: 'EMEA Content Team', status: '持续运营', region: 'Nigeria', city: 'Lagos',
     languages: ['English', 'Nigerian Pidgin'], timezone: 'WAT · UTC+1',
     avatarText: 'ON', avatarBg: 'linear-gradient(135deg, #ff6a00 0%, #5c2500 100%)',
     bio: 'oraimo 尼日利亚官方账号；和本地创作者一起，把通勤、运动与日常里的好声音拍出来。',
@@ -1557,7 +1910,7 @@ const ACCOUNTS = [
   },
   {
     id: 'acc_sa', nameZh: 'oraimo 沙特官方号', nameEn: 'oraimo Saudi', handle: '@oraimo_sa', platform: 'TikTok',
-    brand: 'oraimo', accountType: '品牌官方', owner: 'ME Content Team', status: '持续运营', region: 'Saudi Arabia', city: 'Riyadh',
+    brand: 'oraimo', accountType: '品牌官方', contentMode: 'official_product', positioningTitle: '官方产品介绍 / 家庭场景', contentMix: [{ mode: 'official_product', pct: 70 }, { mode: 'lifestyle', pct: 30 }], recommendedSkillIds: ['tvc', 'detail', 'turntable', 'scene-switch'], productRole: 'hero', productPolicyNote: '产品为主角；家庭/节日场景里保持真实；节日和礼赠需本地文化确认。', productionProfile: { format: '15 秒 / 9:16', cadence: '每周 2 条' }, owner: 'ME Content Team', status: '持续运营', region: 'Saudi Arabia', city: 'Riyadh',
     languages: ['Arabic', 'English'], timezone: 'AST · UTC+3',
     avatarText: 'OS', avatarBg: 'linear-gradient(135deg, #1b7f5c 0%, #0a3a2d 100%)',
     bio: 'oraimo 沙特官方账号；家庭、通勤与轻运动场景里的日常音频灵感。',
@@ -1609,7 +1962,7 @@ const ACCOUNTS = [
   },
   {
     id: 'acc_br', nameZh: 'oraimo 巴西官方号', nameEn: 'oraimo Brasil', handle: '@oraimo_br', platform: 'TikTok',
-    brand: 'oraimo', accountType: '品牌官方', owner: 'LATAM Content Team', status: '持续运营', region: 'Brazil', city: 'São Paulo',
+    brand: 'oraimo', accountType: '品牌官方', contentMode: 'lifestyle', positioningTitle: '生活方式 / 品牌态度', contentMix: [{ mode: 'lifestyle', pct: 80 }, { mode: 'official_product', pct: 20 }], recommendedSkillIds: ['brand', 'creator', 'photo-motion'], productRole: 'supporting', productPolicyNote: '产品自然出现在生活方式中，不以参数为主。', productionProfile: { format: '15–30 秒 / 9:16', cadence: '每周 3 条' }, owner: 'LATAM Content Team', status: '持续运营', region: 'Brazil', city: 'São Paulo',
     languages: ['Portuguese (Brazil)', 'English'], timezone: 'BRT · UTC-3',
     avatarText: 'OB', avatarBg: 'linear-gradient(135deg, #2e9e4f 0%, #0e3a1c 100%)',
     bio: 'oraimo 巴西官方账号；用巴西人的方式，拍城市、运动、音乐和好声音。',
@@ -1661,6 +2014,76 @@ const ACCOUNTS = [
   }
 ];
 
+
+/* 品牌官方剧情号：演示「剧情 / 世界观」定位 */
+(function () {
+  const story = JSON.parse(JSON.stringify(ACCOUNTS[0]));
+  Object.assign(story, {
+    id: 'acc_lagos_story', nameZh: 'oraimo Lagos · 夜行电台', nameEn: 'oraimo Lagos After Hours', handle: '@oraimo_afterhours', platform: 'TikTok',
+    owner: 'EMEA Story Lab', status: '测试中', region: 'Nigeria', city: 'Lagos', languages: ['English', 'Nigerian Pidgin'], timezone: 'WAT · UTC+1',
+    avatarText: 'LH', avatarBg: 'linear-gradient(135deg, #2d235c 0%, #f07c24 100%)',
+    bio: 'oraimo Lagos 的连续短剧账号：一家只在深夜开播的社区电台，记录城市的夜班声音。',
+    positioning: '整号围绕「Lagos After Hours / 夜行电台」世界观做连续剧集；固定角色 Ada、固定场景、连续性优先；产品是故事里的真实工作装备，不做硬广。',
+    positioningTitle: 'Lagos After Hours / 夜行电台',
+    contentMode: 'storyworld', contentMix: [{ mode: 'storyworld', pct: 100 }],
+    recommendedSkillIds: ['drama', 'brand', 'creator'], productRole: 'soft_placement',
+    productPolicyNote: 'OpenPods 是 Ada 的电台工作装备；只在真实使用节点出现，不口播参数、价格或促销。',
+    productionProfile: { format: '45–60 秒 / 9:16', cadence: '每周 2–3 集', approvals: ['世界观连续性', '品牌', '角色 / 肖像授权'] },
+    contentPillars: ['夜行电台', '城市故事', '通勤', '音乐'],
+    mainCategories: ['音频', '开放式耳机'],
+    targetAudience: '18–34 岁拉各斯夜班通勤者、音乐与城市故事爱好者',
+    platformLinks: [{ platform: 'TikTok', handle: '@oraimo_afterhours', url: 'https://www.tiktok.com/@oraimo_afterhours' }, { platform: 'Instagram', handle: '@oraimo_afterhours', url: 'https://www.instagram.com/oraimo_afterhours/' }],
+    benchmarks: [
+      { name: 'Tecno Mobile Nigeria', platform: 'TikTok', handle: '@tecno_mobile_ng', url: 'https://www.tiktok.com/@tecno_mobile_ng', highlights: '本地故事化内容 + 连续角色；固定角色系列', reference: '短剧 EP 系列 / 产品软性出现' },
+      { name: 'Infinix Nigeria', platform: 'Instagram', handle: '@infinixnigeria', url: 'https://www.instagram.com/infinixnigeria/', highlights: '年轻化叙事 + 音乐与城市氛围；固定视觉母题', reference: '夜色城市 / 连续角色' }
+    ],
+    traffic: {
+      followers: 96400, views30d: 4200000, engagement: 9.1, gmvLabel: '₦8.9M',
+      deltaFollowers: 6.8, deltaViews: 31.2, deltaEngagement: 1.4, deltaGmv: 12.5, updatedAt: '2026-12-23 16:32',
+      trend: [2.8, 3.1, 3.4, 3.2, 3.9, 4.2, 4.6, 4.1, 4.8, 5.2, 5.4, 5.9],
+      sources: [{ label: '推荐', value: 72 }, { label: '搜索', value: 8 }, { label: '关注', value: 14 }, { label: '外链', value: 6 }],
+      topVideos: [
+        { title: 'EP12 · 最后一班车', views: '1.7M', er: '11.2%', type: '剧情短片', hook: '上一集结尾的悬念 + 夜间电台' },
+        { title: 'EP11 · 午夜点歌', views: '1.1M', er: '10.4%', type: '剧情短片', hook: '听众来信 + 城市声音' },
+        { title: 'EP10 · 电台停电夜', views: '860K', er: '9.8%', type: '剧情短片', hook: '直播室停电，只剩耳机里的声音' }
+      ]
+    },
+    businessRequirements: [
+      { id: 'br_story_1', title: 'S1 EP13 · 夜班频率', owner: 'EMEA Story Lab', objective: '延续夜行电台世界观，保持固定角色与连续台词，不把账号做成产品 TVC', product: 'OpenPods', deadline: '2027-01-15', priority: 'P0', status: '进行中', mandatory: ['固定角色 Ada', '夜行电台世界观', 'EP13 连续剧情'], forbidden: ['产品硬广', 'ANC / 入耳式', '更换 Ada 演员', '打破世界观设定'], videoTypes: ['剧情短片'], notes: '45–60 秒；下集悬念；产品软性融入。' }
+    ],
+    imageTypes: ['氛围图', '场景图', '产品图', '细节图', '白底图'],
+    videoTypes: ['剧情短片', '商品视频', 'Vlog 记录'],
+    platforms: ['TikTok', 'Instagram', 'YouTube Shorts'],
+    productionDirections: [
+      { title: '连续剧集', detail: 'EP13 延续 S1 夜班频率；固定角色 Ada；每集结尾留下下一集问题。' },
+      { title: '固定世界观场景', detail: '直播室 / 天台 / 夜班公交；拉各斯夜色；使用固定场景与视觉母题。' },
+      { title: '产品软性融入', detail: 'OpenPods 是 Ada 的电台工作装备；只在真实使用节点出现，不口播参数或价格。' }
+    ],
+    localization: {
+      region: 'Nigeria', city: 'Lagos', languages: 'English / Nigerian Pidgin', timezone: 'WAT · UTC+1',
+      audience: '拉各斯 18–34 岁夜班通勤者与城市故事爱好者',
+      holidays: 'Detty December、Eid、Christmas',
+      cultureNotes: ['避免部族与宗教议题；尊重本地节日语境。', '保持夜行电台的世界观和角色一致性；不要为了促销破坏剧情。'],
+      operationRequirements: ['剧情连续排期：每周 2–3 集；先审连续性，再审素材。', '同一季内固定角色、固定场景、固定片头片尾。', '产品作为工作装备软性出现；不在剧情里口播价格。'],
+      productionRequirements: ['固定角色 Ada（数字人：Chiamaka）；每集必须通过世界观连续性检查。', '每集：前情/电台来信 → 夜班故事 → 产品软连接 → 下集悬念。', '产品真值：开放式耳挂；不得出现 ANC / 入耳式；产品只作为故事物件。']
+    },
+    storyWorld: {
+      title: 'Lagos After Hours', worldName: '夜行电台',
+      premise: '拉各斯一家只在深夜开播的社区电台。Ada 每晚接听来自夜班司机、学生和音乐人的电话，用声音记录城市；OpenPods 是她的电台工作装备。',
+      setting: '拉各斯，午夜电台直播室、天台、夜班公交',
+      tone: '电影感、都市夜色、温暖幽默；每集留一个下集问题',
+      season: 'S1 · 夜班频率', currentEpisode: 12, nextEpisode: 13,
+      currentArc: '第 12 集结尾，Ada 接到一通来自「最后一班车」的神秘电话。',
+      cast: [{ humanId: 'chiamaka', name: 'Ada', role: '夜班电台主播', locked: true }],
+      locations: ['直播室', '天台', '夜班公交'],
+      continuityRules: ['每集以听众来信 / 电话开场', 'Ada 始终佩戴 OpenPods 作为电台工作装备', '产品只在真实使用节点出现，不口播参数或价格', '结尾留下下一集的问题', '固定角色 Ada 不换演员'],
+      forbidden: ['不得改成硬广或产品 TVC', '不得出现 ANC / 入耳式 / 游泳等错误产品卖点', '不得更换固定角色或重写世界观', '不得出现与夜行电台世界观冲突的科技设定'],
+      updatedAt: '2026-12-23'
+    }
+  });
+  ACCOUNTS.splice(1, 0, story);
+})();
+
 const SKIN_LABELS = { 2: '浅', 3: '中', 4: '深', 5: '很深' };
 const SKIN_HEX = { 2: '#f2d7bd', 3: '#d5a77a', 4: '#a66a3e', 5: '#6b3f24' };
 
@@ -1674,9 +2097,13 @@ const state = {
   currentSku: 'openpods',
   humanFilters: { q: '', country: '全部', age: '全部', skin: '全部', gender: '全部', language: '全部' },
   accountsSearch: '', accountPlatformFilter: '全部', accountRegionFilter: '全部',
-  accountId: null, accountEditing: false, accountDraft: null, accountSection: 'info',
+  accountId: null, accountEditing: false, accountDraft: null, accountSection: 'positioning', accountModeFilter: '全部',
   script: null,
   agentSkillId: 'general',
+  agentMode: 'create',
+  chatMessages: [],
+  chatInput: '',
+  chatBusy: false,
   skillUpload: null,
   skillSaveReturn: 'script',
   newAccount: null, newRequirement: null, agentAccountRegion: '全部',
@@ -1805,6 +2232,7 @@ function route() {
   else if (parts[0] === 'account' && parts[1]) {
     view = 'account'; const a = getAccount(parts[1]); if (!a) return navTo('accounts');
     if (state.accountEditing && state.accountId !== a.id) { state.accountEditing = false; state.accountDraft = null; }
+    if (state.accountId !== a.id) state.accountSection = 'positioning';
     state.accountId = a.id;
   }
   else if (parts[0] === 'script') view = 'script';
@@ -2472,6 +2900,15 @@ function handleAction(action, el) {
     state.creation.accountId = null;
     renderAgent(); return;
   }
+  if (action === 'agent-mode') { state.agentMode = el.dataset.mode === 'batch' ? 'batch' : 'create'; renderAgent(); return; }
+  if (action === 'agent-chat-send') { agentChatSend(); return; }
+  if (action === 'agent-chat-clear') { state.chatMessages = []; state.chatBusy = false; state.chatInput = ''; renderAgentChat(); return; }
+  if (action === 'agent-chat-suggestion') {
+    state.chatInput = el.dataset.prompt || '';
+    renderAgentChat();
+    const ta = document.getElementById('agentChatInput'); if (ta) ta.focus();
+    return;
+  }
   if (action === 'agent-suggestion') {
     state.agentPrompt = el.dataset.prompt || '';
     const ta = document.getElementById('agentPrompt'); if (ta) ta.value = state.agentPrompt;
@@ -2639,6 +3076,7 @@ function renderAccounts() {
       <div class="search-field">${icon('search')}<input id="accountSearch" placeholder="搜索账号、平台、地区或负责人" value="${esc(state.accountsSearch)}" /></div>
       <select id="accountPlatformFilter" class="select"><option value="全部">平台：全部</option>${platforms.map(p => `<option ${state.accountPlatformFilter === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
       <select id="accountRegionFilter" class="select"><option value="全部">地区：全部</option>${regions.map(p => `<option ${state.accountRegionFilter === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}</select>
+      <select id="accountModeFilter" class="select"><option value="全部">定位：全部</option>${CONTENT_MODES.map(m => `<option value="${esc(m.id)}" ${state.accountModeFilter === m.id ? 'selected' : ''}>${esc(m.short)}</option>`).join('')}</select>
       <span class="toolbar-note">实时流量为演示数据</span>
     </div>
     <div id="accountGrid" class="account-list-grid"></div>
@@ -2646,6 +3084,7 @@ function renderAccounts() {
   document.getElementById('accountSearch').addEventListener('input', e => { state.accountsSearch = e.target.value; renderAccountGrid(); });
   document.getElementById('accountPlatformFilter').addEventListener('change', e => { state.accountPlatformFilter = e.target.value; renderAccountGrid(); });
   document.getElementById('accountRegionFilter').addEventListener('change', e => { state.accountRegionFilter = e.target.value; renderAccountGrid(); });
+  document.getElementById('accountModeFilter').addEventListener('change', e => { state.accountModeFilter = e.target.value; renderAccountGrid(); });
   renderAccountGrid(); updateAccountBadge(); applyRole();
 }
 
@@ -2655,6 +3094,7 @@ function renderAccountGrid() {
   const list = ACCOUNTS.filter(a => {
     if (state.accountPlatformFilter !== '全部' && a.platform !== state.accountPlatformFilter) return false;
     if (state.accountRegionFilter !== '全部' && a.region !== state.accountRegionFilter) return false;
+    if (state.accountModeFilter !== '全部' && a.contentMode !== state.accountModeFilter) return false;
     if (q) { const hay = `${a.brand || ''} ${a.nameZh} ${a.nameEn} ${a.handle} ${a.region} ${a.owner} ${a.languages.join(' ')} ${(a.mainCategories || []).join(' ')}`.toLowerCase(); if (!hay.includes(q)) return false; }
     return true;
   });
@@ -2664,28 +3104,115 @@ function renderAccountGrid() {
 function accountCard(a) {
   const reqs = accountActiveReqs(a);
   return `<article class="account-card" data-account="${a.id}">
-    <div class="ac-top">${accountAvatar(a, 'small')}<div class="ac-main"><h3>${esc(a.nameZh)}</h3><div class="ac-handle">${esc(a.nameEn)} · ${esc(a.handle)}</div><div class="ac-region">${icon('globe')} ${esc(a.region)} · ${esc(a.city)}</div></div>${platformBadge(a.platform)}</div>
+    <div class="ac-top">${accountAvatar(a, 'small')}<div class="ac-main"><h3>${esc(a.nameZh)}</h3><div class="ac-handle">${esc(a.nameEn)} · ${esc(a.handle)}</div><div class="ac-region">${icon('globe')} ${esc(a.region)} · ${esc(a.city)}</div><div class="ac-mode">${modeBadge(a.contentMode)}</div></div>${platformBadge(a.platform)}</div>
     <div class="ac-metrics"><div class="ac-metric"><div class="k">粉丝</div><div class="v">${formatCompact(a.traffic?.followers)}</div></div><div class="ac-metric"><div class="k">30 天播放</div><div class="v">${formatCompact(a.traffic?.views30d)}</div></div><div class="ac-metric"><div class="k">互动率</div><div class="v">${a.traffic?.engagement || 0}%</div></div></div>
     <div class="ac-langs">${a.languages.map(l => `<span class="mini-tag">${esc(l)}</span>`).join('')}</div>
     <div class="ac-foot"><span class="account-live"><i></i> 实时</span><span><span class="req-count">${reqs}</span> 个业务需求</span><span class="arrow">查看 ${icon('arrow-right')}</span></div>
   </article>`;
 }
 
+function accountMixBars(acc) {
+  const mix = (acc && Array.isArray(acc.contentMix) && acc.contentMix.length) ? acc.contentMix : [{ mode: (acc && acc.contentMode) || 'official_product', pct: 100 }];
+  const total = mix.reduce((n, x) => n + (Number(x.pct) || 0), 0) || 1;
+  return `<div class="content-mix"><div class="content-mix-bar">${mix.map(x => { const m = getContentMode(x.mode); return `<span class="content-mix-seg mode-${esc(m.id)}" style="width:${((Number(x.pct) || 0) / total * 100).toFixed(2)}%"></span>`; }).join('')}</div><div class="content-mix-legend">${mix.map(x => { const m = getContentMode(x.mode); return `<span><i class="mix-dot mode-${esc(m.id)}"></i>${esc(m.short)} ${Number(x.pct) || 0}%</span>`; }).join('')}</div></div>`;
+}
+
+function accountRecommendedSkillNames(acc) {
+  return getAccountRecommendedSkills(acc).map(id => getSkill(id)).filter(Boolean).map(s => s.name);
+}
+
+function accountCastHtml(cast) {
+  return (cast || []).map(c => {
+    const h = getHuman(c.humanId);
+    if (!h) return '';
+    return `<button type="button" class="cast-chip" data-human="${esc(h.id)}">${image(humanImg(h, 0), h.name, 'cast-avatar')}<span><b>${esc(c.name || h.name)}</b><small>${esc(c.role || '固定角色')}</small></span></button>`;
+  }).join('');
+}
+
+function accountPositioningBanner(acc) {
+  const mode = getContentMode(acc.contentMode); const prod = getAccountProduction(acc);
+  const rec = accountRecommendedSkillNames(acc);
+  const role = getAccountProductRole(acc);
+  const story = acc.storyWorld;
+  const next = story ? (story.nextEpisode != null ? `EP${story.nextEpisode}` : '待定') : '';
+  const cast = story && story.cast && story.cast.length ? story.cast.map(c => c.name || (getHuman(c.humanId) || {}).name || '').filter(Boolean).join(' / ') : '';
+  return `<div class="account-positioning-banner mode-${esc(mode.id)}">
+    <div class="pos-banner-main">
+      <div class="pos-kicker">${icon('sparkle')} 账号定位 · 制作模式</div>
+      <div class="pos-title-line"><span class="mode-badge ${esc(mode.id)}">${esc(mode.label)}</span><h2>${esc(acc.positioningTitle || mode.label)}</h2></div>
+      <p>${esc(acc.positioning || mode.desc)}</p>
+      <div class="pos-tags"><span>${icon('account')} ${esc(acc.accountType)}</span><span>${icon('layers')} ${esc(mode.group)}</span><span>${icon('clock')} ${esc(prod.format || '格式待定')}</span>${story ? `<span>${icon('sparkle')} ${esc(next)} · ${esc(story.season || 'S1')}</span>` : ''}</div>
+    </div>
+    <div class="pos-banner-side">
+      <div class="pos-side-block"><div class="pos-side-label">内容配比</div>${accountMixBars(acc)}</div>
+      <div class="pos-side-block"><div class="pos-side-label">产品角色</div><div class="pos-role">${esc(PRODUCT_ROLE_LABELS[role] || role)}</div></div>
+      <div class="pos-side-block"><div class="pos-side-label">推荐风格</div><div class="pos-style-tags">${rec.slice(0, 4).map(x => `<span>${esc(x)}</span>`).join('')}</div></div>
+      ${story ? `<div class="pos-story-mini"><span>固定角色</span><b>${esc(cast || '待定')}</b></div>` : ''}
+    </div>
+  </div>`;
+}
+
+function accountPositioningSection(acc, editing) {
+  const mode = getContentMode(acc.contentMode); const prod = getAccountProduction(acc);
+  const story = acc.storyWorld || {};
+  const rec = accountRecommendedSkillNames(acc);
+  const role = getAccountProductRole(acc);
+  const modeOptions = CONTENT_MODES.map(m => `<option value="${esc(m.id)}" ${m.id === mode.id ? 'selected' : ''}>${esc(m.label)} · ${esc(m.group)}</option>`).join('');
+  if (editing) {
+    return `<section class="account-section" id="acc-positioning"><div class="account-section-head"><div><h3 class="account-section-title">账号定位 / 制作模式</h3><p class="account-section-sub">这是账号的创作上下文：Agent、数字人、风格技能、模板和审批都会读取它。</p></div></div><div class="account-card-box">
+      <div class="account-edit-section-label">账号身份与内容模式</div>
+      <div class="account-edit-grid">
+        <div><label class="field-label">账号身份</label><select class="field-select" data-acc-field="accountType">${ACCOUNT_ROLES.map(r => `<option ${r === acc.accountType ? 'selected' : ''}>${esc(r)}</option>`).join('')}</select></div>
+        <div><label class="field-label">内容 / 制作模式</label><select class="field-select" data-acc-field="contentMode">${modeOptions}</select></div>
+        <div class="wide"><label class="field-label">定位标题</label><input class="field-input" data-acc-field="positioningTitle" value="${esc(acc.positioningTitle || mode.label)}" placeholder="例如：Lagos After Hours / 夜行电台" /></div>
+        <div class="wide"><label class="field-label">定位描述 / 写作口径</label><textarea class="field-textarea" data-acc-field="positioning">${esc(acc.positioning || '')}</textarea></div>
+        <div class="wide"><label class="field-label">产品政策</label><textarea class="field-textarea" data-acc-field="productPolicyNote">${esc(acc.productPolicyNote || '')}</textarea></div>
+        <div><label class="field-label">制作格式</label><input class="field-input" data-acc-prod-field="format" value="${esc(prod.format || '')}" /></div>
+        <div><label class="field-label">更新频率</label><input class="field-input" data-acc-prod-field="cadence" value="${esc(prod.cadence || '')}" /></div>
+        <div class="wide"><label class="field-label">审批项（每行一条）</label><textarea class="field-textarea" data-acc-prod-list="approvals">${esc((prod.approvals || []).join('\n'))}</textarea></div>
+      </div>
+      ${mode.id === 'storyworld' ? `<div class="positioning-edit-block"><div class="account-edit-section-label">世界观 / 连续性</div><div class="account-edit-grid">
+        <div><label class="field-label">世界观名称</label><input class="field-input" data-acc-story-field="worldName" value="${esc(story.worldName || '')}" /></div>
+        <div><label class="field-label">世界观标题</label><input class="field-input" data-acc-story-field="title" value="${esc(story.title || '')}" /></div>
+        <div><label class="field-label">季 / 当前集 / 下一集</label><div style="display:flex;gap:6px"><input class="field-input" data-acc-story-field="season" value="${esc(story.season || '')}" placeholder="S1" /><input class="field-input" data-acc-story-field="currentEpisode" value="${esc(story.currentEpisode ?? '')}" placeholder="12" /><input class="field-input" data-acc-story-field="nextEpisode" value="${esc(story.nextEpisode ?? '')}" placeholder="13" /></div></div>
+        <div><label class="field-label">基调</label><input class="field-input" data-acc-story-field="tone" value="${esc(story.tone || '')}" /></div>
+        <div class="wide"><label class="field-label">世界观前提</label><textarea class="field-textarea" data-acc-story-field="premise">${esc(story.premise || '')}</textarea></div>
+        <div class="wide"><label class="field-label">当前弧线</label><textarea class="field-textarea" data-acc-story-field="currentArc">${esc(story.currentArc || '')}</textarea></div>
+        <div class="wide"><label class="field-label">连续性规则（每行一条）</label><textarea class="field-textarea" data-acc-story-list="continuityRules">${esc((story.continuityRules || []).join('\n'))}</textarea></div>
+        <div class="wide"><label class="field-label">禁止违背的设定（每行一条）</label><textarea class="field-textarea" data-acc-story-list="forbidden">${esc((story.forbidden || []).join('\n'))}</textarea></div>
+      </div><div class="form-inline-note">固定角色：${accountCastHtml(story.cast) || '待补充；建议在数字人资产库绑定固定演员。'}</div></div>` : ''}
+    </div></section>`;
+  }
+  const display = (label, value) => `<div class="pos-detail"><div class="k">${label}</div><div class="v">${esc(value || '待补充')}</div></div>`;
+  return `<section class="account-section" id="acc-positioning"><div class="account-section-head"><div><h3 class="account-section-title">账号定位 / 制作模式</h3><p class="account-section-sub">这个账号应该怎么生产、不该生产什么；Agent 也会按这里选择脚本、数字人、风格和审批。</p></div></div>
+    <div class="account-card-box">
+      <div class="positioning-detail-grid"><div class="positioning-detail-main">${display('模式说明', mode.desc)}${display('写作结构', prod.structure)}${display('视觉 / 制作', prod.visual)}${display('人物 / 角色', prod.persona)}${display('产品角色', `${PRODUCT_ROLE_LABELS[role] || role} · ${acc.productPolicyNote || mode.production.cta || ''}`)}</div>
+      <div class="positioning-detail-side"><div class="pos-side-block"><div class="pos-side-label">内容配比</div>${accountMixBars(acc)}</div><div class="pos-side-block"><div class="pos-side-label">推荐风格技能</div><div class="pos-style-tags">${rec.map(x => `<span>${esc(x)}</span>`).join('')}</div><div class="small muted" style="margin-top:7px">在 Agent 左下角「灵感广场」会标记为账号推荐。</div></div><div class="pos-side-block"><div class="pos-side-label">审批 / 检查</div><div class="pos-approval-list">${(prod.approvals || []).map(x => `<span>${esc(x)}</span>`).join('')}</div></div></div></div>
+      ${mode.id === 'storyworld' ? `<div class="storyworld-card"><div class="storyworld-head"><div><span class="eyebrow">WORLD BIBLE</span><h3>${esc(story.title || '待补充世界观')}${story.worldName ? ` · ${esc(story.worldName)}` : ''}</h3><p>${esc(story.premise || '待补充世界观前提')}</p></div><div class="storyworld-episode"><span>下一集</span><strong>EP${esc(story.nextEpisode ?? '—')}</strong><small>${esc(story.season || '')}</small></div></div>
+        <div class="storyworld-grid"><div><div class="k">当前弧线</div><div class="v">${esc(story.currentArc || '待补充')}</div></div><div><div class="k">场景 / 地点</div><div class="v">${esc((story.locations || []).join(' / ') || '待补充')}</div></div><div><div class="k">基调</div><div class="v">${esc(story.tone || '待补充')}</div></div><div><div class="k">固定角色</div><div class="v cast-list">${accountCastHtml(story.cast) || '待补充'}</div></div></div>
+        <div class="storyworld-rules"><div><h4>连续性规则</h4><ul>${(story.continuityRules || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>禁止违背</h4><ul>${(story.forbidden || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div></div>` : ''}
+      <div class="positioning-linkage"><span>${icon('sparkle')} 数字人：${mode.id === 'storyworld' ? '固定角色优先（剧情连续性）' : '按账号地区 / 语言 / 出镜气质自动匹配'}</span><span>${icon('box')} 产品：${esc(PRODUCT_ROLE_LABELS[role] || role)}</span><span>${icon('layers')} 风格：${esc(rec.slice(0, 3).join(' / ') || '自动推荐')}</span><span>${icon('shield')} 审批：${esc((prod.approvals || [])[0] || '人工确认')}</span></div>
+    </div></section>`;
+}
+
+
 function renderAccountProfile() {
   const view = currentViewEl('account');
   const acc = state.accountEditing && state.accountDraft ? state.accountDraft : getAccount(state.accountId);
   if (!acc) return navTo('accounts');
   const editing = !!state.accountEditing;
-  const section = state.accountSection || 'info';
-  const sections = [['info', '账号信息'], ['bench', '对标账号'], ['traffic', '流量数据'], ['business', '业务需求'], ['content', '内容方向'], ['local', '本地化要求']];
+  const section = state.accountSection || 'positioning';
+  const sections = [['positioning', '账号定位'], ['info', '账号信息'], ['bench', '对标账号'], ['traffic', '流量数据'], ['business', '业务需求'], ['content', '内容方向'], ['local', '本地化要求']];
   view.innerHTML = `
     <div class="account-page-head"><button class="account-back" data-nav="accounts">${icon('arrow-left')} 账号档案</button><span class="small muted">${editing ? '正在编辑' : '档案视图'}</span></div>
     <div class="account-top-tabs"><button data-action="account-future-tab" data-tab="references">账号参考集 <span class="soon">后续</span></button><button class="active">账号档案</button><button data-action="account-future-tab" data-tab="memory">创作记忆 <span class="soon">后续</span></button></div>
-    <div class="account-profile-head">${accountAvatar(acc, 'large')}<div><h1>${esc(acc.nameZh)}</h1><div class="handle">${platformBadge(acc.platform)} <strong>${esc(acc.nameEn)}</strong> · ${esc(acc.handle)}</div><div class="head-meta"><span class="account-live"><i></i> 实时数据更新中</span><span class="badge badge-gray">${esc(acc.accountType)}</span><span class="badge badge-gray">${esc(acc.region)} · ${esc(acc.city)}</span><span class="badge badge-gray">${esc(acc.owner)}</span></div></div>
+    <div class="account-profile-head">${accountAvatar(acc, 'large')}<div><h1>${esc(acc.nameZh)}</h1><div class="handle">${platformBadge(acc.platform)} <strong>${esc(acc.nameEn)}</strong> · ${esc(acc.handle)}</div><div class="head-meta"><span class="account-live"><i></i> 实时数据更新中</span><span class="badge badge-gray">${esc(acc.accountType)}</span>${modeBadge(acc.contentMode)}<span class="badge badge-gray">${esc(acc.region)} · ${esc(acc.city)}</span><span class="badge badge-gray">${esc(acc.owner)}</span></div></div>
       <div class="head-actions">${editing ? `<button class="btn" data-action="account-cancel">取消</button><button class="btn btn-primary" data-action="account-save">${icon('check')} 保存</button>` : `<button class="btn" data-action="use-account" data-account-id="${acc.id}">${icon('sparkle')} 用这个账号创作</button><button class="btn admin-only" data-action="account-edit">${icon('edit')} 编辑</button>`}</div>
     </div>
+    ${accountPositioningBanner(acc)}
     ${editing ? '<div class="account-profile-note">' + icon('edit') + ' 正在编辑账号档案。修改会在保存后生效；流量数据、对标账号由平台同步，不在本表单里改。</div>' : ''}
     <div class="account-layout"><div class="account-main">
+      ${accountPositioningSection(acc, editing)}
       ${accountInfoSection(acc, editing)}
       ${accountBenchmarksSection(acc)}
       ${accountTrafficSection(acc)}
@@ -2714,7 +3241,6 @@ function accountInfoSection(acc, editing) {
         <div><label class="field-label">账号英文名称</label><input class="field-input" data-acc-field="nameEn" value="${esc(acc.nameEn)}" /></div>
         <div><label class="field-label">账号 handle</label><input class="field-input" data-acc-field="handle" value="${esc(acc.handle)}" /></div>
         <div><label class="field-label">平台</label><input class="field-input" data-acc-field="platform" value="${esc(acc.platform)}" /></div>
-        <div><label class="field-label">账号类型</label><input class="field-input" data-acc-field="accountType" value="${esc(acc.accountType)}" /></div>
         <div><label class="field-label">负责人</label><input class="field-input" data-acc-field="owner" value="${esc(acc.owner)}" /></div>
         <div><label class="field-label">状态</label><input class="field-input" data-acc-field="status" value="${esc(acc.status)}" /></div>
         <div><label class="field-label">国家 / 地区</label><input class="field-input" data-acc-field="region" value="${esc(acc.region)}" /></div>
@@ -2841,13 +3367,35 @@ function attachAccountEdit() {
     if (!d.localization) d.localization = {};
     d.localization[el.dataset.accLocalList] = splitLines(e.target.value);
   }));
+  $$('[data-acc-prod-field]').forEach(el => el.addEventListener('input', e => {
+    if (!d.productionProfile) d.productionProfile = {};
+    d.productionProfile[el.dataset.accProdField] = e.target.value;
+  }));
+  $$('[data-acc-prod-list]').forEach(el => el.addEventListener('input', e => {
+    if (!d.productionProfile) d.productionProfile = {};
+    d.productionProfile[el.dataset.accProdList] = splitLines(e.target.value);
+  }));
+  $$('[data-acc-story-field]').forEach(el => el.addEventListener('input', e => {
+    if (!d.storyWorld) d.storyWorld = {};
+    d.storyWorld[el.dataset.accStoryField] = e.target.value;
+  }));
+  $$('[data-acc-story-list]').forEach(el => el.addEventListener('input', e => {
+    if (!d.storyWorld) d.storyWorld = {};
+    d.storyWorld[el.dataset.accStoryList] = splitLines(e.target.value);
+  }));
+  $$('[data-acc-field="contentMode"]').forEach(el => el.addEventListener('change', e => {
+    const m = getContentMode(e.target.value);
+    d.contentMode = m.id; d.recommendedSkillIds = m.skills; d.productRole = m.productRole;
+    d.contentMix = [{ mode: m.id, pct: 100 }];
+    if (m.id === 'storyworld' && !d.storyWorld) d.storyWorld = { title: '', worldName: '', premise: '', setting: '', tone: '', season: 'S1', currentEpisode: 0, nextEpisode: 1, currentArc: '', cast: [], locations: [], continuityRules: [], forbidden: [] };
+  }));
 }
 
 function startAccountEdit() {
   const a = getAccount(state.accountId); if (!a) return;
   state.accountDraft = JSON.parse(JSON.stringify(a));
   state.accountEditing = true;
-  state.accountSection = 'info';
+  state.accountSection = 'positioning';
   renderAccountProfile();
 }
 
@@ -2921,9 +3469,11 @@ function openCreateAccount() {
       <div><label class="field-label">城市 <span class="required-star">*</span></label><input id="acc-city" class="field-input" placeholder="Lagos" /></div>
       <div><label class="field-label">语言 <span class="required-star">*</span></label><input id="acc-languages" class="field-input" placeholder="English / Nigerian Pidgin" /></div>
       <div><label class="field-label">负责人 <span class="required-star">*</span></label><input id="acc-owner" class="field-input" placeholder="EMEA Content Team" /></div>
-      <div><label class="field-label">账号类型</label><input id="acc-type" class="field-input" value="品牌官方" /></div>
+      <div><label class="field-label">账号身份</label><select id="acc-type" class="field-select">${ACCOUNT_ROLES.map(r => `<option>${esc(r)}</option>`).join('')}</select></div>
+      <div><label class="field-label">内容 / 制作模式</label><select id="acc-contentMode" class="field-select">${CONTENT_MODES.map(m => `<option value="${esc(m.id)}">${esc(m.label)} · ${esc(m.group)}</option>`).join('')}</select></div>
       <div><label class="field-label">时区</label><input id="acc-timezone" class="field-input" placeholder="WAT · UTC+1" /></div>
-      <div class="wide"><label class="field-label">账号定位</label><textarea id="acc-positioning" class="field-textarea" placeholder="一句话说明账号的内容定位"></textarea></div>
+      <div class="wide"><label class="field-label">定位标题</label><input id="acc-positioningTitle" class="field-input" placeholder="例如：Lagos After Hours / 夜行电台" /></div>
+      <div class="wide"><label class="field-label">账号定位</label><textarea id="acc-positioning" class="field-textarea" placeholder="一句话说明账号的内容定位 / 制作口径"></textarea></div>
       <div class="wide"><label class="field-label">账号简介</label><textarea id="acc-bio" class="field-textarea" placeholder="简介 / 受众 / 内容方向"></textarea></div>
     </div></div>
     <div class="modal-foot"><span class="source-line" style="margin-right:auto">${icon('sparkle')} 保存后可在 Agent 的账号档案里引用</span><button class="btn" data-close-modal="true">取消</button><button class="btn btn-primary" data-action="save-account">${icon('check')} 创建账号档案</button></div>`, 'wide');
@@ -2934,10 +3484,11 @@ function saveNewAccount() {
   const nameZh = v('acc-nameZh'); const nameEn = v('acc-nameEn'); const handle = v('acc-handle'); const platform = v('acc-platform');
   const region = v('acc-region'); const city = v('acc-city'); const languages = splitAccountList(v('acc-languages')); const owner = v('acc-owner');
   if (!nameZh || !nameEn || !handle || !platform || !region || !city || !languages.length || !owner) return toast('请先填写必填项：中文名、英文名、handle、平台、地区、城市、语言和负责人');
+  const contentMode = v('acc-contentMode') || 'official_product'; const mode = getContentMode(contentMode);
   const a = {
-    id: uid('acc'), brand: 'oraimo', nameZh, nameEn, handle, platform, accountType: v('acc-type') || '品牌官方', owner, status: '筹备中', region, city, languages,
+    id: uid('acc'), brand: 'oraimo', nameZh, nameEn, handle, platform, accountType: v('acc-type') || '品牌官方', contentMode, positioningTitle: v('acc-positioningTitle') || mode.label, owner, status: '筹备中', region, city, languages,
     timezone: v('acc-timezone') || '待补充', avatarText: (nameEn.replace(/[^A-Za-z]/g, '').slice(0, 2) || nameZh.slice(0, 2)).toUpperCase(),
-    avatarBg: 'linear-gradient(135deg, #5b7cfa 0%, #1d2b5e 100%)', bio: v('acc-bio'), positioning: v('acc-positioning'),
+    avatarBg: 'linear-gradient(135deg, #5b7cfa 0%, #1d2b5e 100%)', bio: v('acc-bio'), positioning: v('acc-positioning'), contentMix: [{ mode: contentMode, pct: 100 }], recommendedSkillIds: mode.skills, productRole: mode.productRole, productionProfile: {}, storyWorld: contentMode === 'storyworld' ? { title: '', worldName: '', premise: '', setting: '', tone: '', season: 'S1', currentEpisode: 0, nextEpisode: 1, currentArc: '', cast: [], locations: [], continuityRules: [], forbidden: [] } : null,
     targetAudience: '待补充', contentPillars: ['待补充'], mainCategories: ['音频'], titleFont: 'MiSans 半粗', bodyFont: 'MiSans 标准',
     platformLinks: [{ platform, handle, url: `https://www.${platform.toLowerCase().replace(/\s+/g, '')}.com/${handle.replace('@', '')}` }],
     benchmarks: [], businessRequirements: [],
@@ -3005,6 +3556,23 @@ const SCRIPT_PROFILES = {
     skipped: [
       { kind: '物品', name: '普通水壶 / 健身器械 / 街边路人', reason: '普通道具或背景，复用现有素材或跳过，不单独生成。' }
     ]
+  },
+  acc_lagos_story: {
+    title: 'Lagos After Hours · EP13 夜班频率',
+    presenterGender: '女',
+    voiceLanguage: 'English + Nigerian Pidgin',
+    shots: [
+      { time: '0–3s', visual: '拉各斯午夜电台直播室；Ada 戴着 {product} 对着麦克风说话，窗外是霓虹与夜班公交。', voice: '"You are listening to Lagos After Hours. It is 1:13 a.m."', text: 'EP13 · 夜班频率' },
+      { time: '3–8s', visual: '电台桌上放着 {product}；Ada 接起一位夜班司机的电话，直播室的指示灯闪了一下。', voice: '"Some calls are not for the show."', text: 'S1 · 最后一班车' },
+      { time: '8–12s', visual: 'Ada 走到天台，城市夜景；电话那头的人说出一句让她停住的话。', voice: '"The last bus is not empty."', text: '下一集：最后一班车' },
+      { time: '12–15s', visual: 'Ada 回到直播室，看向画面；下集预告落在黑场。', voice: '"Next episode: who is calling from the last bus?"', text: '下集预告 · EP14' }
+    ],
+    important: [
+      { kind: '场景', name: '夜行电台直播室 / 天台', importance: '高', reason: '剧情账号的固定世界观场景；必须有连续可复用的直播室与夜色天台。' }
+    ],
+    skipped: [
+      { kind: '物品', name: '普通话筒 / 咖啡杯 / 街边路人', reason: '普通道具与背景，复用现有素材，不单独生成。' }
+    ]
   }
 };
 
@@ -3035,6 +3603,13 @@ function applyScriptTokens(text, tokens) {
 }
 
 function matchHumansForAccount(a, profile) {
+  const cast = a && a.storyWorld && Array.isArray(a.storyWorld.cast) ? a.storyWorld.cast : [];
+  if (cast.length) {
+    return cast.map(c => {
+      const h = getHuman(c.humanId); if (!h) return null;
+      return { humanId: h.id, score: 200, reasons: [`剧情固定角色：${c.name || h.name} · ${c.role || '固定角色'}（连续性优先）`], locked: true };
+    }).filter(Boolean);
+  }
   const accountLangs = new Set(a.languages || []);
   const regionGroup = a.id === 'acc_ng' ? 'Africa' : a.id === 'acc_sa' ? 'Middle East' : a.id === 'acc_br' ? 'Americas' : null;
   return HUMANS.map(h => {
@@ -3057,8 +3632,11 @@ function buildScriptSession(p, ref, a, prompt) {
   const tokens = scriptTokens(p, a);
   const activeReq = (a.businessRequirements || []).find(r => r.status === '进行中');
   const candidates = matchHumansForAccount(a, profile);
+  const mode = getContentMode(a.contentMode);
   return {
     productId: p.id, accountId: a.id, refSetId: ref ? ref.id : null, prompt,
+    contentMode: mode.id, positioningTitle: a.positioningTitle || mode.label,
+    storyWorld: a.storyWorld ? { title: a.storyWorld.title, worldName: a.storyWorld.worldName, season: a.storyWorld.season, currentEpisode: a.storyWorld.currentEpisode, nextEpisode: a.storyWorld.nextEpisode, currentArc: a.storyWorld.currentArc, cast: a.storyWorld.cast || [] } : null,
     title: applyScriptTokens(profile.title, tokens),
     voiceLanguage: profile.voiceLanguage || a.languages.join(' / '),
     presenterGender: profile.presenterGender,
@@ -3084,13 +3662,15 @@ function renderScriptPage() {
   }
   const p = getProduct(s.productId); const a = getAccount(s.accountId); const ref = p ? getRef(p, s.refSetId) : null;
   const skill = getSkill(s.skillId || state.agentSkillId || 'general');
+  const mode = getContentMode(s.contentMode || (a && a.contentMode));
+  const story = s.storyWorld;
   const selectedHuman = getHuman(s.humanId);
   const humanConfirmed = !!s.humanConfirmed;
   const candidates = (s.humanCandidates || []).filter(c => getHuman(c.humanId)).map((c, i) => {
     const h = getHuman(c.humanId);
     return `<button class="match-card ${s.humanId === c.humanId ? 'selected' : ''}" data-action="script-human-select" data-human-id="${h.id}">
       ${image(humanImg(h, 0), h.name, 'match-img')}
-      <div class="match-info"><h4>${esc(h.name)}${i === 0 ? '<span class="first">系统首选</span>' : ''}</h4><div class="match-geo">${esc(h.country)} · ${h.age} 岁 · ${esc(h.gender)} · ${h.languages.join(' / ')}</div><div class="match-reason">${esc((c.reasons || []).join(' · '))}</div></div>
+      <div class="match-info"><h4>${esc(h.name)}${i === 0 ? `<span class="first ${c.locked ? 'locked' : ''}">${c.locked ? '剧情固定角色' : '系统首选'}</span>` : ''}</h4><div class="match-geo">${esc(h.country)} · ${h.age} 岁 · ${esc(h.gender)} · ${h.languages.join(' / ')}</div><div class="match-reason">${esc((c.reasons || []).join(' · '))}</div></div>
       <span class="match-radio">${icon('check')}</span>
     </button>`;
   }).join('');
@@ -3099,7 +3679,7 @@ function renderScriptPage() {
   const selectedScenes = s.important.filter(x => x.selected);
   const contextChips = [
     p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产</span></span>` : '',
-    a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(a.region)}</span></span>` : '',
+    a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(mode.short)} · ${esc(a.region)}</span></span>` : '',
     ref ? `<span class="agent-chip"><span class="chip-label">参考集 · ${esc(ref.name)}</span></span>` : '',
     skill ? `<span class="agent-chip skill-chip">${skill.image ? image(skill.image, skill.name) : `<span class="chip-skill-fallback">${icon('sparkle')}</span>`}<span class="chip-label">${esc(skill.name)}</span><span class="chip-sub">风格技能</span></span>` : ''
   ].filter(Boolean).join('');
@@ -3108,23 +3688,24 @@ function renderScriptPage() {
   view.innerHTML = `
     <div class="script-page">
       <div class="script-top">${back}<span class="badge badge-green">脚本已生成</span></div>
-      <div class="script-heading"><div><h1>脚本与生成计划</h1><p>系统已基于产品真值、账号本地化和业务需求生成脚本；数字人由系统自动匹配，需你确认。</p></div><div class="actions"><button class="btn btn-small admin-only" data-action="open-save-skill" data-return="script">${icon('sparkle')} 保存为技能</button><button class="btn btn-small" data-action="script-regenerate">${icon('sparkle')} 重新生成脚本</button></div></div>
+      <div class="script-heading"><div><h1>脚本与生成计划</h1><p>账号定位：${esc(s.positioningTitle || mode.label)} · ${esc(mode.label)}；系统已基于产品真值、账号本地化和业务需求生成脚本。</p></div><div class="actions"><button class="btn btn-small admin-only" data-action="open-save-skill" data-return="script">${icon('sparkle')} 保存为技能</button><button class="btn btn-small" data-action="script-regenerate">${icon('sparkle')} 重新生成脚本</button></div></div>
       <div class="script-context">${contextChips}</div>
       <div class="script-layout">
         <div class="script-main">
           <div class="script-card">
             <h2 class="script-card-title">${esc(s.title)}</h2>
             <div class="script-card-sub">${s.activeRequirement ? `业务需求：${esc(s.activeRequirement.title)} · ` : ''}${esc(s.voiceLanguage)} · 15 秒 / 9:16 · ${esc(a ? a.nameZh : '')}</div>
-            <div class="script-meta"><span class="meta-pill">时长 <strong>15 秒</strong></span><span class="meta-pill">比例 <strong>9:16</strong></span><span class="meta-pill">口播 <strong>${esc(s.voiceLanguage)}</strong></span><span class="meta-pill">风格 <strong>${esc(skill ? skill.name : '通用')}</strong></span>${ref ? `<span class="meta-pill">参考集 <strong>${esc(ref.name)}</strong></span>` : ''}</div>
+            <div class="script-meta"><span class="meta-pill">时长 <strong>15 秒</strong></span><span class="meta-pill">比例 <strong>9:16</strong></span><span class="meta-pill">口播 <strong>${esc(s.voiceLanguage)}</strong></span><span class="meta-pill">定位 <strong>${esc(mode.label)}</strong></span><span class="meta-pill">风格 <strong>${esc(skill ? skill.name : '通用')}</strong></span>${ref ? `<span class="meta-pill">参考集 <strong>${esc(ref.name)}</strong></span>` : ''}</div>
+            ${story ? `<div class="script-world-strip"><div><span class="eyebrow">WORLD BIBLE</span><b>${esc(story.title || '')}${story.worldName ? ' · ' + esc(story.worldName) : ''}</b></div><div><span>当前弧线</span>${esc(story.currentArc || '—')}</div><div><span>集数</span>${esc(story.season || 'S1')} · 下一集 EP${esc(story.nextEpisode ?? '—')}</div><div><span>固定角色</span>${esc((story.cast || []).map(c => c.name || (getHuman(c.humanId) || {}).name || '').filter(Boolean).join(' / ') || '待定')}</div></div>` : ''}
             <div class="script-shots">${s.shots.map((shot, i) => `<div class="shot-row"><div class="shot-time">${esc(shot.time)}<span>SHOT ${String(i + 1).padStart(2, '0')}</span></div><div class="shot-body"><div class="shot-visual">${esc(shot.visual)}</div><div class="shot-voice"><b>VOICE</b>${esc(shot.voice)}</div><div class="shot-text"><span class="label">ON-SCREEN</span>${esc(shot.text)}</div></div></div>`).join('')}</div>
             <div class="script-constraints"><h4>脚本带入的约束</h4><div class="tags">${activeRule ? (activeRule.mandatory || []).slice(0, 4).map(x => `<span class="tag">${esc(x)}</span>`).join('') + (activeRule.forbidden || []).slice(0, 4).map(x => `<span class="tag bad">禁止 · ${esc(x)}</span>`).join('') : ''}${productRules.map(x => `<span class="tag ${x.sev === '高' ? 'bad' : ''}">${esc(x.text)}</span>`).join('')}</div></div>
           </div>
         </div>
         <aside class="script-side">
           <div class="script-plan-card">
-            <div class="script-plan-head"><div><h3>自动匹配数字人</h3><p>按账号地区 / 语言 / 出镜气质匹配；系统只给候选，必须由你确认。</p></div><span class="auto">${icon('sparkle')} 系统匹配</span></div>
+            <div class="script-plan-head"><div><h3>${story ? '固定角色（剧情连续性）' : '自动匹配数字人'}</h3><p>${story ? '剧情账号优先固定角色；切换角色会破坏世界观连续性，必须由你确认。' : '按账号地区 / 语言 / 出镜气质匹配；系统只给候选，必须由你确认。'}</p></div><span class="auto">${icon('sparkle')} ${story ? '固定角色' : '系统匹配'}</span></div>
             <div class="match-list">${candidates || '<div class="small muted">暂无可用数字人，请先在数字人资产库补充。</div>'}</div>
-            <div class="match-confirm-row">${humanConfirmed ? `<span class="confirmed">${icon('check')} 已确认 ${selectedHuman ? esc(selectedHuman.name) : ''}</span>` : `<button class="btn btn-primary" data-action="script-human-confirm" ${!selectedHuman ? 'disabled' : ''}>${icon('check')} 确认数字人</button><span class="hint">确认后才会生成视频</span>`}</div>
+            <div class="match-confirm-row">${humanConfirmed ? `<span class="confirmed">${icon('check')} 已确认 ${selectedHuman ? esc(selectedHuman.name) : ''}</span>` : `<button class="btn btn-primary" data-action="script-human-confirm" ${!selectedHuman ? 'disabled' : ''}>${icon('check')} ${story ? '确认固定角色' : '确认数字人'}</button><span class="hint">确认后才会生成视频</span>`}</div>
           </div>
           <div class="script-plan-card">
             <div class="script-plan-head"><div><h3>场景 / 物品单独生成判断</h3><p>只标记影响叙事、产品正确性或本地化的高重要项；普通道具不单独生成。</p></div><span class="auto">${icon('sparkle')} 脚本分析</span></div>
@@ -3148,15 +3729,16 @@ function scriptFinalModal() {
   if (!s.humanConfirmed) return toast('请先确认数字人');
   const p = getProduct(s.productId); const a = getAccount(s.accountId); const h = getHuman(s.humanId);
   const skill = getSkill(s.skillId || 'general');
+  const mode = getContentMode(s.contentMode || (a && a.contentMode));
   const selected = s.important.filter(x => x.selected);
   const skipped = [...s.important.filter(x => !x.selected), ...s.skipped];
   openModal(`<div class="modal-head"><div><h2>视频生成计划已确认（演示）</h2><p>${esc(s.title)} · 15 秒 / 9:16</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
-    <div class="modal-body"><div class="ai-progress-card" style="text-align:left"><div style="display:flex;align-items:center;gap:10px">${icon('check')} <h3 style="margin:0">数字人已确认</h3></div><p style="margin-top:10px">${h ? esc(h.name) : '—'} · ${h ? esc(h.country) : ''} · ${h ? esc(h.languages.join(' / ')) : ''}</p><div class="ai-item" style="margin-top:12px"><div class="k">产品 / 账号</div><div class="v">${esc(p ? p.name : '—')} / ${esc(a ? a.nameZh : '—')} · ${esc(a ? a.region : '')}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">风格技能</div><div class="v">${esc(skill ? skill.name : '通用')}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">重要场景 / 物品</div><div class="v">${selected.length ? selected.map(x => `${esc(x.kind)} · ${esc(x.name)}`).join('；') : '无'}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">跳过项</div><div class="v">${skipped.length ? skipped.map(x => esc(x.name)).join('；') : '无'}</div></div><div class="uncertainty">${icon('alert')} 本演示只确认脚本、数字人、场景/物品生成计划；不接真实视频生成，不包含成片后质检。</div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-green">脚本</span><span class="badge badge-green">数字人已确认</span><span class="badge badge-green">风格 ${esc(skill ? skill.name : '通用')}</span>${selected.length ? '<span class="badge badge-green">场景/物品计划</span>' : ''}<span class="badge badge-ai">演示</span></div></div></div>
+    <div class="modal-body"><div class="ai-progress-card" style="text-align:left"><div style="display:flex;align-items:center;gap:10px">${icon('check')} <h3 style="margin:0">数字人已确认</h3></div><p style="margin-top:10px">${h ? esc(h.name) : '—'} · ${h ? esc(h.country) : ''} · ${h ? esc(h.languages.join(' / ')) : ''}</p><div class="ai-item" style="margin-top:12px"><div class="k">产品 / 账号</div><div class="v">${esc(p ? p.name : '—')} / ${esc(a ? a.nameZh : '—')} · ${esc(a ? a.region : '')}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">账号定位 / 制作模式</div><div class="v">${esc(s.positioningTitle || mode.label)} · ${esc(mode.label)}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">风格技能</div><div class="v">${esc(skill ? skill.name : '通用')}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">重要场景 / 物品</div><div class="v">${selected.length ? selected.map(x => `${esc(x.kind)} · ${esc(x.name)}`).join('；') : '无'}</div></div><div class="ai-item" style="margin-top:8px"><div class="k">跳过项</div><div class="v">${skipped.length ? skipped.map(x => esc(x.name)).join('；') : '无'}</div></div><div class="uncertainty">${icon('alert')} 本演示只确认脚本、数字人、场景/物品生成计划；不接真实视频生成，不包含成片后质检。</div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="badge badge-green">脚本</span><span class="badge badge-green">数字人已确认</span><span class="badge badge-green">定位 ${esc(mode.label)}</span><span class="badge badge-green">风格 ${esc(skill ? skill.name : '通用')}</span>${selected.length ? '<span class="badge badge-green">场景/物品计划</span>' : ''}<span class="badge badge-ai">演示</span></div></div></div>
     <div class="modal-foot"><button class="btn" data-close-modal="true">留在脚本页</button><button class="btn btn-primary" data-nav="products">返回产品资产库</button></div>`, 'narrow');
 }
 
 /* ---------- 灵感广场：风格技能 / 对话生成 / 爆款视频拆解 ---------- */
-function styleSkillCard(skill) {
+function styleSkillCard(skill, recommended = false) {
   const selected = state.agentSkillId === skill.id;
   const img = skill.image
     ? image(skill.image, skill.name, 'style-img')
@@ -3164,19 +3746,23 @@ function styleSkillCard(skill) {
   const origin = skill.origin === 'agent' ? '对话生成' : skill.origin === 'upload' ? '爆款生成' : '';
   return `<button class="style-card ${selected ? 'selected' : ''}" data-action="skill-select" data-skill-id="${esc(skill.id)}" title="${esc(skill.desc || '')}">
     ${img}
-    ${origin ? `<span class="style-origin">${origin}</span>` : ''}
+    ${origin ? `<span class="style-origin">${origin}</span>` : (recommended ? '<span class="style-recommend">账号推荐</span>' : '')}
     <span class="style-name">${esc(skill.name)}</span>
     ${selected ? `<span class="style-check">${icon('check')}</span>` : ''}
   </button>`;
 }
 
 function openSkillGallery() {
-  const official = SKILLS.map(styleSkillCard).join('');
+  const galleryAccount = state.creation.accountId ? getAccount(state.creation.accountId) : null;
+  const galleryMode = galleryAccount ? getContentMode(galleryAccount.contentMode) : null;
+  const galleryRec = new Set(galleryAccount ? getAccountRecommendedSkills(galleryAccount) : []);
+  const official = SKILLS.map(s => styleSkillCard(s, galleryRec.has(s.id))).join('');
   const custom = CUSTOM_SKILLS.map(styleSkillCard).join('');
   const hasScript = !!state.script;
   const officialSection = `<div class="skill-section-head"><div><h3>选择风格</h3><p>官方风格技能 · 先选风格，再结合产品 / 账号 / 数字人等上下文生成。</p></div><span class="skill-count">${SKILLS.length} 个官方技能</span></div><div class="style-grid">${official}</div>`;
   const customSection = `<div class="skill-section-head" ${CUSTOM_SKILLS.length ? '' : 'style="margin-top:22px"'}><div><h3>我的技能</h3><p>从 Agent 对话任务或爆款视频拆解生成；只保存在当前演示会话。</p></div><span class="skill-count">${CUSTOM_SKILLS.length} 个</span></div>${custom ? `<div class="style-grid">${custom}</div>` : `<div class="skill-empty"><span>${icon('sparkle')}</span><div><b>还没有我的技能</b><p>点右上角「上传爆款视频」，或在 Agent 脚本页点「保存为技能」。</p></div></div>`}`;
-  const body = CUSTOM_SKILLS.length ? (customSection + '<div style="height:22px"></div>' + officialSection) : (officialSection + customSection);
+  const accountNote = galleryAccount ? `<div class="skill-account-note"><span>当前账号</span><b>${esc(galleryAccount.nameZh)}</b>${modeBadge(galleryAccount.contentMode)}<span>按定位推荐：${esc(accountRecommendedSkillNames(galleryAccount).slice(0, 4).join(' / '))}</span></div>` : '';
+  const body = accountNote + (CUSTOM_SKILLS.length ? (customSection + '<div style="height:22px"></div>' + officialSection) : (officialSection + customSection));
   openModal(`<div class="modal-head skill-gallery-head"><div><h2>灵感广场</h2><p>选择风格技能；也可以上传爆款视频，或从当前 Agent 对话创建可复用技能。</p></div>
     <div class="skill-gallery-actions"><button class="btn btn-small btn-white admin-only" data-action="open-skill-upload">${icon('upload')} 上传爆款视频</button><button class="btn btn-small btn-white admin-only" data-action="open-save-skill" data-return="gallery" ${hasScript ? '' : 'disabled'} title="${hasScript ? '将当前脚本保存为技能' : '先在 Agent 生成脚本'}">${icon('sparkle')} 从当前对话创建</button><button class="modal-close" data-close-modal="true">${icon('x')}</button></div></div>
     <div class="modal-body skill-gallery-body">${body}<div class="skill-footnote">${icon('alert')} 演示：视频拆解为预置/模拟结果；上传和保存的技能需人工确认后使用。请确保上传的视频有可用授权。</div></div>`, 'dark');
@@ -3314,6 +3900,7 @@ function agentChecks(p, ref, a) {
   else {
     const reqs = (a.businessRequirements || []).filter(r => r.status !== '已完成').length;
     checks.push({ text: `账号档案：${a.nameZh}`, note: `${a.region} · ${a.platform} · ${reqs} 个业务需求`, warn: false, blocking: false });
+    if (!a.contentMode) checks.push({ text: '账号定位 / 制作模式未配置', note: '建议先在账号定位里配置', warn: true, blocking: false });
     if (reqs === 0) checks.push({ text: '账号暂无业务需求', note: '可选补充', warn: true, blocking: false });
   }
   if (p) checks.push({ text: '价格 / 促销：未配置', note: '外部投放前补充', warn: true, blocking: false });
@@ -3330,12 +3917,13 @@ function agentSummaryHtml(p, ref, a, skill) {
   if (ref) html += `<span class="ready-pill">${icon('check')} 参考集 ${esc(ref.name)}</span>`;
   if (p && !ref) html += `<span class="warn-pill">${icon('alert')} 未引用参考集（可选）</span>`;
   if (a) html += `<span class="ready-pill">${icon('check')} 账号 ${esc(a.nameZh)} · ${esc(a.region)} · ${accountActiveReqs(a)} 需求</span>`;
+  if (a) html += `<span class="ready-pill">${icon('sparkle')} 定位 ${esc(getContentMode(a.contentMode).label)}</span>`;
   if (skill) html += `<span class="ready-pill">${icon('sparkle')} 风格技能 ${esc(skill.name)}</span>`;
   if (p || a) html += `<span class="${blocking ? 'warn-pill' : 'ready-pill'}">${icon(blocking ? 'alert' : 'check')} ${blocking ? '脚本生成前检查有阻断项' : `可以生成脚本${warnings ? ` · ${warnings} 项提醒` : ''}`}</span>`;
   return html;
 }
 
-function renderAgent() {
+function renderBatchAgent() {
   const view = currentViewEl('create');
   const p = state.creation.productId ? getProduct(state.creation.productId) : null;
   let ref = p ? getRef(p, state.creation.refSetId) : null;
@@ -3349,7 +3937,7 @@ function renderAgent() {
   const chips = [
     skill ? `<span class="agent-chip skill-chip">${skill.image ? image(skill.image, skill.name) : `<span class="chip-skill-fallback">${icon('sparkle')}</span>`}<span class="chip-label">${esc(skill.name)}</span><span class="chip-sub">风格技能</span></span>` : '',
     p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产 · ${ref ? `参考集 ${esc(ref.name)}` : '暂无参考集'}</span><button class="chip-x" data-action="remove-agent-product" title="移除产品">${icon('x')}</button></span>` : '',
-    a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(a.region)} · ${esc(a.platform)}</span><button class="chip-x" data-action="remove-agent-account" title="移除账号">${icon('x')}</button></span>` : ''
+    a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(getContentMode(a.contentMode).short)} · ${esc(a.region)}</span><button class="chip-x" data-action="remove-agent-account" title="移除账号">${icon('x')}</button></span>` : ''
   ].filter(Boolean).join('');
   const summary = agentSummaryHtml(p, ref, a, skill);
   const emptyHint = !p && !a ? '<span class="agent-empty">还没有引用资产：点击左下角「资产库」选择产品资产和账号档案</span>' : '';
@@ -3360,6 +3948,7 @@ function renderAgent() {
         <div class="agent-kicker"><span class="dotmark"></span> GLOW AGENT · 当前角色 ${esc(state.role)}</div>
         <h1>让产品内容，有据可依。</h1>
         <p>描述你要做的视频，从左下角打开灵感广场选风格、引用产品资产和账号档案；数字人会在脚本生成后自动匹配。</p>
+        ${agentModeSwitch()}
       </div>
       <div class="agent-composer">
         <div class="agent-selected">${chips}${emptyHint}</div>
@@ -3387,6 +3976,110 @@ function renderAgent() {
   applyRole();
 }
 
+function agentModeSwitch() {
+  const mode = state.agentMode === 'batch' ? 'batch' : 'create';
+  return `<div class="agent-mode-switch" role="tablist" aria-label="Agent 模式">
+    <button class="agent-mode-tab ${mode === 'create' ? 'active' : ''}" data-action="agent-mode" data-mode="create">${icon('sparkle')} 创作模式 <span>对话 · 不强选资产</span></button>
+    <button class="agent-mode-tab ${mode === 'batch' ? 'active' : ''}" data-action="agent-mode" data-mode="batch">${icon('layers')} 批量模式 <span>结构化 · 按批量要求配置</span></button>
+  </div>`;
+}
+
+function renderAgent() {
+  if (state.agentMode === 'batch') return renderBatchAgent();
+  renderAgentChat();
+}
+
+function renderAgentChat() {
+  const view = currentViewEl('create');
+  const p = state.creation.productId ? getProduct(state.creation.productId) : null;
+  let ref = p ? getRef(p, state.creation.refSetId) : null;
+  if (p && !ref && p.refSets.length) { const first = p.refSets.find(r => r.status === '已确认'); if (first) { state.creation.refSetId = first.id; ref = first; } }
+  const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
+  const skill = getSkill(state.agentSkillId);
+  const chips = [
+    skill ? `<span class="agent-chip skill-chip">${skill.image ? image(skill.image, skill.name) : `<span class="chip-skill-fallback">${icon('sparkle')}</span>`}<span class="chip-label">${esc(skill.name)}</span><span class="chip-sub">风格技能</span></span>` : '',
+    p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产</span><button class="chip-x" data-action="remove-agent-product" title="移除产品">${icon('x')}</button></span>` : '',
+    a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(getContentMode(a.contentMode).short)} · ${esc(a.region)}</span><button class="chip-x" data-action="remove-agent-account" title="移除账号">${icon('x')}</button></span>` : ''
+  ].filter(Boolean).join('');
+  const messages = (state.chatMessages || []).map(m => {
+    if (m.role === 'user') return `<div class="chat-msg user"><div class="chat-bubble">${esc(m.text)}</div></div>`;
+    const tools = (m.tools || []).map(t => `<div class="chat-tool"><span class="chat-tool-dot"></span><b>${esc(t.label)}</b><span>${esc(t.detail || '')}</span></div>`).join('');
+    return `<div class="chat-msg assistant"><div class="chat-avatar">${icon('sparkle')}</div><div class="chat-bubble"><div class="chat-tool-list">${tools}</div><div class="chat-text">${esc(m.text)}</div></div></div>`;
+  }).join('');
+  const empty = !(state.chatMessages || []).length;
+  view.innerHTML = `
+    <div class="agent-page agent-chat-page">
+      <div class="agent-hero">
+        <div class="agent-kicker"><span class="dotmark"></span> GLOW AGENT · 当前角色 ${esc(state.role)}</div>
+        <h1>让产品内容，有据可依。</h1>
+        <p>创作模式直接对话：不必先选好所有资产；需要时把产品、账号、风格作为上下文带进来。</p>
+        ${agentModeSwitch()}
+      </div>
+      <div class="agent-chat-shell">
+        <div class="agent-chat-head">
+          <div><b>${icon('sparkle')} 创作对话</b><span>${state.chatBusy ? 'Agent 正在思考…' : 'AIGC Agent 对话能力 · 当前为演示对话'}</span></div>
+          <div class="agent-chat-head-actions"><button class="btn btn-small" data-action="open-skill-gallery">${icon('sparkle')} 灵感广场</button><button class="btn btn-small" data-action="open-agent-assets">${icon('box')} 资产库 ${(p ? 1 : 0) + (a ? 1 : 0)}</button><button class="btn btn-small" data-action="agent-chat-clear">清空</button></div>
+        </div>
+        <div class="agent-chat-context"><span class="context-label">对话上下文（选填）</span>${chips || '<span class="agent-empty">还没有引用资产：可以直接描述想法，或添加产品/账号</span>'}</div>
+        <div class="agent-chat-thread" id="agentChatThread">
+          ${empty ? `<div class="chat-welcome"><div class="chat-welcome-icon">${icon('sparkle')}</div><h2>继续说你想做什么</h2><p>你不需要先把产品、账号、风格全部选好。直接描述想法，Agent 会在对话里继续确认；需要拍板时才停下来问你。</p><div class="chat-welcome-tags"><span>${icon('clock')} 对话式</span><span>${icon('box')} 资产可后补</span><span>${icon('sparkle')} 工具卡 / 人审</span></div></div>` : `<div class="chat-message-list">${messages}</div>`}
+        </div>
+        <div class="agent-chat-composer">
+          <textarea id="agentChatInput" class="agent-chat-input" placeholder="直接说你想做什么，例如：为 OpenPods 做一条尼日利亚剧情短视频，但不用先帮我选完所有账号资产">${esc(state.chatInput || '')}</textarea>
+          <div class="agent-chat-composer-foot"><div class="agent-chat-composer-hint">${icon('info')} 当前为静态演示对话；接入 AIGC Agent bridge 后切换为真实工具流。</div><button class="agent-chat-send" data-action="agent-chat-send" ${state.chatBusy ? 'disabled' : ''}>${state.chatBusy ? '思考中…' : '发送'} ${state.chatBusy ? '' : icon('arrow-right')}</button></div>
+        </div>
+      </div>
+      <div class="agent-suggestions">${['先聊创意，再补资产', '用这个账号的口吻写脚本', '先给我 2 个脚本方向'].map(text => `<button class="agent-suggestion" data-action="agent-chat-suggestion" data-prompt="${esc(text)}">${esc(text)}</button>`).join('')}</div>
+      <div class="agent-footnote">GLOW AGENT · <b>创作模式</b> · 对话上下文可选 · 真实 Agent 接入走 chat-only bridge · 本演示不接真实视频生成</div>
+    </div>`;
+  const ta = document.getElementById('agentChatInput');
+  if (ta) {
+    ta.addEventListener('input', e => { state.chatInput = e.target.value; });
+    ta.focus();
+  }
+  const thread = document.getElementById('agentChatThread');
+  if (thread) thread.scrollTop = thread.scrollHeight;
+  applyRole();
+}
+
+function agentChatSend() {
+  if (state.chatBusy) return;
+  const text = (state.chatInput || '').trim();
+  if (!text) return toast('先输入一句你想做什么');
+  const p = state.creation.productId ? getProduct(state.creation.productId) : null;
+  const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
+  const skill = getSkill(state.agentSkillId);
+  state.chatMessages.push({ role: 'user', text });
+  state.chatInput = ''; state.chatBusy = true;
+  renderAgentChat();
+  const ctx = { product: p ? p.name : null, account: a ? a.nameZh : null, mode: a ? getContentMode(a.contentMode).label : null, skill: skill ? skill.name : null, text };
+  const bridge = window.__GLOW_AGENT_BRIDGE__ || null;
+  const finish = reply => { state.chatBusy = false; state.chatMessages.push(reply); renderAgentChat(); };
+  const go = async () => {
+    if (bridge) {
+      try {
+        const r = await fetch(bridge + '/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ctx) });
+        const d = await r.json();
+        if (d && d.ok) return finish({ role: 'assistant', text: d.text || 'Agent 已返回。', tools: d.tools || [] });
+      } catch (e) { /* fall back to static demo */ }
+    }
+    setTimeout(() => {
+      const tools = [];
+      if (a) tools.push({ label: '读取账号档案', detail: `${a.nameZh} · ${getContentMode(a.contentMode).label}` });
+      if (p) tools.push({ label: '读取产品真值', detail: `${p.name} · ${p.completeness}%` });
+      tools.push({ label: '整理对话上下文', detail: '未强制选择全部资产' });
+      let reply = '';
+      if (a) reply += `已带入账号「${a.nameZh}」，定位是「${getContentMode(a.contentMode).label}」${a.positioningTitle ? `（${a.positioningTitle}）` : ''}。`;
+      if (p) reply += `产品「${p.name}」的产品真值已进入上下文。`;
+      if (!a && !p) reply += '创作模式不要求先把产品/账号/风格全部选好；你可以直接描述想法，我会在对话里补上下文。';
+      reply += '\n\n当前为静态演示对话。真实 AIGC Agent 的对话/工具事件通过本机 chat-only bridge 返回，届时这里会显示流式回复、工具调用和人审卡。';
+      finish({ role: 'assistant', text: reply, tools });
+    }, 900);
+  };
+  go();
+}
+
+
 function openAgentAssets(tab = 'products') {
   state.agentPanelTab = tab || 'products';
   renderAgentPanel();
@@ -3404,7 +4097,7 @@ function renderAgentPanel() {
   const accounts = ACCOUNTS.filter(x => accountRegion === '全部' || x.region === accountRegion);
   const accountPanel = `<div class="asset-panel-note">账号档案 · 选择账号后会带入地区、本地化运营/制作要求、内容方向与业务需求；账号不替代产品真值。</div>
     <div class="asset-panel-filters"><select class="select" data-panel-account-region><option value="全部">地区：全部</option>${accountRegions.map(v => `<option value="${esc(v)}" ${accountRegion === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select><span class="small muted" style="align-self:center">账号档案可同时关联产品</span></div>
-    ${accounts.length ? `<div class="account-list-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${accounts.map(x => `<article class="account-card ${a && a.id === x.id ? 'selected' : ''}" data-panel-account="${x.id}" data-action="panel-account"><div class="ac-top">${accountAvatar(x, 'small')}<div class="ac-main"><h3>${esc(x.nameZh)}</h3><div class="ac-handle">${esc(x.nameEn)} · ${esc(x.handle)}</div><div class="ac-region">${icon('globe')} ${esc(x.region)} · ${esc(x.city)}</div></div>${platformBadge(x.platform)}</div><div class="ac-metrics"><div class="ac-metric"><div class="k">粉丝</div><div class="v">${formatCompact(x.traffic?.followers)}</div></div><div class="ac-metric"><div class="k">30 天播放</div><div class="v">${formatCompact(x.traffic?.views30d)}</div></div><div class="ac-metric"><div class="k">互动率</div><div class="v">${x.traffic?.engagement || 0}%</div></div></div><div class="ac-foot"><span class="account-live"><i></i> 实时</span><span><span class="req-count">${accountActiveReqs(x)}</span> 个业务需求</span><span class="arrow">${a && a.id === x.id ? '已引用' : '选择'}</span></div></article>`).join('')}</div>` : `<div class="empty-state" style="padding:34px 20px">没有匹配的账号。</div>`}
+    ${accounts.length ? `<div class="account-list-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">${accounts.map(x => `<article class="account-card ${a && a.id === x.id ? 'selected' : ''}" data-panel-account="${x.id}" data-action="panel-account"><div class="ac-top">${accountAvatar(x, 'small')}<div class="ac-main"><h3>${esc(x.nameZh)}</h3><div class="ac-handle">${esc(x.nameEn)} · ${esc(x.handle)}</div><div class="ac-region">${icon('globe')} ${esc(x.region)} · ${esc(x.city)}</div><div class="ac-mode">${modeBadge(x.contentMode)}</div></div>${platformBadge(x.platform)}</div><div class="ac-metrics"><div class="ac-metric"><div class="k">粉丝</div><div class="v">${formatCompact(x.traffic?.followers)}</div></div><div class="ac-metric"><div class="k">30 天播放</div><div class="v">${formatCompact(x.traffic?.views30d)}</div></div><div class="ac-metric"><div class="k">互动率</div><div class="v">${x.traffic?.engagement || 0}%</div></div></div><div class="ac-foot"><span class="account-live"><i></i> 实时</span><span><span class="req-count">${accountActiveReqs(x)}</span> 个业务需求</span><span class="arrow">${a && a.id === x.id ? '已引用' : '选择'}</span></div></article>`).join('')}</div>` : `<div class="empty-state" style="padding:34px 20px">没有匹配的账号。</div>`}
     <div class="form-inline-note" style="margin-top:12px">没有合适的账号？ <button class="btn btn-small admin-only" data-action="create-account" style="margin-left:6px">${icon('plus')} 创建账号档案</button></div>`;
   openModal(`<div class="modal-head"><div><h2>参考集与资产</h2><p>产品资产与账号档案分开引用；数字人会在脚本生成后自动匹配</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
     <div class="asset-panel-tabs"><button class="${tab === 'products' ? 'active' : ''}" data-action="panel-tab" data-panel-tab="products">产品资产库</button><button class="${tab === 'accounts' ? 'active' : ''}" data-action="panel-tab" data-panel-tab="accounts">账号档案</button></div>
