@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Glow Agent × 灵感广场 × 资产库 × 账号档案 · 可点击 Demo v0.9。演示数据、预置 AI 结果，不接真实模型。" />
+  <meta name="description" content="Glow 内部版 Demo v1.0：洞察工作台、资产中心、批量生产与可点击脚本链路。演示数据、预置 AI 结果，不接真实外部数据源。" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta property="og:title" content="Glow Agent × 灵感广场 × 资产库 Demo v0.9" />
-  <meta property="og:description" content="从灵感广场选风格、从对话/爆款视频创建技能，再用产品与账号上下文交给 Agent 生成脚本。" />
+  <meta property="og:title" content="Glow 内部版 Demo v1.0" />
+  <meta property="og:description" content="洞察工作台、资产中心、批量生产和脚本/视频链路。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://lxw611.github.io/glow-demo/og-image.png" />
-  <title>Glow · Agent × 灵感广场 × 资产库 × 账号档案 Demo v0.9</title>
+  <title>Glow · 内部版 Demo v1.0</title>
   <style>
 :root {
   --bg: #f4f6fa;
@@ -1360,6 +1360,243 @@ p { margin-bottom: 0; }
   .video-chat-panel { min-height: 480px; }
 }
 
+/* ============================================================
+   v1.0 internal edition: nav hub, insight workbench, version switch
+   ============================================================ */
+.version-switch { display: flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #f1f4f9; }
+.version-tab { border: 0; background: transparent; color: #67768a; border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.version-tab:hover { color: #27364e; background: rgba(255,255,255,.65); }
+.version-tab.active { color: #fff; background: #111827; box-shadow: 0 2px 7px rgba(15,23,42,.16); }
+.asset-tabs { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: -6px 0 18px; padding: 8px 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 10px rgba(15,23,42,.035); }
+.asset-tabs-label { display: flex; align-items: center; gap: 6px; color: #56657a; font-weight: 750; font-size: 12px; padding-left: 5px; white-space: nowrap; }
+.asset-tabs-label .icon { width: 15px; height: 15px; color: #6a7b91; }
+.asset-tab-list { display: flex; align-items: center; flex-wrap: wrap; gap: 3px; }
+.asset-tab { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; background: transparent; color: #67758a; border-radius: 9px; padding: 7px 10px; font-size: 11.5px; font-weight: 650; }
+.asset-tab .icon { width: 15px; height: 15px; opacity: .85; }
+.asset-tab b { font-size: 10px; border-radius: 20px; padding: 1px 6px; color: #6b7b91; background: #eef2f8; }
+.asset-tab:hover { background: #f7f9fd; color: #33465f; }
+.asset-tab.active { background: #eef4ff; border-color: #d6e3ff; color: #2c4c8c; }
+.asset-tab.active b { background: #fff; color: #2c4c8c; }
+
+.insight-page { max-width: 1420px; margin: 0 auto; }
+.insight-head { margin-bottom: 16px; }
+.insight-layout { display: grid; grid-template-columns: 294px minmax(0, 1fr); gap: 16px; align-items: start; }
+.insight-side { position: sticky; top: 82px; background: #fff; border: 1px solid var(--line); border-radius: 15px; box-shadow: var(--shadow); padding: 14px; max-height: calc(100vh - 100px); overflow: auto; }
+.insight-side-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.insight-side-head h3 { margin: 0 0 3px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.insight-side-head h3 .icon { width: 15px; height: 15px; color: #5478c9; }
+.insight-side-head p { margin: 0; color: #8b98a9; font-size: 10px; }
+.insight-side-count { color: #6b7b91; background: #f2f5fa; border: 1px solid #e7edf6; border-radius: 20px; font-size: 9.5px; padding: 2px 7px; white-space: nowrap; }
+.insight-tabs { display: flex; gap: 5px; margin-bottom: 8px; background: #f5f7fb; border: 1px solid #eef2f7; padding: 3px; border-radius: 9px; }
+.insight-tab { flex: 1; border: 0; background: transparent; color: #7a8798; border-radius: 7px; padding: 5px 4px; font-size: 10px; font-weight: 650; }
+.insight-tab.active { background: #fff; color: #24344d; box-shadow: 0 1px 4px rgba(15,23,42,.08); }
+.insight-rank-list { display: grid; gap: 4px; }
+.insight-rank { display: grid; grid-template-columns: 20px 48px minmax(0,1fr) 14px; gap: 7px; align-items: center; width: 100%; border: 1px solid transparent; background: transparent; border-radius: 10px; padding: 7px 5px; text-align: left; color: var(--ink); }
+.insight-rank:hover { background: #f8fafd; }
+.insight-rank.is-selected { background: #f4f7ff; border-color: #c7d8ff; }
+.insight-rank-no { color: #a1aebe; font-size: 9px; font-weight: 750; text-align: center; }
+.insight-rank.is-selected .insight-rank-no { color: #4164b8; }
+.insight-rank-cover { width: 48px; height: 64px; border-radius: 7px; overflow: hidden; background: #e9eef6; }
+.insight-rank-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.insight-rank-copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.insight-rank-copy strong { font-size: 10.5px; line-height: 1.35; font-weight: 700; }
+.insight-rank-copy small { color: #8b98a9; font-size: 9px; line-height: 1.35; }
+.insight-rank-copy em { font-style: normal; width: max-content; color: #6e5b2d; background: #fff5df; border: 1px solid #f0deba; border-radius: 4px; padding: 1px 5px; font-size: 8.5px; }
+.insight-rank-arrow { color: #b1bdcc; }
+.insight-rank-arrow .icon { width: 13px; height: 13px; }
+.insight-side-foot { display: flex; align-items: flex-start; gap: 6px; color: #909daf; font-size: 9.5px; line-height: 1.55; border-top: 1px solid #edf2f8; margin-top: 10px; padding-top: 10px; }
+.insight-side-foot .icon { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; color: #c2924c; }
+.insight-empty { color: var(--muted); font-size: 12px; text-align: center; padding: 20px 8px; }
+
+.insight-main { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.insight-task-card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 16px; box-shadow: var(--shadow); }
+.insight-task-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.insight-task-head h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.insight-task-head h3 .icon { color: #5575c4; width: 17px; height: 17px; }
+.insight-task-head p { margin: 0; color: #8b98a9; font-size: 11px; line-height: 1.5; }
+.insight-task-status { display: inline-flex; align-items: center; border: 1px solid #d9e7df; background: #edf8f2; color: #25724e; border-radius: 20px; padding: 4px 8px; font-size: 9.5px; font-weight: 650; white-space: nowrap; }
+.insight-core-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 8px; }
+.insight-core-head span { color: #31435a; font-size: 11px; font-weight: 750; }
+.insight-core-head small { color: #99a7b8; font-size: 9.5px; }
+.insight-core-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px 12px; }
+.insight-field { min-width: 0; }
+.insight-field-wide { grid-column: 1 / -1; }
+.insight-field label, .insight-adv-field label, .insight-demand-head label, .insight-arch-q label { display: block; color: #596a80; font-size: 10px; font-weight: 650; margin-bottom: 4px; }
+.insight-field label small, .insight-demand-head label small { color: #9ca9b9; font-weight: 500; margin-left: 4px; }
+.insight-select, .insight-input { width: 100%; border: 1px solid #e1e8f2; border-radius: 8px; background: #fbfcff; color: #30425a; font-family: inherit; font-size: 11px; padding: 7px 8px; outline: 0; min-height: 34px; }
+.insight-select:focus, .insight-input:focus, .insight-demand-input:focus { border-color: #a8bff2; box-shadow: 0 0 0 3px rgba(53,107,255,.08); }
+.insight-asset-selects { display: grid; grid-template-columns: auto minmax(0,1fr) auto minmax(0,1fr); gap: 7px; align-items: center; }
+.insight-asset-selects > span { color: #8a98aa; font-size: 10px; white-space: nowrap; }
+.insight-chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.insight-chip { border: 1px solid #e0e7f1; background: #fbfcfe; color: #617188; border-radius: 6px; padding: 5px 7px; font-size: 10px; font-weight: 600; line-height: 1.15; }
+.insight-chip:hover { border-color: #b7c8e5; background: #f7faff; }
+.insight-chip.selected { background: #111827; border-color: #111827; color: #fff; }
+.insight-advanced { margin-top: 13px; border-top: 1px solid #edf2f8; padding-top: 12px; }
+.insight-advanced summary { display: flex; align-items: center; gap: 6px; cursor: pointer; list-style: none; color: #40526a; font-size: 11.5px; font-weight: 750; }
+.insight-advanced summary::-webkit-details-marker { display: none; }
+.insight-advanced summary .icon { width: 15px; height: 15px; color: #6e7f96; }
+.insight-advanced summary span { color: #8a98aa; font-weight: 500; font-size: 10px; }
+.insight-advanced summary small { margin-left: auto; color: #a3afbe; font-weight: 500; font-size: 9.5px; }
+.insight-advanced[open] summary { margin-bottom: 12px; }
+.insight-adv-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.insight-adv-group { border: 1px solid #eef2f8; background: #fbfcff; border-radius: 10px; padding: 10px; }
+.insight-adv-group h4 { margin: 0 0 9px; color: #41536c; font-size: 11px; }
+.insight-adv-field { margin-bottom: 8px; }
+.insight-adv-field:last-child { margin-bottom: 0; }
+.insight-readonly { border-top: 1px dashed #e0e8f2; margin-top: 8px; padding-top: 8px; }
+.insight-readonly > span { color: #9aa7b7; font-size: 9px; display: block; margin-bottom: 5px; }
+.insight-readonly > div { margin-bottom: 5px; }
+.insight-readonly b { display: block; color: #68798e; font-size: 9.5px; }
+.insight-readonly p { margin: 2px 0 0; color: #8b99aa; font-size: 9px; line-height: 1.45; }
+.insight-hint { color: #9aa7b8; font-size: 9px; line-height: 1.5; margin: 5px 0 0; }
+.insight-demand { border-top: 1px solid #edf2f8; margin-top: 13px; padding-top: 13px; }
+.insight-demand-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.insight-demand-head p { margin: 0 0 7px; color: #95a2b3; font-size: 9.5px; line-height: 1.45; }
+.insight-ai-chip { display: inline-flex; align-items: center; gap: 5px; color: #6c5a31; background: #fff7e8; border: 1px solid #f2dfbb; border-radius: 6px; padding: 4px 7px; font-size: 9.5px; white-space: nowrap; }
+.insight-ai-chip .icon { width: 12px; height: 12px; color: #ca9248; }
+.insight-demand-input { width: 100%; min-height: 74px; resize: vertical; border: 1px solid #e1e8f2; border-radius: 9px; background: #fbfcff; color: #35475e; padding: 10px; font-family: inherit; font-size: 11.5px; line-height: 1.55; outline: 0; }
+.insight-ai-summary, .insight-ai-questions { border: 1px solid #e2eafb; background: #f5f8ff; border-radius: 9px; padding: 8px 10px; margin-top: 8px; color: #4a5d78; font-size: 10.5px; line-height: 1.5; display: flex; align-items: flex-start; gap: 5px; flex-wrap: wrap; }
+.insight-ai-summary b { color: #3b54a0; }
+.insight-ai-summary span { flex: 1; min-width: 180px; }
+.insight-ai-questions { border-color: #f0e2c7; background: #fffaf2; color: #7c623d; }
+.insight-ai-questions b { color: #8a683a; }
+.insight-ai-questions span { background: #fff; border: 1px solid #f0dfbf; border-radius: 5px; padding: 2px 6px; font-size: 9.5px; }
+.insight-demand-foot { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin-top: 10px; }
+.insight-demand-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.insight-results { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 14px; box-shadow: var(--shadow); }
+.insight-results-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.insight-results-head h3 { margin: 0 0 3px; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.insight-results-head h3 .icon { width: 16px; height: 16px; color: #5b78bf; }
+.insight-results-head span { color: #8d9aac; font-size: 10px; }
+.insight-results-head b { color: #7f8ea1; font-weight: 650; }
+.insight-running { display: flex; align-items: center; gap: 9px; color: #71839a; background: #f8faff; border: 1px solid #e2ebf9; border-radius: 10px; padding: 16px; font-size: 11px; }
+.insight-report-empty { border: 1px dashed #dce6f2; border-radius: 11px; padding: 22px; color: #8f9caf; text-align: center; font-size: 11px; }
+.insight-result-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; border: 1px solid #e4ebf4; border-radius: 12px; padding: 10px; margin-bottom: 9px; background: #fff; transition: border-color .16s ease, box-shadow .16s ease; }
+.insight-result-card:last-child { margin-bottom: 0; }
+.insight-result-card:hover { border-color: #c9d8f2; box-shadow: 0 5px 16px rgba(37,64,110,.06); }
+.insight-result-card.is-selected { border-color: #93b1fb; box-shadow: 0 0 0 2px rgba(85,119,207,.12); }
+.insight-result-cover { position: relative; min-height: 152px; border-radius: 9px; overflow: hidden; background: #eef2f8; }
+.insight-result-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.insight-status { position: absolute; left: 7px; bottom: 7px; background: rgba(13,24,40,.82); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 5px; padding: 3px 6px; font-size: 8.5px; backdrop-filter: blur(4px); }
+.insight-result-body { min-width: 0; }
+.insight-result-kicker { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; color: #8492a5; font-size: 9.5px; margin-bottom: 4px; }
+.insight-result-kicker .icon { width: 12px; height: 12px; }
+.insight-demo { display: inline-flex; align-items: center; color: #8c6b2c; background: #fff5df; border: 1px solid #f0dfbe; border-radius: 4px; padding: 1px 5px; font-size: 8px; margin-left: 3px; }
+.insight-result-body h4 { margin: 0 0 5px; font-size: 13px; color: #1e2e44; }
+.insight-result-body p { margin: 0 0 7px; color: #738196; font-size: 10.5px; line-height: 1.55; }
+.insight-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.insight-tag { display: inline-flex; align-items: center; color: #5e6f84; background: #f4f7fb; border: 1px solid #e4ebf5; border-radius: 4px; padding: 2px 5px; font-size: 8.5px; }
+.insight-result-meta { display: flex; flex-wrap: wrap; gap: 9px; color: #8694a7; font-size: 9px; border-top: 1px dashed #e9eff7; padding-top: 6px; }
+.insight-result-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.insight-result-meta .icon { width: 12px; height: 12px; }
+.insight-result-actions { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+.insight-detail-hero { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 14px; margin-bottom: 14px; }
+.insight-detail-hero img { width: 100%; border-radius: 11px; display: block; background: #eef2f8; }
+.insight-detail-hero h3 { margin: 3px 0 7px; font-size: 17px; }
+.insight-detail-hero p { color: #6f7f93; font-size: 11.5px; line-height: 1.6; }
+.insight-detail-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 14px; }
+.insight-detail-grid h4 { margin: 0 0 8px; font-size: 11px; color: #40526a; }
+.insight-beats { display: grid; gap: 6px; }
+.insight-beats > div { display: flex; align-items: flex-start; gap: 8px; border: 1px solid #e8eef7; background: #fbfcff; border-radius: 8px; padding: 7px 8px; color: #5d6f85; font-size: 10.5px; line-height: 1.45; }
+.insight-beats b { color: #95a3b5; font-size: 9px; padding-top: 1px; }
+.insight-detail-note p { margin: 0 0 7px; color: #728196; font-size: 10.5px; line-height: 1.5; }
+.insight-detail-note p b { color: #42546e; }
+.insight-source-chip { background: #f8f5ff; border-color: #e8dcff; }
+.insight-source-chip .chip-label { color: #5d4594; }
+
+.insight-arch-source { border: 1px solid #e7edf7; background: #fbfcff; border-radius: 10px; padding: 10px; margin-bottom: 12px; }
+.insight-arch-source b { display: block; font-size: 13px; margin: 5px 0 3px; }
+.insight-arch-source p { margin: 0; color: #75849a; font-size: 10.5px; line-height: 1.5; }
+.insight-arch-questions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 9px; margin-bottom: 12px; }
+.insight-arch-q small { display: block; color: #95a2b3; font-size: 9px; line-height: 1.4; margin-top: 4px; }
+.insight-arch-preview { border: 1px solid #e5edf8; border-radius: 10px; padding: 10px; background: #fff; }
+.insight-arch-preview-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.insight-arch-preview-head h4 { margin: 0; font-size: 11.5px; }
+.insight-arch-preview-head span { color: #8b98aa; font-size: 9.5px; }
+.insight-arch-question-note { display: flex; align-items: flex-start; gap: 6px; color: #866633; background: #fffaf1; border: 1px solid #f2e1c2; border-radius: 8px; padding: 8px 9px; font-size: 10px; line-height: 1.5; margin-top: 10px; }
+.insight-arch-question-note .icon { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; }
+
+/* inspiration page */
+.inspiration-page { max-width: 1280px; margin: 0 auto; }
+.inspiration-section { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.inspiration-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.inspiration-section-head h3 { margin: 0 0 3px; font-size: 14px; }
+.inspiration-section-head p { margin: 0; color: #8a98aa; font-size: 10.5px; }
+.inspiration-section .skill-count { color: #5a6c83; background: #f5f7fb; border-color: #e7edf5; }
+.inspiration-section .style-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.inspiration-empty { border: 1px dashed #dce5f0; border-radius: 10px; padding: 18px; color: #8e9bae; font-size: 11px; display: flex; align-items: center; gap: 7px; }
+.inspiration-note { display: flex; align-items: flex-start; gap: 6px; color: #8794a6; font-size: 10px; line-height: 1.5; padding: 0 3px; }
+.inspiration-note .icon { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; color: #c3924c; }
+
+/* projects */
+.projects-page { max-width: 1240px; margin: 0 auto; }
+.project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.project-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+.project-card-top { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.project-card h3 { margin: 5px 0 10px; font-size: 16px; }
+.project-meta { display: flex; flex-direction: column; gap: 6px; color: #75849a; font-size: 10.5px; }
+.project-meta span { display: flex; align-items: center; gap: 6px; }
+.project-meta .icon { width: 14px; height: 14px; color: #8fa0b7; }
+.project-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid #edf2f8; margin-top: 12px; padding-top: 10px; color: #7b899c; font-size: 10.5px; }
+.project-note { display: flex; align-items: flex-start; gap: 6px; color: #8d9aac; font-size: 10px; line-height: 1.5; margin-top: 14px; }
+.project-note .icon { width: 13px; height: 13px; flex: 0 0 auto; margin-top: 1px; color: #c39a5c; }
+
+/* template modal */
+.template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.template-card { text-align: left; border: 1px solid #e1e9f4; background: #fbfcff; border-radius: 12px; padding: 13px; color: #2f425b; min-height: 155px; }
+.template-card:hover { border-color: #b9cdf4; background: #f7faff; }
+.template-ic { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: #eef4ff; color: #4a6ec5; margin-bottom: 9px; }
+.template-card b { display: block; font-size: 12px; margin-bottom: 5px; }
+.template-card p { color: #7b899c; font-size: 10px; line-height: 1.5; margin-bottom: 8px; }
+.template-card em { display: block; color: #9a6c31; font-style: normal; font-size: 9px; line-height: 1.4; }
+
+/* store preview (next stage) */
+.app.store-mode { grid-template-columns: minmax(0, 1fr); }
+.app.store-mode .sidebar { display: none; }
+.app.store-mode .role-switch { display: none; }
+.store-preview-page { max-width: 1180px; margin: 0 auto; }
+.store-preview-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 18px 0 18px; }
+.store-preview-head h1 { font-size: 29px; letter-spacing: -.03em; margin: 0 0 6px; }
+.store-preview-head p { color: #7d8a9d; font-size: 13px; }
+.store-preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.store-preview-card { background: #fff; border: 1px solid var(--line); border-radius: 15px; padding: 18px; box-shadow: var(--shadow); }
+.store-preview-card > span { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: #fdf1e5; color: #cb6f2c; margin-bottom: 10px; }
+.store-preview-card h3 { margin: 0 0 6px; font-size: 14px; }
+.store-preview-card p { margin: 0; color: #7c8a9d; font-size: 11px; line-height: 1.55; }
+.store-preview-note { display: flex; align-items: flex-start; gap: 7px; color: #856b3c; background: #fffaf1; border: 1px solid #f0dfbf; border-radius: 11px; padding: 11px 12px; font-size: 10.5px; line-height: 1.55; margin-top: 14px; }
+.store-preview-actions { margin-top: 16px; }
+
+@media (max-width: 1280px) {
+  .inspiration-section .style-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .insight-layout { grid-template-columns: 270px minmax(0, 1fr); }
+}
+@media (max-width: 1050px) {
+  .insight-layout { grid-template-columns: 1fr; }
+  .insight-side { position: static; max-height: none; }
+  .insight-rank-list { grid-template-columns: 1fr 1fr; }
+  .insight-adv-groups { grid-template-columns: 1fr; }
+  .inspiration-section .style-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .store-preview-grid, .project-grid { grid-template-columns: 1fr; }
+  .version-switch { order: 5; }
+}
+@media (max-width: 760px) {
+  .asset-tabs { align-items: flex-start; flex-direction: column; gap: 6px; }
+  .insight-task-head, .insight-results-head, .insight-demand-foot, .inspiration-section-head { align-items: flex-start; flex-direction: column; }
+  .insight-core-grid { grid-template-columns: 1fr; }
+  .insight-asset-selects { grid-template-columns: auto minmax(0,1fr); }
+  .insight-result-card { grid-template-columns: 1fr; }
+  .insight-result-cover { min-height: 150px; }
+  .insight-detail-hero { grid-template-columns: 1fr; }
+  .insight-detail-grid { grid-template-columns: 1fr; }
+  .insight-arch-questions { grid-template-columns: 1fr; }
+  .insight-adv-groups { grid-template-columns: 1fr; }
+  .template-grid { grid-template-columns: 1fr; }
+  .store-preview-head { flex-direction: column; }
+  .version-tab { font-size: 10px; padding: 4px 6px; }
+  .inspiration-section .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 </style>
 </head>
 <body>
@@ -1404,25 +1641,19 @@ p { margin-bottom: 0; }
         <div><div class="brand-name">GLOW</div><div class="brand-sub">AIGC 创作工作室</div></div>
       </div>
 
-      <div class="nav-section-label">创作与资产</div>
+      <div class="nav-section-label">工作台</div>
       <nav class="nav">
+        <button class="nav-item" data-nav="insight"><svg class="icon"><use href="#i-sparkle"></use></svg><span>洞察</span></button>
         <button class="nav-item" data-nav="create"><svg class="icon"><use href="#i-create"></use></svg><span>创作</span></button>
-        <button class="nav-item" data-nav="products"><svg class="icon"><use href="#i-box"></use></svg><span>产品资产库</span></button>
-        <button class="nav-item" data-nav="humans"><svg class="icon"><use href="#i-users"></use></svg><span>数字人资产库</span><span class="nav-badge" data-badge="humans">13</span></button>
-        <button class="nav-item" data-nav="accounts"><svg class="icon"><use href="#i-account"></use></svg><span>账号档案</span><span class="nav-badge" data-badge="accounts">4</span></button>
-        <button class="nav-item" data-nav="brand"><svg class="icon"><use href="#i-shield"></use></svg><span>品牌公共素材</span></button>
-      </nav>
-
-      <div class="nav-section-label">工作区</div>
-      <nav class="nav">
-        <button class="nav-item is-muted" data-nav="templates"><svg class="icon"><use href="#i-layers"></use></svg><span>模板</span></button>
-        <button class="nav-item is-muted" data-nav="projects"><svg class="icon"><use href="#i-folder"></use></svg><span>项目</span></button>
+        <button class="nav-item" data-nav="assets"><svg class="icon"><use href="#i-box"></use></svg><span>资产</span></button>
+        <button class="nav-item" data-nav="inspiration"><svg class="icon"><use href="#i-spark"></use></svg><span>灵感广场</span></button>
+        <button class="nav-item" data-nav="projects"><svg class="icon"><use href="#i-folder"></use></svg><span>项目</span></button>
       </nav>
 
       <div class="sidebar-foot">
         <div class="demo-box">
           <div class="demo-box-title"><svg class="icon"><use href="#i-sparkle"></use></svg> 演示版本</div>
-          <p>Agent × 灵感广场 × 资产库 × 账号档案<br/>AI 解析/优化为预置结果，不接真实模型。</p>
+          <p>内部版：洞察 / 创作 / 资产 / 灵感广场 / 项目<br/>AI 与洞察结果为预置演示，不接真实外部数据源。</p>
           <span class="demo-dot">仅内部评审</span>
         </div>
       </div>
@@ -1432,6 +1663,10 @@ p { margin-bottom: 0; }
       <header class="topbar">
         <div class="crumb"><span id="crumbRoot">产品资产库</span><span class="crumb-sep">/</span><span id="crumbLeaf">oraimo</span></div>
         <div class="top-actions">
+          <div class="version-switch" role="tablist" aria-label="Demo 版本切换">
+            <button class="version-tab active" data-version="internal" type="button">内部版</button>
+            <button class="version-tab" data-version="store" type="button">孟加拉门店导购版</button>
+          </div>
           <span class="demo-pill">Demo</span>
           <label class="role-switch">
             <span class="role-label">当前角色</span>
@@ -1445,6 +1680,8 @@ p { margin-bottom: 0; }
         </div>
       </header>
       <div class="content">
+        <div id="assetTabs" class="asset-tabs" hidden></div>
+        <section id="view-insight" class="view" hidden></section>
         <section id="view-products" class="view"></section>
         <section id="view-sku" class="view" hidden></section>
         <section id="view-accounts" class="view" hidden></section>
@@ -1455,6 +1692,9 @@ p { margin-bottom: 0; }
         <section id="view-humans" class="view" hidden></section>
         <section id="view-brand" class="view" hidden></section>
         <section id="view-create" class="view" hidden></section>
+        <section id="view-inspiration" class="view" hidden></section>
+        <section id="view-projects" class="view" hidden></section>
+        <section id="view-store-preview" class="view" hidden></section>
       </div>
     </main>
   </div>
@@ -2234,6 +2474,14 @@ const SKIN_HEX = { 2: '#f2d7bd', 3: '#d5a77a', 4: '#a66a3e', 5: '#6b3f24' };
 
 const state = {
   role: '内容编辑',
+  demoVersion: 'internal',
+  insightDraft: null,
+  insightRankTab: 'team',
+  insightRankId: null,
+  insightSelectedResultId: null,
+  insightRunning: false,
+  insightTaskStatus: '待条件确认',
+  insightResultsVisible: true,
   view: 'products',
   productSearch: '',
   productLine: '全部',
@@ -2331,7 +2579,7 @@ function currentViewEl(view) {
 }
 
 function showView(view) {
-  ['products', 'sku', 'humans', 'brand', 'create', 'agent-chat', 'accounts', 'account', 'script', 'video'].forEach(v => {
+  ['insight', 'products', 'sku', 'humans', 'brand', 'create', 'agent-chat', 'accounts', 'account', 'script', 'video', 'inspiration', 'projects', 'store-preview'].forEach(v => {
     const el = currentViewEl(v);
     if (el) el.hidden = v !== view;
   });
@@ -2339,29 +2587,49 @@ function showView(view) {
 }
 
 function navTo(view) {
+  if (view === 'assets') view = 'assets/products';
   const hash = `#${view}`;
   if (location.hash === hash) route();
   else location.hash = hash;
 }
 
 function setNavActive(view) {
-  const active = view === 'sku' ? 'products' : (view === 'account' ? 'accounts' : (view === 'script' || view === 'agent-chat' || view === 'video' ? 'create' : view));
+  const assetViews = ['products', 'sku', 'humans', 'brand', 'accounts', 'account'];
+  let active = view;
+  if (assetViews.includes(view)) active = 'assets';
+  else if (view === 'script' || view === 'agent-chat' || view === 'video') active = 'create';
+  else if (view === 'store-preview') active = '';
   $$('.nav-item[data-nav]').forEach(btn => btn.classList.toggle('active', btn.dataset.nav === active));
 }
 
 function setCrumb(view, product) {
   const root = document.getElementById('crumbRoot');
   const leaf = document.getElementById('crumbLeaf');
-  if (view === 'products') { root.textContent = '产品资产库'; leaf.textContent = 'oraimo'; }
-  else if (view === 'sku') { root.textContent = '产品资产库'; leaf.textContent = product ? product.name : 'SKU'; }
-  else if (view === 'humans') { root.textContent = '数字人资产库'; leaf.textContent = '全局公共'; }
-  else if (view === 'brand') { root.textContent = '品牌公共素材'; leaf.textContent = 'oraimo'; }
-  else if (view === 'accounts') { root.textContent = '账号档案'; leaf.textContent = '账号库'; }
-  else if (view === 'account') { root.textContent = '账号档案'; leaf.textContent = product ? product.nameZh : '账号'; }
+  if (view === 'insight') { root.textContent = '洞察'; leaf.textContent = '洞察工作台'; }
+  else if (view === 'products') { root.textContent = '资产'; leaf.textContent = '产品资产'; }
+  else if (view === 'sku') { root.textContent = '资产'; leaf.textContent = `产品资产 / ${product ? product.name : 'SKU'}`; }
+  else if (view === 'humans') { root.textContent = '资产'; leaf.textContent = '数字人资产'; }
+  else if (view === 'brand') { root.textContent = '资产'; leaf.textContent = '品牌公共素材'; }
+  else if (view === 'accounts') { root.textContent = '资产'; leaf.textContent = '账号档案'; }
+  else if (view === 'account') { root.textContent = '资产'; leaf.textContent = `账号档案 / ${product ? product.nameZh : '账号'}`; }
+  else if (view === 'inspiration') { root.textContent = '灵感广场'; leaf.textContent = '风格技能'; }
+  else if (view === 'projects') { root.textContent = '项目'; leaf.textContent = '批量生产'; }
+  else if (view === 'store-preview') { root.textContent = '孟加拉门店导购版'; leaf.textContent = '下一阶段'; }
   else if (view === 'script') { root.textContent = '创作'; leaf.textContent = '脚本与生成计划'; }
   else if (view === 'agent-chat') { root.textContent = '创作'; leaf.textContent = '创作对话'; }
   else if (view === 'video') { root.textContent = '创作'; leaf.textContent = '视频预览与修改'; }
   else { root.textContent = '创作'; leaf.textContent = 'Agent'; }
+}
+
+function updateVersionSwitch() {
+  $$('.version-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.version === state.demoVersion));
+}
+
+function setDemoVersion(version) {
+  state.demoVersion = version === 'store' ? 'store' : 'internal';
+  closeModal();
+  navTo(state.demoVersion === 'store' ? 'store-preview' : 'insight');
+  updateVersionSwitch();
 }
 
 function applyRole() {
@@ -2376,19 +2644,25 @@ function applyRole() {
 /* ---------- Routing ---------- */
 function route() {
   closeModalIfOpen();
-  const hash = location.hash.replace(/^#/, '') || 'products';
+  const hash = location.hash.replace(/^#/, '') || 'insight';
   const parts = hash.split('/');
-  let view = 'products';
-  if (parts[0] === 'sku' && parts[1]) {
+  let view = 'insight';
+  if (parts[0] === 'assets') {
+    const tab = parts[1] || 'products';
+    if (tab === 'humans') view = 'humans';
+    else if (tab === 'accounts') view = 'accounts';
+    else if (tab === 'brand') view = 'brand';
+    else view = 'products';
+  } else if (parts[0] === 'sku' && parts[1]) {
     view = 'sku';
     const p = getProduct(parts[1]);
-    if (!p) return navTo('products');
+    if (!p) return navTo('assets/products');
     state.currentSku = p.id;
     state.skuTab = state.skuTab || 'truth';
   } else if (parts[0] === 'humans') view = 'humans';
   else if (parts[0] === 'accounts') view = 'accounts';
   else if (parts[0] === 'account' && parts[1]) {
-    view = 'account'; const a = getAccount(parts[1]); if (!a) return navTo('accounts');
+    view = 'account'; const a = getAccount(parts[1]); if (!a) return navTo('assets/accounts');
     if (state.accountEditing && state.accountId !== a.id) { state.accountEditing = false; state.accountDraft = null; }
     if (state.accountId !== a.id) state.accountSection = 'positioning';
     state.accountId = a.id;
@@ -2398,15 +2672,25 @@ function route() {
   else if (parts[0] === 'video') view = 'video';
   else if (parts[0] === 'brand') view = 'brand';
   else if (parts[0] === 'create') view = 'create';
-  else view = 'products';
+  else if (parts[0] === 'inspiration') view = 'inspiration';
+  else if (parts[0] === 'projects') view = 'projects';
+  else if (parts[0] === 'store-preview') view = 'store-preview';
+  else if (parts[0] === 'insight') view = 'insight';
+  else view = 'insight';
   showView(view);
   window.scrollTo(0, 0);
   const appShell = document.querySelector('.app');
-  if (appShell) appShell.classList.toggle('video-focus', view === 'video');
+  if (appShell) {
+    appShell.classList.toggle('video-focus', view === 'video');
+    appShell.classList.toggle('store-mode', view === 'store-preview');
+  }
+  state.demoVersion = view === 'store-preview' ? 'store' : 'internal';
+  updateVersionSwitch();
   setNavActive(view);
   if (view !== 'account' && state.accountEditing) { state.accountEditing = false; state.accountDraft = null; }
   const p = view === 'sku' ? getProduct(state.currentSku) : (view === 'account' && state.accountId ? getAccount(state.accountId) : null);
   setCrumb(view, p);
+  if (view === 'insight') renderInsight();
   if (view === 'products') renderProducts();
   if (view === 'sku') renderSku();
   if (view === 'humans') renderHumans();
@@ -2417,6 +2701,10 @@ function route() {
   if (view === 'agent-chat') renderAgentChat();
   if (view === 'video') renderVideoPage();
   if (view === 'create') renderAgent();
+  if (view === 'inspiration') renderInspiration();
+  if (view === 'projects') renderProjects();
+  if (view === 'store-preview') renderStorePreview();
+  refreshAssetTabs(view);
 }
 
 function closeModalIfOpen() {
@@ -2551,7 +2839,7 @@ function renderSku() {
       <div class="sku-actions">
         <div class="sku-progress-pill"><div class="n">${p.completeness}%</div><div class="l">产品真值完整度</div></div>
         <button class="btn btn-primary" data-action="use-product">${icon('sparkle')} 用这个产品创作</button>
-        <button class="btn brand-admin-only" data-action="edit">${icon('edit')} 编辑</button>
+        <button class="btn admin-only" data-action="edit-product" data-id="${p.id}">${icon('edit')} 编辑</button>
       </div>
     </div>
     ${p.placeholder ? `<div class="notice warm">${icon('alert')} <div>该 SKU 为演示占位：产品真值与参考集待接入。主线演示请使用 <strong>oraimo OpenPods</strong>。</div></div>` : ''}
@@ -2641,6 +2929,18 @@ function constraintsTab(p) {
 }
 
 /* ---------- Brand public assets ---------- */
+const BRAND_PUBLIC = {
+  name: 'oraimo',
+  logoNote: '橙色主标识 / 黑白版本；用于所有开放耳挂产品内容。',
+  colors: ['#ff6a00', '#111827', '#ffffff'],
+  colorNote: '高对比黑橙；保持产品主体的清晰与开放感。',
+  banned: ['最', '第一', '100%', '绝对', 'ANC'],
+  bannedNote: '“ANC” 对 OpenPods 禁用；具体产品限制以 SKU 真值为准。',
+  styleTags: ['活力', '真实场景', '开放 / 轻盈', '高对比'],
+  styleNote: '参考视觉调性；不替代产品外观参考集。',
+  competitorNote: '当前 0 组；如要接入，仅作为内部参考，不使用竞品素材直接生成对外内容。'
+};
+
 function renderBrand() {
   const view = currentViewEl('brand');
   const roles = [
@@ -2649,9 +2949,9 @@ function renderBrand() {
     { name: '内容创作者', count: 12, can: '查看 / 搜索 / 选择产品、数字人、参考集 / 创作', color: '' }
   ];
   view.innerHTML = `
-    <div class="page-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>oraimo</span><span>品牌级 · 内部公开</span></div><h1 class="page-title">品牌公共素材</h1><p class="page-subtitle">品牌自己的 Logo、VI、禁用词、风格与竞品参考。它不是完整品牌档案，也不与数字人资产混放。</p></div><div class="actions"><button class="btn brand-admin-only" data-action="edit-brand">${icon('edit')} 编辑品牌素材</button></div></div>
+    <div class="page-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>${esc(BRAND_PUBLIC.name)}</span><span>品牌级 · 内部公开</span></div><h1 class="page-title">品牌公共素材</h1><p class="page-subtitle">品牌自己的 Logo、VI、禁用词、风格与竞品参考。它不是完整品牌档案，也不与数字人资产混放。</p></div><div class="actions"><button class="btn brand-admin-only" data-action="edit-brand">${icon('edit')} 编辑品牌素材</button></div></div>
     <div class="brand-hero">
-      <div class="brand-wordmark">oraimo</div>
+      <div class="brand-wordmark">${esc(BRAND_PUBLIC.name)}</div>
       <div style="margin-top:16px;font-size:15px;font-weight:650">品牌公共库 · 品牌级参考</div>
       <p style="margin-top:7px">产品内容创作时的品牌基准；只放品牌级公共素材，不重复产品真值、不混放数字人。</p>
     </div>
@@ -2660,11 +2960,11 @@ function renderBrand() {
         <div class="section-block">
           <div class="section-head"><div><h3 class="section-title">品牌公共素材</h3><div class="section-sub">当前角色：${esc(state.role)} · 品牌公共库</div></div></div>
           <div class="asset-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
-            <div class="asset-tile"><div class="tile-label">品牌标识</div><div class="brand-wordmark" style="font-size:28px">oraimo</div><p class="small muted" style="margin-top:9px">橙色主标识 / 黑白版本；用于所有开放耳挂产品内容。</p></div>
-            <div class="asset-tile"><div class="tile-label">品牌色</div><div class="swatches"><span class="swatch"><i style="background:#ff6a00"></i>#FF6A00</span><span class="swatch"><i style="background:#111827"></i>#111827</span><span class="swatch"><i style="background:#ffffff"></i>#FFFFFF</span></div><p class="small muted" style="margin-top:12px">高对比黑橙；保持产品主体的清晰与开放感。</p></div>
-            <div class="asset-tile"><div class="tile-label">禁用词 / 禁用表达</div><div class="ban-list"><span class="ban-chip">最</span><span class="ban-chip">第一</span><span class="ban-chip">100%</span><span class="ban-chip">绝对</span><span class="ban-chip">ANC</span></div><p class="small muted" style="margin-top:11px">“ANC” 对 OpenPods 禁用；具体产品限制以 SKU 真值为准。</p></div>
-            <div class="asset-tile"><div class="tile-label">品牌风格</div><div class="style-tags"><span class="style-tag">活力</span><span class="style-tag">真实场景</span><span class="style-tag">开放 / 轻盈</span><span class="style-tag">高对比</span></div><p class="small muted" style="margin-top:11px">参考视觉调性；不替代产品外观参考集。</p></div>
-            <div class="asset-tile" style="grid-column: 1 / -1"><div class="tile-label">竞品参考</div><p class="small muted">当前 0 组；如要接入，仅作为内部参考，不使用竞品素材直接生成对外内容。</p></div>
+            <div class="asset-tile"><div class="tile-label">品牌标识</div><div class="brand-wordmark" style="font-size:28px">${esc(BRAND_PUBLIC.name)}</div><p class="small muted" style="margin-top:9px">${esc(BRAND_PUBLIC.logoNote)}</p></div>
+            <div class="asset-tile"><div class="tile-label">品牌色</div><div class="swatches">${BRAND_PUBLIC.colors.map(c => `<span class="swatch"><i style="background:${esc(c)}"></i>${esc(c.toUpperCase())}</span>`).join('')}</div><p class="small muted" style="margin-top:12px">${esc(BRAND_PUBLIC.colorNote)}</p></div>
+            <div class="asset-tile"><div class="tile-label">禁用词 / 禁用表达</div><div class="ban-list">${BRAND_PUBLIC.banned.map(x => `<span class="ban-chip">${esc(x)}</span>`).join('')}</div><p class="small muted" style="margin-top:11px">${esc(BRAND_PUBLIC.bannedNote)}</p></div>
+            <div class="asset-tile"><div class="tile-label">品牌风格</div><div class="style-tags">${BRAND_PUBLIC.styleTags.map(x => `<span class="style-tag">${esc(x)}</span>`).join('')}</div><p class="small muted" style="margin-top:11px">${esc(BRAND_PUBLIC.styleNote)}</p></div>
+            <div class="asset-tile" style="grid-column: 1 / -1"><div class="tile-label">竞品参考</div><p class="small muted">${esc(BRAND_PUBLIC.competitorNote)}</p></div>
           </div>
         </div>
       </div>
@@ -2810,7 +3110,8 @@ function openHumanDetail(id) {
       </div>
     </div>
   </div>
-  <div class="modal-foot"><span class="source-line" style="margin-right:auto">数字人资产与产品资产分开管理 · 脚本生成后按账号自动匹配</span><button class="btn" data-close-modal="true">关闭</button></div>`, 'wide');
+  <div class="modal-foot"><span class="source-line" style="margin-right:auto">数字人资产与产品资产分开管理 · 脚本生成后按账号自动匹配</span><button class="btn admin-only" data-action="edit-human" data-id="${h.id}">${icon('edit')} 编辑档案</button><button class="btn" data-close-modal="true">关闭</button></div>`, 'wide');
+  applyRole();
 }
 
 function openHumanPicker() {
@@ -2979,6 +3280,23 @@ function buildChecks(p, ref, h) {
 
 /* ---------- Modal event handlers ---------- */
 function handleAction(action, el) {
+  if (action === 'insight-toggle') return insightToggleValue(el);
+  if (action === 'insight-ai-fill') return insightAiFill();
+  if (action === 'insight-ai-help') return toast('演示：AI 补全为规则/预置结果，不接真实模型；条件与结果可直接修改。');
+  if (action === 'insight-run') return startInsightRun();
+  if (action === 'insight-rank-tab') { state.insightRankTab = el.dataset.tab || 'team'; renderInsight(); return; }
+  if (action === 'insight-rank') return insightSetRank(el.dataset.id);
+  if (action === 'insight-detail') return openInsightDetail(el.dataset.id);
+  if (action === 'insight-arch') return openInsightArchitecture(el.dataset.id);
+  if (action === 'insight-arch-confirm') return confirmInsightArchitecture(el.dataset.id);
+  if (action === 'open-template-entry') return openTemplateEntry();
+  if (action === 'apply-template') return applyTemplate(el.dataset.template);
+  if (action === 'edit-product') return openProductEdit(el.dataset.id);
+  if (action === 'save-product-edit') return saveProductEdit();
+  if (action === 'edit-human') return openHumanEdit(el.dataset.id);
+  if (action === 'save-human-edit') return saveHumanEdit();
+  if (action === 'save-brand-edit') return saveBrandEdit();
+  if (action === 'project-new') return toast('演示：项目创建入口；完整批量项目下一阶段接入');
   if (action === 'account-edit') return startAccountEdit();
   if (action === 'account-save') return saveAccountEdit();
   if (action === 'account-cancel') return cancelAccountEdit();
@@ -3126,7 +3444,11 @@ function handleAction(action, el) {
   if (action === 'open-skill-gallery') { openSkillGallery(); return; }
   if (action === 'skill-select') {
     state.agentSkillId = el.dataset.skillId; const skill = getSkill(state.agentSkillId);
-    closeModal(); renderAgent(); toast('已选择风格技能：' + skill.name); return;
+    closeModal(); toast('已选择风格技能：' + skill.name);
+    if (state.view === 'inspiration') navTo('create');
+    else if (state.view === 'agent-chat') renderAgentChat();
+    else renderAgent();
+    return;
   }
   if (action === 'open-skill-upload') { openSkillUpload(); return; }
   if (action === 'skill-upload-sample') { setSkillUploadSample(); return; }
@@ -3170,7 +3492,7 @@ function handleAction(action, el) {
   if (action === 'edit') return toast('演示中直接展示编辑态，不接入持久化保存');
   if (action === 'upload-asset') return toast('演示中已预置视觉资产');
   if (action === 'import-sku') return toast('导入 SKU：演示中展示入口，不接后台');
-  if (action === 'edit-brand') return toast('品牌公共素材：演示中展示编辑入口');
+  if (action === 'edit-brand') return openBrandEdit();
   if (action === 'choose-human') return openHumanPicker();
   if (action === 'use-human') {
     const id = el.dataset.humanId;
@@ -3871,6 +4193,7 @@ function renderScriptPage() {
   const skipped = s.skipped.map(x => `<div class="skip-line">${esc(x.kind)} · ${esc(x.name)} — ${esc(x.reason)}</div>`).join('');
   const selectedScenes = s.important.filter(x => x.selected);
   const contextChips = [
+    s.insightSource ? `<span class="agent-chip insight-source-chip">${icon('sparkle')}<span class="chip-label">洞察 · ${esc(s.insightSource.title)}</span><span class="chip-sub">${esc(s.insightSource.source)}</span></span>` : '',
     p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产</span></span>` : '',
     a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(mode.short)} · ${esc(a.region)}</span></span>` : '',
     ref ? `<span class="agent-chip"><span class="chip-label">参考集 · ${esc(ref.name)}</span></span>` : '',
@@ -4373,6 +4696,7 @@ function renderBatchAgent() {
             <button class="agent-icon-btn admin-only" data-action="open-add-menu" title="添加产品 / 账号">+</button>
             <button class="agent-tool-btn skill-gallery-btn" data-action="open-skill-gallery" title="灵感广场：选择风格技能 / 上传爆款视频">${icon('sparkle')} 灵感广场</button>
             <button class="agent-tool-btn ${count ? 'active' : ''}" data-action="open-agent-assets" title="参考集与资产">${icon('box')} 资产库 <span class="count">${count}</span></button>
+            <button class="agent-tool-btn" data-action="open-template-entry" title="人工模板入口">${icon('layers')} 人工模板</button>
             <span class="agent-tool-hint">风格 / 灵感 / 资产</span>
           </div>
           <div class="agent-send">
@@ -4901,13 +5225,453 @@ function saveNewHuman() {
   }
 }
 
+/* ---------- v1.0 Internal: insight workbench, assets hub, and version boundaries ---------- */
+const INSIGHT_RESULTS = [
+  {
+    id: 'ins_ng_story', title: '通勤耳机 · 夜班电台微剧情',
+    summary: '夜班电台/固定角色 Ada/结尾下集悬念的结构清晰；OpenPods 是电台工作装备，适合软性融入，不抢剧情。',
+    source: 'TikTok · 尼日利亚 · 14 天前', status: '深析完成',
+    tags: ['高潜可复刻', '产品软性融入', '来源可信', '30 天内'],
+    cover: 'assets/products/openpods-6.jpeg', productId: 'openpods', accountId: 'acc_lagos_story',
+    platform: 'TikTok', market: '尼日利亚', goal: '找可复用结构', skillId: 'drama',
+    hook: '凌晨 1:13 的电台热线 / 主角是夜班电台主播 Ada', metrics: '2 个品牌引用 · 互动率 11.2%（演示）',
+    beats: ['冷开场：凌晨电台热线', '角色接听电话，故事推进', '产品在真实工作节点出现', '结尾留下下集悬念']
+  },
+  {
+    id: 'ins_ng_o2o', title: '门店导购 · 15 秒到店引流',
+    summary: '门店本人开场 → 本地通勤痛点 → OpenPods 开放式佩戴体验 → 门店优惠 CTA；适合导购/KOS 直接拍。',
+    source: 'TikTok · 尼日利亚 · 9 天前', status: '快筛 + 深析',
+    tags: ['本地引流', '可复用结构', '门店友好'],
+    cover: 'assets/products/openpods-2.jpeg', productId: 'openpods', accountId: 'acc_ng',
+    platform: 'TikTok', market: '尼日利亚', goal: '门店引流', skillId: 'talking',
+    hook: '门店本人 + “下班路上耳朵也要自由”', metrics: '本地话题度上升 · 9 天内（演示）',
+    beats: ['门店/导购本人开场', '本地通勤痛点', '开放式佩戴体验/证据', '到店优惠 CTA']
+  },
+  {
+    id: 'ins_br_review', title: '多维对比 · 开放式耳机评测',
+    summary: '用佩戴、续航、防水三个维度做对比；产品是证据之一，结尾给明确购买建议，适合做竞品参考。',
+    source: 'YouTube Shorts · 巴西 · 30 天前', status: '深析完成',
+    tags: ['竞品参考', '产品可插入', '结构化信息'],
+    cover: 'assets/products/openpods-5.jpeg', productId: 'openpods', accountId: 'acc_br',
+    platform: 'YouTube Shorts', market: '巴西', goal: '找竞品参考', skillId: 'detail',
+    hook: '3 个维度，先给结论，再做对比', metrics: '评论讨论度高 · 竞品结构清晰（演示）',
+    beats: ['先给结论 / 问题', '佩戴与舒适度对比', '续航 / 防水证据', '购买建议与 CTA']
+  }
+];
+
+const INSIGHT_RANKINGS = [
+  {
+    id: 'rank_story', title: 'EP13 · 夜班频率', meta: '故事线 · 2 个品牌引用 · 30 天内', tag: '可复用结构',
+    cover: 'assets/products/openpods-6.jpeg', resultId: 'ins_ng_story', productId: 'openpods', accountId: 'acc_lagos_story', goal: '找可复用结构', mine: true
+  },
+  {
+    id: 'rank_o2o', title: '门店导购 · 15 秒到店引流', meta: 'TikTok · 尼日利亚 · 本地优惠', tag: '可复用结构',
+    cover: 'assets/products/openpods-2.jpeg', resultId: 'ins_ng_o2o', productId: 'openpods', accountId: 'acc_ng', goal: '门店引流', mine: false
+  },
+  {
+    id: 'rank_review', title: '多维对比 · 开放式耳机评测', meta: 'YouTube Shorts · 巴西 · 竞品参考', tag: '竞品参考',
+    cover: 'assets/products/openpods-5.jpeg', resultId: 'ins_br_review', productId: 'openpods', accountId: 'acc_br', goal: '找竞品参考', mine: false
+  }
+];
+
+const INSIGHT_OPTIONS = {
+  goals: ['找可复用结构', '找近期爆款', '找社会热点', '找竞品参考', '找投放创意', '门店引流', '商品种草'],
+  markets: ['尼日利亚', '孟加拉', '沙特', '巴西', '全球'],
+  platforms: ['TikTok', 'Instagram', 'Facebook', 'YouTube Shorts'],
+  timeWindows: ['7 天', '30 天', '60 天', '自定义'],
+  categories: ['音频', '开放式耳机', '智能穿戴', '充电配件'],
+  contentTypes: ['引流', '探店', '拆盒', '多维对比评测', '剧情短片', '口播', '测评', '教程', 'Vlog', '混剪'],
+  resultCounts: ['5', '10', '20', '50'],
+  audiences: ['通勤', '夜班', '学生', '家庭', '轻运动', '本地年轻人'],
+  languages: ['English', 'Nigerian Pidgin', 'Bengali', 'Arabic', 'Portuguese'],
+  insightTypes: ['视频', '故事线', '社会热点', '内容形式', '音乐/音频', '创作者', '竞品策略'],
+  multiBrands: ['不限', '≥2 个品牌', '≥3 个品牌'],
+  durations: ['0–15 秒', '15–30 秒', '30–60 秒', '60+ 秒'],
+  hooks: ['痛点', '悬念', '反差', '促销', '故事', '数据', '测评', '清单', '情绪'],
+  tones: ['搞笑', '情绪', '信息', '高端', '真实', '电影感'],
+  trendSignals: ['hashtag', '趋势音乐', '创作者', '本地热点'],
+  adModes: ['自然内容', '付费广告', '两者'],
+  metrics: ['播放', '点赞', '评论', '分享', '收藏', '互动率', 'CTR', '6s 观看率', 'CVR', '增速'],
+  percentiles: ['自动', '前 10%', '前 20%', '前 30%', '自定义'],
+  recencies: ['7 天', '30 天', '最近发布优先'],
+  completenesses: ['允许缺失但降置信', '必须完整', '仅标题 / 标签'],
+  depths: ['自动（先快后深）', '仅元数据', '必须深析'],
+  qualities: ['可复用结构', '内容质量', '产品可插入', '本地适配', '风险可控'],
+  exclusions: ['低质', '重复', '敏感', '竞品自家', '不相关', '广告'],
+  rights: ['仅内部分析', '可外部分享', '需授权标记'],
+  sources: ['自动', '正式洞察库', 'Tarsight', 'Apify', '内部下载平台', '竞品账号'],
+  runModes: ['立即', '每周刷新', '保存条件'],
+  speeds: ['快速', '标准', '深度'],
+  outputs: ['洞察卡', '完整分析报告', '脚本架构', '全部']
+};
+
+const INSIGHT_CONTEXT_KEYS = ['audience', 'languages', 'insightTypes', 'durations', 'hooks', 'tones', 'trendSignals', 'metrics', 'qualities', 'exclusions', 'sources', 'outputs'];
+
+function insightDefaultDraft() {
+  return {
+    productId: 'openpods', accountId: 'acc_lagos_story',
+    goal: '找可复用结构', market: '尼日利亚', platforms: ['TikTok'], timeWindow: '30 天',
+    category: '开放式耳机', contentTypes: ['剧情短片', '探店'], resultCount: '10',
+    audience: ['通勤', '夜班'], languages: ['English', 'Nigerian Pidgin'], offer: '', competitor: '',
+    insightTypes: ['故事线', '社会热点'], multiBrand: '≥2 个品牌', durations: ['15–30 秒', '30–60 秒'],
+    hooks: ['悬念', '情绪', '故事'], tones: ['电影感', '真实'], topics: '夜班通勤、城市夜行电台',
+    trendSignals: ['hashtag', '创作者'], adMode: '自然内容',
+    metrics: ['播放', '互动率'], percentile: '前 20%', recency: '30 天', completeness: '允许缺失但降置信',
+    depth: '自动（先快后深）', quality: ['可复用结构', '产品可插入'], exclusions: ['重复', '敏感'],
+    rights: '仅内部分析', sources: ['自动'], runMode: '立即', speed: '标准', outputs: ['洞察卡', '脚本架构'],
+    project: '', reference: '', demand: '', aiSummary: '', aiQuestions: []
+  };
+}
+
+function ensureInsightDraft() {
+  if (!state.insightDraft) state.insightDraft = insightDefaultDraft();
+  const d = state.insightDraft;
+  if (!Array.isArray(d.audience)) d.audience = [];
+  if (!Array.isArray(d.languages)) d.languages = [];
+  if (!Array.isArray(d.insightTypes)) d.insightTypes = [];
+  if (!Array.isArray(d.durations)) d.durations = [];
+  if (!Array.isArray(d.hooks)) d.hooks = [];
+  if (!Array.isArray(d.tones)) d.tones = [];
+  if (!Array.isArray(d.trendSignals)) d.trendSignals = [];
+  if (!Array.isArray(d.metrics)) d.metrics = [];
+  if (!Array.isArray(d.quality)) d.quality = [];
+  if (!Array.isArray(d.exclusions)) d.exclusions = [];
+  if (!Array.isArray(d.sources)) d.sources = [];
+  if (!Array.isArray(d.outputs)) d.outputs = [];
+  if (!Array.isArray(d.platforms)) d.platforms = [];
+  if (!Array.isArray(d.contentTypes)) d.contentTypes = [];
+  return d;
+}
+
+function insightResult(id) { return INSIGHT_RESULTS.find(r => r.id === id) || INSIGHT_RESULTS[0]; }
+function insightRanking(id) { return INSIGHT_RANKINGS.find(r => r.id === id) || null; }
+
+function insightAssetSelect(field, items, labelFn, current) {
+  return `<select class="insight-select" data-insight-select="${field}">${items.map(it => `<option value="${esc(it.id)}" ${current === it.id ? 'selected' : ''}>${esc(labelFn(it))}</option>`).join('')}</select>`;
+}
+function insightSelect(field, values, current) {
+  return `<select class="insight-select" data-insight-select="${field}">${values.map(v => `<option value="${esc(v)}" ${current === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
+}
+function insightChips(field, values, current, single = false) {
+  const active = single ? [current] : (Array.isArray(current) ? current : []);
+  return `<div class="insight-chip-row">${values.map(v => `<button type="button" class="insight-chip ${active.includes(v) ? 'selected' : ''}" data-action="insight-toggle" data-field="${esc(field)}" data-value="${esc(v)}" ${single ? 'data-single="1"' : ''}>${esc(v)}</button>`).join('')}</div>`;
+}
+
+function renderInsight() {
+  const view = currentViewEl('insight'); if (!view) return;
+  const d = ensureInsightDraft();
+  const p = getProduct(d.productId) || PRODUCTS[0];
+  const a = getAccount(d.accountId) || ACCOUNTS[0];
+  const tab = state.insightRankTab || 'team';
+  const rankings = INSIGHT_RANKINGS.filter(r => tab === 'all' ? true : tab === 'mine' ? r.mine : true);
+  const statusText = state.insightRunning ? '获取中 / 快筛中' : state.insightTaskStatus;
+  const resultCards = INSIGHT_RESULTS.map((r, i) => {
+    const selected = state.insightSelectedResultId === r.id;
+    const acct = getAccount(r.accountId);
+    return `<article class="insight-result-card ${selected ? 'is-selected' : ''}" data-insight-result="${r.id}">
+      <div class="insight-result-cover"><img src="${esc(assetUrl(r.cover))}" alt="${esc(r.title)}" /><span class="insight-status">${esc(r.status)}</span></div>
+      <div class="insight-result-body">
+        <div class="insight-result-kicker">${icon('globe')} ${esc(r.source)} <span class="insight-demo">演示数据</span></div>
+        <h4>${esc(r.title)}</h4>
+        <p>${esc(r.summary)}</p>
+        <div class="insight-tags">${r.tags.map(t => `<span class="insight-tag">${esc(t)}</span>`).join('')}</div>
+        <div class="insight-result-meta"><span>${icon('account')} ${esc(acct ? acct.nameZh : '账号')}</span><span>${icon('layers')} ${esc(r.metrics)}</span></div>
+        <div class="insight-result-actions"><button class="btn btn-small" data-action="insight-detail" data-id="${r.id}">${icon('search')} 详细分析</button><button class="btn btn-small btn-primary" data-action="insight-arch" data-id="${r.id}">${icon('sparkle')} 生成脚本架构</button></div>
+      </div>
+    </article>`;
+  }).join('');
+  const rankItems = rankings.length ? rankings.map((r, i) => {
+    const selected = state.insightRankId === r.id;
+    return `<button class="insight-rank ${selected ? 'is-selected' : ''}" type="button" data-action="insight-rank" data-id="${r.id}">
+      <span class="insight-rank-no">${String(i + 1).padStart(2, '0')}</span>
+      <span class="insight-rank-cover"><img src="${esc(assetUrl(r.cover))}" alt="" /></span>
+      <span class="insight-rank-copy"><strong>${esc(r.title)}</strong><small>${esc(r.meta)}</small><em>${esc(r.tag)}</em></span>
+      <span class="insight-rank-arrow">${icon('arrow-right')}</span>
+    </button>`;
+  }).join('') : `<div class="insight-empty">这个 Tab 下还没有榜单。</div>`;
+  const readOnly = [
+    ['账号定位 / 内容模式', a.positioningTitle || getContentMode(a.contentMode).label],
+    ['产品真值', `${p.name} · ${(p.tags || []).slice(0, 4).join(' / ')}`],
+    ['品牌公共规则', 'oraimo · 禁用词 / 品牌风格 / 视觉基准自动带入'],
+  ];
+  view.innerHTML = `
+    <div class="insight-page">
+      <div class="page-head insight-head">
+        <div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>oraimo</span><span>内部内容 / 运营版</span><span class="dot"></span><span>团队热用，不是平台实时热榜</span></div>
+          <h1 class="page-title">洞察工作台</h1>
+          <p class="page-subtitle">左：团队洞察榜；右：条件、需求输入与任务结果。选中洞察后先出脚本架构，由你确认，再生成完整脚本并进入 Agent / 视频链路。</p>
+        </div>
+        <div class="actions"><span class="badge badge-ai">${icon('sparkle')} 洞察结果：预置演示数据</span></div>
+      </div>
+      <div class="insight-layout">
+        <aside class="insight-side">
+          <div class="insight-side-head"><div><h3>${icon('layers')} 洞察榜</h3><p>团队热用 / 精选 · 不是平台实时热榜</p></div><span class="insight-side-count">${rankings.length} 条</span></div>
+          <div class="insight-tabs">
+            <button class="insight-tab ${tab === 'team' ? 'active' : ''}" data-action="insight-rank-tab" data-tab="team">团队热用</button>
+            <button class="insight-tab ${tab === 'mine' ? 'active' : ''}" data-action="insight-rank-tab" data-tab="mine">我的精选</button>
+            <button class="insight-tab ${tab === 'all' ? 'active' : ''}" data-action="insight-rank-tab" data-tab="all">全部</button>
+          </div>
+          <div class="insight-rank-list">${rankItems}</div>
+          <div class="insight-side-foot">${icon('alert')} 榜单按团队复用/精选展示；不是平台端实时热榜，也不伪造平台播放数据。</div>
+        </aside>
+        <main class="insight-main">
+          <section class="insight-task-card">
+            <div class="insight-task-head"><div><h3>${icon('sparkle')} 新建洞察</h3><p>条件由「资产 + 选项 + 短需求」组成；先跑洞察，再走脚本架构确认。</p></div><span class="insight-task-status">${esc(statusText)}</span></div>
+            <div class="insight-core-head"><span>核心 8 项</span><small>资产 / 目标 / 市场 / 平台 / 时间 / 品类 / 形态 / 结果量</small></div>
+            <div class="insight-core-grid">
+              <div class="insight-field insight-field-wide"><label>引用资产</label><div class="insight-asset-selects"><span>产品</span>${insightAssetSelect('productId', PRODUCTS, x => `${x.name} · ${x.model}`, d.productId)}<span>账号</span>${insightAssetSelect('accountId', ACCOUNTS, x => `${x.nameZh} · ${getContentMode(x.contentMode).short}`, d.accountId)}</div></div>
+              <div class="insight-field"><label>研究目标</label>${insightSelect('goal', INSIGHT_OPTIONS.goals, d.goal)}</div>
+              <div class="insight-field"><label>目标市场</label>${insightSelect('market', INSIGHT_OPTIONS.markets, d.market)}</div>
+              <div class="insight-field insight-field-wide"><label>平台 <small>可多选</small></label>${insightChips('platforms', INSIGHT_OPTIONS.platforms, d.platforms)}</div>
+              <div class="insight-field"><label>时间窗口</label>${insightSelect('timeWindow', INSIGHT_OPTIONS.timeWindows, d.timeWindow)}</div>
+              <div class="insight-field"><label>品类 / 子品类</label>${insightSelect('category', INSIGHT_OPTIONS.categories, d.category)}</div>
+              <div class="insight-field insight-field-wide"><label>内容形态 <small>可多选</small></label>${insightChips('contentTypes', INSIGHT_OPTIONS.contentTypes, d.contentTypes)}</div>
+              <div class="insight-field"><label>结果数量</label>${insightChips('resultCount', INSIGHT_OPTIONS.resultCounts, d.resultCount, true)}</div>
+            </div>
+            <details class="insight-advanced">
+              <summary>${icon('filter')} 高级条件 <span>29 项 · 默认折叠</span><small>数据源 / 广告 / 阈值 / 排除 / 权益等</small></summary>
+              <div class="insight-adv-groups">
+                <section class="insight-adv-group"><h4>业务上下文</h4>
+                  <div class="insight-adv-field"><label>目标受众</label>${insightChips('audience', INSIGHT_OPTIONS.audiences, d.audience)}</div>
+                  <div class="insight-adv-field"><label>语言</label>${insightChips('languages', INSIGHT_OPTIONS.languages, d.languages)}</div>
+                  <div class="insight-adv-field"><label>门店 / 优惠 / CTA</label><input class="insight-input" data-insight-input="offer" value="${esc(d.offer)}" placeholder="例如：到店试戴、限定优惠、私信咨询" /></div>
+                  <div class="insight-adv-field"><label>竞品 / 参考品牌</label><input class="insight-input" data-insight-input="competitor" value="${esc(d.competitor)}" placeholder="最多 5 个品牌或账号" /></div>
+                  <div class="insight-readonly"><span>自动带入</span>${readOnly.map(x => `<div><b>${esc(x[0])}</b><p>${esc(x[1])}</p></div>`).join('')}</div>
+                </section>
+                <section class="insight-adv-group"><h4>内容与趋势</h4>
+                  <div class="insight-adv-field"><label>洞察类型</label>${insightChips('insightTypes', INSIGHT_OPTIONS.insightTypes, d.insightTypes)}</div>
+                  <div class="insight-adv-field"><label>多品牌引用阈值</label>${insightSelect('multiBrand', INSIGHT_OPTIONS.multiBrands, d.multiBrand)}</div>
+                  <div class="insight-adv-field"><label>视频时长</label>${insightChips('durations', INSIGHT_OPTIONS.durations, d.durations)}</div>
+                  <div class="insight-adv-field"><label>Hook 类型</label>${insightChips('hooks', INSIGHT_OPTIONS.hooks, d.hooks)}</div>
+                  <div class="insight-adv-field"><label>内容语气 / 风格</label>${insightChips('tones', INSIGHT_OPTIONS.tones, d.tones)}</div>
+                  <div class="insight-adv-field"><label>故事线 / 热点 / 事件</label><input class="insight-input" data-insight-input="topics" value="${esc(d.topics)}" placeholder="例如：非洲杯、夜班通勤、城市夜行电台" /></div>
+                  <div class="insight-adv-field"><label>趋势信号</label>${insightChips('trendSignals', INSIGHT_OPTIONS.trendSignals, d.trendSignals)}</div>
+                  <div class="insight-adv-field"><label>广告 / 自然</label>${insightChips('adMode', INSIGHT_OPTIONS.adModes, d.adMode, true)}</div>
+                </section>
+                <section class="insight-adv-group"><h4>表现与质量</h4>
+                  <div class="insight-adv-field"><label>排序指标</label>${insightChips('metrics', INSIGHT_OPTIONS.metrics, d.metrics)}</div>
+                  <div class="insight-adv-field"><label>百分位 / 阈值</label>${insightSelect('percentile', INSIGHT_OPTIONS.percentiles, d.percentile)}</div>
+                  <div class="insight-adv-field"><label>新鲜度 / 增长</label>${insightSelect('recency', INSIGHT_OPTIONS.recencies, d.recency)}</div>
+                  <div class="insight-adv-field"><label>数据完整度</label>${insightSelect('completeness', INSIGHT_OPTIONS.completenesses, d.completeness)}</div>
+                  <div class="insight-adv-field"><label>下载 / 解析深度</label>${insightSelect('depth', INSIGHT_OPTIONS.depths, d.depth)}</div>
+                  <div class="insight-adv-field"><label>可复用 / 质量</label>${insightChips('quality', INSIGHT_OPTIONS.qualities, d.quality)}</div>
+                  <div class="insight-adv-field"><label>排除条件</label>${insightChips('exclusions', INSIGHT_OPTIONS.exclusions, d.exclusions)}</div>
+                  <div class="insight-adv-field"><label>版权 / 使用范围</label>${insightSelect('rights', INSIGHT_OPTIONS.rights, d.rights)}</div>
+                </section>
+                <section class="insight-adv-group"><h4>来源与运行</h4>
+                  <div class="insight-adv-field"><label>数据源优先级</label>${insightChips('sources', INSIGHT_OPTIONS.sources, d.sources)}<p class="insight-hint">默认自动；Tarsight / Apify / 内部下载平台等仅作为高级选项展示。</p></div>
+                  <div class="insight-adv-field"><label>运行方式</label>${insightSelect('runMode', INSIGHT_OPTIONS.runModes, d.runMode)}</div>
+                  <div class="insight-adv-field"><label>成本 / 时效偏好</label>${insightSelect('speed', INSIGHT_OPTIONS.speeds, d.speed)}</div>
+                  <div class="insight-adv-field"><label>输出形态</label>${insightChips('outputs', INSIGHT_OPTIONS.outputs, d.outputs)}</div>
+                  <div class="insight-adv-field"><label>保存到项目 / 任务名</label><input class="insight-input" data-insight-input="project" value="${esc(d.project)}" placeholder="选填：Lagos 通勤 / Q4 批量" /></div>
+                  <div class="insight-adv-field"><label>参考链接 / 视频</label><input class="insight-input" data-insight-input="reference" value="${esc(d.reference)}" placeholder="选填：URL 或参考视频描述" /></div>
+                </section>
+              </div>
+            </details>
+            <div class="insight-demand">
+              <div class="insight-demand-head"><div><label for="insightDemand">输入需求 <small>选填，但强烈建议写一句</small></label><p>例如：最近 30 天多个品牌都在做的夜班通勤故事线，适合 TikTok 尼日利亚和 OpenPods。</p></div><span class="insight-ai-chip">${icon('sparkle')} AI 补全 / 复述</span></div>
+              <textarea id="insightDemand" class="insight-demand-input" placeholder="用一句话说说你想找什么；AI 会把需求转成条件，缺项最多追问 2–3 个。">${esc(d.demand)}</textarea>
+              ${d.aiSummary ? `<div class="insight-ai-summary"><b>${icon('sparkle')} 我理解你要找：</b><span>${esc(d.aiSummary)}</span></div>` : ''}
+              ${d.aiQuestions && d.aiQuestions.length ? `<div class="insight-ai-questions"><b>AI 还想确认：</b>${d.aiQuestions.map(q => `<span>${esc(q)}</span>`).join('')}</div>` : ''}
+              <div class="insight-demand-foot"><div class="insight-demand-actions"><button class="btn btn-small" data-action="insight-ai-fill">${icon('sparkle')} AI 帮我补全</button><button class="btn btn-small" data-action="insight-ai-help">${icon('alert')} 演示规则</button></div><button class="btn btn-primary" data-action="insight-run" ${state.insightRunning ? 'disabled' : ''}>${icon('sparkle')} ${state.insightRunning ? '获取中…' : '开始洞察'}</button></div>
+              <div class="insight-hint">Demo：条件与 AI 为预置/规则演示，不接真实 Tarsight/下载/深析；洞察结果标注为演示数据。</div>
+            </div>
+          </section>
+          <section class="insight-results">
+            <div class="insight-results-head"><div><h3>${icon('layers')} 任务结果</h3><span>${state.insightRunning ? '正在获取候选…' : '快筛先出，深析后补'} · <b>演示数据</b></span></div><span class="insight-task-status">${state.insightResultsVisible ? '3 条候选' : '待运行'}</span></div>
+            ${state.insightRunning ? `<div class="insight-running"><span class="spinner"></span> 正在获取 / 快筛候选…</div>` : resultCards}
+          </section>
+        </main>
+      </div>
+    </div>`;
+  const ta = document.getElementById('insightDemand');
+  if (ta) ta.addEventListener('input', e => { d.demand = e.target.value; });
+  applyRole();
+  updateVersionSwitch();
+}
+
+function insightToggleValue(el) {
+  const d = ensureInsightDraft(); const field = el.dataset.field; const val = el.dataset.value;
+  if (!field) return;
+  if (el.dataset.single) { d[field] = d[field] === val ? '' : val; }
+  else {
+    const list = Array.isArray(d[field]) ? d[field] : (d[field] ? [d[field]] : []);
+    const idx = list.indexOf(val);
+    if (idx >= 0) list.splice(idx, 1); else list.push(val);
+    d[field] = list;
+  }
+  d.aiSummary = ''; d.aiQuestions = [];
+  state.insightTaskStatus = '待条件确认';
+  renderInsight();
+}
+
+function insightAiFill() {
+  const d = ensureInsightDraft(); const text = (d.demand || '').trim();
+  if (!text) return toast('先在需求描述里写一句想法');
+  const t = text.toLowerCase();
+  const has = re => re.test(t);
+  const add = (field, vals) => { const list = Array.isArray(d[field]) ? d[field] : []; vals.forEach(v => { if (!list.includes(v)) list.push(v); }); d[field] = list; };
+  if (has(/孟加拉|bangladesh|达卡|dhaka/)) { d.market = '孟加拉'; add('languages', ['Bengali']); if (!d.platforms.length) d.platforms = ['TikTok']; }
+  if (has(/尼日利亚|nigeria|拉各斯|lagos/)) { d.market = '尼日利亚'; add('languages', ['English', 'Nigerian Pidgin']); if (!d.platforms.length) d.platforms = ['TikTok']; }
+  if (has(/沙特|saudi|利雅得|riyadh/)) { d.market = '沙特'; add('languages', ['Arabic']); }
+  if (has(/巴西|brazil|圣保罗|são paulo/)) { d.market = '巴西'; add('languages', ['Portuguese']); }
+  if (has(/tiktok/)) { if (!d.platforms.includes('TikTok')) d.platforms.push('TikTok'); }
+  if (has(/instagram|ins\b/)) { if (!d.platforms.includes('Instagram')) d.platforms.push('Instagram'); }
+  if (has(/youtube|shorts/)) { if (!d.platforms.includes('YouTube Shorts')) d.platforms.push('YouTube Shorts'); }
+  if (has(/facebook|fb\b/)) { if (!d.platforms.includes('Facebook')) d.platforms.push('Facebook'); }
+  if (has(/7\s*天|七天|一周/)) d.timeWindow = '7 天';
+  else if (has(/60\s*天|两个月/)) d.timeWindow = '60 天';
+  else if (has(/30\s*天|近三十|最近一个月/)) d.timeWindow = '30 天';
+  if (has(/门店|到店|导购|优惠/)) { d.goal = '门店引流'; add('contentTypes', ['引流', '探店']); add('audiences', ['通勤']); }
+  if (has(/竞品|对比/)) { d.goal = '找竞品参考'; add('contentTypes', ['多维对比评测']); add('insightTypes', ['竞品策略']); }
+  if (has(/可复用|结构|复刻/)) { d.goal = '找可复用结构'; add('insightTypes', ['故事线']); }
+  if (has(/热点|趋势|social|事件/)) { d.goal = '找社会热点'; add('insightTypes', ['社会热点']); }
+  if (has(/爆款|热门/)) { d.goal = '找近期爆款'; add('insightTypes', ['视频']); }
+  if (has(/剧情|故事|微剧|夜班/)) { add('contentTypes', ['剧情短片']); add('insightTypes', ['故事线']); }
+  if (has(/多品牌|多个品牌|跨品牌|2\s*个品牌/)) d.multiBrand = '≥2 个品牌';
+  if (has(/3\s*个品牌|三个品牌/)) d.multiBrand = '≥3 个品牌';
+  if (has(/广告|投放|top\s*ads/)) d.adMode = '付费广告';
+  if (has(/自然/)) d.adMode = '自然内容';
+  add('audiences', has(/夜班/) ? ['夜班'] : []);
+  add('audiences', has(/通勤/) ? ['通勤'] : []);
+  d.topics = d.topics || text.slice(0, 80);
+  d.aiQuestions = [];
+  if (d.goal === '门店引流' && !d.offer) d.aiQuestions.push('门店 / 优惠 / CTA 是什么？');
+  if (!d.competitor && /竞品|对比/.test(text)) d.aiQuestions.push('要对标哪个竞品品牌？');
+  if (!d.platforms.length) d.aiQuestions.push('平台需要限定吗？');
+  if (d.goal === '找可复用结构' || d.goal === '找社会热点') d.aiQuestions.push('脚本架构里产品是主角还是软性融入？');
+  d.aiSummary = `${d.goal} · ${d.market} · ${d.platforms.join(' / ') || '平台待定'} · ${d.timeWindow} · ${d.multiBrand}${/广告|投放|top\s*ads/.test(text) ? ' · 广告参考' : ' · 自然内容'}`;
+  state.insightTaskStatus = '待条件确认';
+  renderInsight();
+  toast('AI 已根据需求补全条件，请确认后运行');
+}
+
+function startInsightRun() {
+  if (state.insightRunning) return;
+  const d = ensureInsightDraft();
+  if (!d.productId || !d.accountId) return toast('先选择产品与账号上下文');
+  if (!d.platforms.length) return toast('请至少选择一个平台');
+  state.insightRunning = true; state.insightTaskStatus = '获取中';
+  renderInsight();
+  setTimeout(() => {
+    state.insightRunning = false; state.insightTaskStatus = '已推荐（演示数据）';
+    if (state.view === 'insight') renderInsight();
+    toast('演示：已返回 3 条洞察候选；可生成脚本架构');
+  }, 900);
+}
+
+function insightSetRank(id) {
+  const r = insightRanking(id); if (!r) return;
+  const d = ensureInsightDraft();
+  state.insightRankId = r.id; state.insightSelectedResultId = r.resultId;
+  d.productId = r.productId; d.accountId = r.accountId; d.goal = r.goal || d.goal;
+  if (r.resultId) { const result = insightResult(r.resultId); if (result) { d.market = result.market; d.platforms = [result.platform]; } }
+  d.aiSummary = ''; d.aiQuestions = []; state.insightTaskStatus = '待条件确认';
+  renderInsight();
+  setTimeout(() => { const el = document.querySelector(`[data-insight-result="${r.resultId}"]`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+}
+
+function insightContextSave() { /* placeholder for readability: all context is local Demo state */ }
+
+function openInsightDetail(id) {
+  const r = insightResult(id);
+  openModal(`<div class="modal-head"><div><h2>洞察详情</h2><p>${esc(r.source)} · 演示数据</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body insight-detail-modal">
+      <div class="insight-detail-hero"><img src="${esc(assetUrl(r.cover))}" alt="" /><div><div class="insight-result-kicker">${esc(r.source)}</div><h3>${esc(r.title)}</h3><p>${esc(r.summary)}</p><div class="insight-tags">${r.tags.map(t => `<span class="insight-tag">${esc(t)}</span>`).join('')}</div></div></div>
+      <div class="insight-detail-grid"><div><h4>可复用结构</h4><div class="insight-beats">${r.beats.map((b, i) => `<div><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(b)}</span></div>`).join('')}</div></div><div><h4>为什么值得看</h4><div class="insight-detail-note"><p><b>Hook：</b>${esc(r.hook)}</p><p><b>信号：</b>${esc(r.metrics)}</p><p><b>账号：</b>${esc((getAccount(r.accountId) || {}).nameZh || '—')} · ${esc(r.market)}</p></div></div></div>
+      <div class="uncertainty">${icon('alert')} 这是预置演示洞察，不是平台实时数据。确认脚本架构前，先由你核对产品角色、CTA 与结尾动作。</div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">关闭</button><button class="btn btn-primary" data-action="insight-arch" data-id="${r.id}">${icon('sparkle')} 生成脚本架构</button></div>`, 'wide');
+}
+
+function openInsightArchitecture(id) {
+  const r = insightResult(id); const p = getProduct(r.productId) || PRODUCTS[0]; const a = getAccount(r.accountId) || ACCOUNTS[0];
+  const defaultRole = a.contentMode === 'storyworld' ? 'soft' : 'hero';
+  const defaultCta = a.contentMode === 'storyworld' ? '追更 / 下一集' : '到店 / 购买';
+  openModal(`<div class="modal-head"><div><h2>${icon('sparkle')} 脚本架构 · 待确认</h2><p>先给故事结构，不直接跳过确认生成完整脚本。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body insight-arch-modal">
+      <div class="insight-arch-source"><span class="insight-demo">来源洞察</span><b>${esc(r.title)}</b><p>${esc(r.source)} · ${esc(r.summary)}</p></div>
+      <div class="insight-arch-questions"><div class="insight-arch-q"><label for="insightArchRole">产品角色</label><select id="insightArchRole" class="insight-select"><option value="hero" ${defaultRole === 'hero' ? 'selected' : ''}>产品主角</option><option value="soft" ${defaultRole === 'soft' ? 'selected' : ''}>软性融入</option><option value="proof">证据 / 对比</option></select><small>AI 先问：OpenPods 在这条结构里是主角，还是故事物件？</small></div><div class="insight-arch-q"><label for="insightArchCta">目标动作</label><select id="insightArchCta" class="insight-select"><option ${defaultCta.includes('追更') ? 'selected' : ''}>追更 / 下一集</option><option ${defaultCta.includes('到店') ? 'selected' : ''}>到店 / 购买</option><option>私信 / 咨询</option><option>收藏 / 分享</option></select><small>CTA 会进入结尾镜头。</small></div><div class="insight-arch-q"><label for="insightArchEnding">结尾方式</label><select id="insightArchEnding" class="insight-select"><option ${a.contentMode === 'storyworld' ? 'selected' : ''}>下集悬念</option><option ${a.contentMode !== 'storyworld' ? 'selected' : ''}>产品 / CTA 收束</option><option>品牌收束</option></select><small>与账号连续性保持一致。</small></div></div>
+      <div class="insight-arch-preview"><div class="insight-arch-preview-head"><h4>脚本架构（4 拍）</h4><span>${esc(p.name)} · ${esc(a.nameZh)}</span></div><div class="insight-beats">${r.beats.map((b, i) => `<div><b>${String(i + 1).padStart(2, '0')}</b><span>${esc(b)}</span></div>`).join('')}</div></div>
+      <div class="insight-arch-question-note">${icon('alert')} AI 还想确认：上述 3 个问题确认后才会生成完整脚本；架构可回到洞察页继续切换。</div>
+    </div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">回到洞察</button><button class="btn btn-primary" data-action="insight-arch-confirm" data-id="${r.id}">${icon('check')} 确认架构并生成完整脚本</button></div>`, 'wide');
+}
+
+function confirmInsightArchitecture(id) {
+  const r = insightResult(id); const p = getProduct(r.productId) || PRODUCTS[0]; const a = getAccount(r.accountId) || ACCOUNTS[0];
+  const ref = p.refSets.find(x => x.status === '已确认') || null;
+  const role = (($('#insightArchRole') || {}).value) || 'hero';
+  const cta = (($('#insightArchCta') || {}).value) || '到店 / 购买';
+  const ending = (($('#insightArchEnding') || {}).value) || '产品 / CTA 收束';
+  state.creation.productId = p.id; state.creation.accountId = a.id; state.creation.refSetId = ref ? ref.id : null; state.creation.humanId = null;
+  state.agentSkillId = r.skillId || state.agentSkillId || 'general';
+  state.script = buildScriptSession(p, ref, a, r.title);
+  state.script.title = r.title;
+  state.script.insightSource = { id: r.id, title: r.title, source: r.source, market: r.market, platform: r.platform };
+  state.script.architecture = { productRole: role, cta, ending };
+  state.script.humanConfirmed = false;
+  closeModal();
+  location.hash = 'script';
+  toast('架构已确认，完整脚本已生成');
+}
+
+function renderAssetTabs(view) {
+  const el = document.getElementById('assetTabs'); if (!el) return;
+  const assetViews = ['products', 'sku', 'humans', 'brand', 'accounts', 'account'];
+  el.hidden = !assetViews.includes(view);
+  if (el.hidden) return;
+  const active = (view === 'products' || view === 'sku') ? 'products' : (view === 'humans' ? 'humans' : (view === 'brand' ? 'brand' : 'accounts'));
+  const tabs = [
+    ['products', '产品资产', PRODUCTS.length, '#i-box'],
+    ['humans', '数字人资产', HUMANS.length, '#i-users'],
+    ['accounts', '账号档案', ACCOUNTS.length, '#i-account'],
+    ['brand', '品牌公共素材', 5, '#i-shield']
+  ];
+  el.innerHTML = `<div class="asset-tabs-label">${icon('box')} 资产</div><div class="asset-tab-list">${tabs.map(([id, label, count, ic]) => `<button class="asset-tab ${active === id ? 'active' : ''}" data-nav="assets/${id}"><svg class="icon"><use href="${ic}"></use></svg><span>${label}</span><b>${count}</b></button>`).join('')}</div>`;
+}
+function refreshAssetTabs(view) { renderAssetTabs(view); }
+
+function renderInspiration() {
+  const view = currentViewEl('inspiration'); if (!view) return;
+  const official = SKILLS.map(s => styleSkillCard(s)).join('');
+  const custom = CUSTOM_SKILLS.map(s => styleSkillCard(s)).join('');
+  view.innerHTML = `<div class="inspiration-page">
+    <div class="page-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>oraimo</span><span>风格技能 × 爆款拆解</span><span class="dot"></span><span>与洞察分工：风格决定视觉，洞察决定故事 / 结构</span></div><h1 class="page-title">灵感广场</h1><p class="page-subtitle">选择可复用的风格技能、上传爆款视频拆解或从 Agent 对话创建技能；创意内容洞察已归到「洞察」工作台。</p></div><div class="actions"><button class="btn admin-only" data-action="open-skill-upload">${icon('upload')} 上传爆款视频</button><button class="btn" data-nav="insight">${icon('sparkle')} 去洞察工作台</button></div></div>
+    <div class="inspiration-section"><div class="inspiration-section-head"><div><h3>官方风格技能</h3><p>官方预设风格，选一个后会回到创作首页作为当前风格。</p></div><span class="skill-count">${SKILLS.length} 个</span></div><div class="style-grid">${official}</div></div>
+    <div class="inspiration-section"><div class="inspiration-section-head"><div><h3>我的技能</h3><p>从 Agent 对话或上传爆款视频保存，只保留在当前演示会话。</p></div><span class="skill-count">${CUSTOM_SKILLS.length} 个</span></div>${custom ? `<div class="style-grid">${custom}</div>` : `<div class="inspiration-empty">${icon('sparkle')} 还没有我的技能；去创作或脚本页保存一个。</div>`}</div>
+    <div class="inspiration-note">${icon('alert')} 演示：视频拆解为预置/模拟结果；技能需人工确认后使用，请确保上传视频有可用授权。</div>
+  </div>`;
+  applyRole();
+}
+
+function renderProjects() {
+  const view = currentViewEl('projects'); if (!view) return;
+  const projects = [
+    { name: 'Lagos 通勤 · OpenPods', type: '批量生产', owner: 'EMEA Content Team', account: 'oraimo Lagos · 夜行电台', insight: 'EP13 · 夜班频率', status: '进行中', videos: '3 个变体', next: '待确认架构' },
+    { name: 'Detty December · 礼赠季', type: '内容排期', owner: '尼日利亚本地市场', account: 'oraimo 尼日利亚官方号', insight: 'Detty December 礼单', status: '待启动', videos: '0 个变体', next: '待生成洞察' }
+  ];
+  view.innerHTML = `<div class="projects-page"><div class="page-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>oraimo</span><span>内部版工作区</span><span class="dot"></span><span>批量生产容器</span></div><h1 class="page-title">项目</h1><p class="page-subtitle">项目把账号、产品、洞察/架构、变体与产出放在一起；v1.0 先提供项目入口与演示项目，完整批量调度下一阶段接入。</p></div><div class="actions"><button class="btn" data-action="project-new">${icon('plus')} 新建项目</button></div></div><div class="project-grid">${projects.map(pr => `<article class="project-card"><div class="project-card-top"><span class="badge badge-blue">${esc(pr.type)}</span><span class="badge ${pr.status === '进行中' ? 'badge-green' : 'badge-amber'}">${esc(pr.status)}</span></div><h3>${esc(pr.name)}</h3><div class="project-meta"><span>${icon('account')} ${esc(pr.account)}</span><span>${icon('sparkle')} ${esc(pr.insight)}</span><span>${icon('users')} ${esc(pr.owner)}</span></div><div class="project-foot"><span>${esc(pr.videos)}</span><span class="card-link">${esc(pr.next)}</span></div></article>`).join('')}</div><div class="project-note">${icon('alert')} 门店版是独立项目 B；不会出现在内部版项目列表中（完整门店版下一阶段）。</div></div>`;
+}
+
+function renderStorePreview() {
+  const view = currentViewEl('store-preview'); if (!view) return;
+  view.innerHTML = `<div class="store-preview-page">
+    <div class="store-preview-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>项目 B</span><span>独立前端 / 独立权限 / 共用底层</span></div><h1>孟加拉门店导购定制版</h1><p>下一阶段 · 门店信息替换账号档案 · 可像内部版一样新建洞察</p></div><span class="badge badge-amber">下一阶段</span></div>
+    <div class="store-preview-grid"><div class="store-preview-card"><span>${icon('account')}</span><h3>门店信息替换账号档案</h3><p>资产变成：产品 / 数字人 / 门店信息 / 品牌公共素材。门店信息承载定位、本地受众、内容重点与门店权益。</p></div><div class="store-preview-card"><span>${icon('sparkle')}</span><h3>同样可以新建洞察</h3><p>共享洞察引擎；核心 8 + 高级折叠 + AI 需求输入；账号上下文替换为门店上下文。</p></div><div class="store-preview-card"><span>${icon('layers')}</span><h3>每日 1–3 条任务 + 主动洞察</h3><p>移动优先；两步生成、预览与分享。内部数据源/广告/批量调度默认不向导购暴露。</p></div><div class="store-preview-card"><span>${icon('check')}</span><h3>独立前端 / 独立权限</h3><p>与内部版共用产品、数字人、品牌公共素材、洞察生成、脚本和视频服务；方案、backlog、权限与验收分开。</p></div></div>
+    <div class="store-preview-note">${icon('alert')} 当前 Demo 聚焦内部版；门店版下一阶段实现。顶部切换仅用于评审两个项目，不代表同一后台权限。</div>
+    <div class="store-preview-actions"><button class="btn btn-primary" data-version="internal">${icon('arrow-left')} 回到 Glow 内部版</button></div>
+  </div>`;
+  applyRole();
+}
+
 /* ---------- Events ---------- */
 document.addEventListener('click', e => {
   const nav = e.target.closest('[data-nav]');
   if (nav) {
     e.preventDefault();
     const v = nav.dataset.nav;
-    if (v === 'templates' || v === 'projects') return toast('本演示范围：产品资产库 + 数字人资产库');
+    if (v === 'templates') { openTemplateEntry(); return; }
     closeModal();
     navTo(v);
     return;
@@ -4956,6 +5720,37 @@ document.getElementById('roleSelect').addEventListener('change', e => {
 });
 
 document.addEventListener('click', e => {
+  const version = e.target.closest('[data-version]');
+  if (version) { e.preventDefault(); setDemoVersion(version.dataset.version); }
+});
+
+document.addEventListener('change', e => {
+  const sel = e.target.closest('[data-insight-select]');
+  if (!sel) return;
+  const d = ensureInsightDraft(); const field = sel.dataset.insightSelect;
+  d[field] = sel.value;
+  if (field === 'accountId') {
+    const a = getAccount(sel.value);
+    const map = { Nigeria: '尼日利亚', 'Saudi Arabia': '沙特', Brazil: '巴西' };
+    if (a && map[a.region]) d.market = map[a.region];
+    if (a) {
+      const langMap = { English: 'English', 'Nigerian Pidgin': 'Nigerian Pidgin', Arabic: 'Arabic', 'Portuguese (Brazil)': 'Portuguese' };
+      const list = (a.languages || []).map(x => langMap[x]).filter(Boolean);
+      if (list.length) d.languages = [...new Set(list)];
+    }
+  }
+  if (field === 'productId') {
+    const p = getProduct(sel.value);
+    if (p && p.category && INSIGHT_OPTIONS.categories.includes(p.category)) d.category = p.category;
+  }
+  d.aiSummary = ''; d.aiQuestions = []; state.insightTaskStatus = '待条件确认';
+  if (state.view === 'insight') renderInsight();
+});
+
+document.addEventListener('input', e => {
+  const inp = e.target.closest('[data-insight-input]');
+  if (!inp) return;
+  const d = ensureInsightDraft(); d[inp.dataset.insightInput] = inp.value;
 });
 
 /* Use a dedicated listener for reset to avoid duplicating the big click handler */
@@ -4967,13 +5762,110 @@ document.addEventListener('click', e => {
   }
 });
 
+
+
+/* ---------- Internal asset editing: key fields only, demo state ---------- */
+function openProductEdit(id) {
+  const p = getProduct(id); if (!p) return;
+  openModal(`<div class="modal-head"><div><h2>${icon('edit')} 编辑产品资产</h2><p>${esc(p.name)} · ${esc(p.model)} · 关键字段编辑；刷新后重置。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body"><div class="form-inline-note" style="margin-bottom:12px">${icon('alert')} 演示范围：改产品主信息与描述；产品真值分组、参考集、视觉资产与完整版本链不在本次编辑内。</div>
+    <div class="form-grid"><div><label class="field-label">产品名称</label><input id="pe-name" class="field-input" value="${esc(p.name)}" /></div><div><label class="field-label">型号</label><input id="pe-model" class="field-input" value="${esc(p.model)}" /></div><div><label class="field-label">SKU</label><input id="pe-sku" class="field-input" value="${esc(p.sku)}" /></div><div><label class="field-label">产品线</label><input id="pe-line" class="field-input" value="${esc(p.line)}" /></div><div><label class="field-label">品类</label><input id="pe-category" class="field-input" value="${esc(p.category)}" /></div><div><label class="field-label">颜色</label><input id="pe-color" class="field-input" value="${esc(p.color)}" /></div><div><label class="field-label">状态</label><select id="pe-status" class="field-input"><option ${p.status === '已确认' ? 'selected' : ''}>已确认</option><option ${p.status !== '已确认' ? 'selected' : ''}>待确认</option></select></div><div><label class="field-label">标签（逗号分隔）</label><input id="pe-tags" class="field-input" value="${esc((p.tags || []).join(', '))}" /></div><div style="grid-column:1/-1"><label class="field-label">产品描述</label><textarea id="pe-desc" class="field-textarea" style="min-height:76px">${esc(p.description || '')}</textarea></div></div></div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">取消</button><button class="btn btn-primary" data-action="save-product-edit" data-id="${p.id}">${icon('check')} 保存产品信息</button></div>`, 'wide');
+}
+function saveProductEdit() {
+  const id = state.currentSku; const product = getProduct(id); if (!product) return;
+  const name = (($('#pe-name') || {}).value || '').trim();
+  if (!name) return toast('产品名称不能为空');
+  product.name = name;
+  product.model = (($('#pe-model') || {}).value || '').trim() || product.model;
+  product.sku = (($('#pe-sku') || {}).value || '').trim() || product.sku;
+  product.line = (($('#pe-line') || {}).value || '').trim() || product.line;
+  product.category = (($('#pe-category') || {}).value || '').trim() || product.category;
+  product.color = (($('#pe-color') || {}).value || '').trim() || product.color;
+  product.status = (($('#pe-status') || {}).value) || product.status;
+  product.tags = (($('#pe-tags') || {}).value || '').split(',').map(x => x.trim()).filter(Boolean);
+  product.description = (($('#pe-desc') || {}).value || '').trim() || product.description;
+  product.updated = '刚刚';
+  closeModal(); if (state.view === 'sku') renderSku(); else renderProducts(); toast('产品关键字段已保存（演示）');
+}
+
+function openHumanEdit(id) {
+  const h = getHuman(id); if (!h) return;
+  window.__glowEditingHuman = h;
+  openModal(`<div class="modal-head"><div><h2>${icon('edit')} 编辑数字人档案</h2><p>${esc(h.name)} · 关键字段编辑；刷新后重置。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body"><div class="form-inline-note" style="margin-bottom:12px">${icon('alert')} 演示范围：当前只改档案字段；形象图片、声音驱动与真人授权附件不在此次编辑内。</div>
+    <div class="form-grid"><div><label class="field-label">姓名</label><input id="he-name" class="field-input" value="${esc(h.name)}" /></div><div><label class="field-label">国家 / 地区</label><input id="he-country" class="field-input" value="${esc(h.country)}" /></div><div><label class="field-label">年龄</label><input id="he-age" class="field-input" type="number" min="18" max="80" value="${esc(h.age)}" /></div><div><label class="field-label">性别</label><select id="he-gender" class="field-input"><option ${h.gender === '女' ? 'selected' : ''}>女</option><option ${h.gender === '男' ? 'selected' : ''}>男</option><option ${h.gender !== '女' && h.gender !== '男' ? 'selected' : ''}>其他</option></select></div><div><label class="field-label">肤色（1–5）</label><input id="he-skin" class="field-input" type="number" min="1" max="5" value="${esc(h.skin)}" /></div><div><label class="field-label">状态</label><select id="he-status" class="field-input"><option ${h.status === '可用' ? 'selected' : ''}>可用</option><option ${h.status !== '可用' ? 'selected' : ''}>待确认</option></select></div><div><label class="field-label">语言（逗号分隔）</label><input id="he-languages" class="field-input" value="${esc((h.languages || []).join(', '))}" /></div><div><label class="field-label">声音设定</label><input id="he-voice" class="field-input" value="${esc(h.voice || '')}" /></div><div style="grid-column:1/-1"><label class="field-label">可复用场景</label><input id="he-usecases" class="field-input" value="${esc(h.useCases || '')}" /></div><div style="grid-column:1/-1"><label class="field-label">授权 / 使用范围</label><input id="he-rights" class="field-input" value="${esc(h.rights || '')}" /></div></div></div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">取消</button><button class="btn btn-primary" data-action="save-human-edit" data-id="${h.id}">${icon('check')} 保存数字人档案</button></div>`, 'wide');
+}
+function saveHumanEdit() {
+  const h = window.__glowEditingHuman || null;
+  if (!h) return;
+  const name = ($('#he-name') || {}).value.trim(); if (!name) return toast('姓名不能为空');
+  h.name = name;
+  h.country = ($('#he-country') || {}).value.trim() || h.country;
+  const age = Number(($('#he-age') || {}).value) || h.age; h.age = age;
+  h.band = age < 30 ? '18-29' : age < 45 ? '30-44' : age < 60 ? '45-59' : '60+';
+  h.gender = ($('#he-gender') || {}).value || h.gender;
+  h.skin = Math.max(1, Math.min(5, Number(($('#he-skin') || {}).value) || h.skin));
+  h.status = ($('#he-status') || {}).value || h.status;
+  h.languages = (($('#he-languages') || {}).value || '').split(',').map(x => x.trim()).filter(Boolean);
+  h.voice = (($('#he-voice') || {}).value || '').trim() || h.voice;
+  h.useCases = (($('#he-usecases') || {}).value || '').trim() || h.useCases;
+  h.rights = (($('#he-rights') || {}).value || '').trim() || h.rights;
+  h.updated = '刚刚'; window.__glowEditingHuman = null;
+  closeModal(); if (state.view === 'humans') renderHumans(); toast('数字人档案已保存（演示）');
+}
+function openBrandEdit() {
+  const b = BRAND_PUBLIC;
+  openModal(`<div class="modal-head"><div><h2>${icon('edit')} 编辑品牌公共素材</h2><p>品牌级公共规则；产品真值 / 参考集 / 数字人不在这里编辑。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body"><div class="form-inline-note" style="margin-bottom:12px">${icon('alert')} 演示：修改品牌主信息与规则；刷新后重置，完整版本/审批链后续接入。</div>
+    <div class="form-grid"><div><label class="field-label">品牌名称</label><input id="be-name" class="field-input" value="${esc(b.name)}" /></div><div><label class="field-label">品牌色（逗号分隔）</label><input id="be-colors" class="field-input" value="${esc(b.colors.join(', '))}" /></div><div style="grid-column:1/-1"><label class="field-label">品牌标识说明</label><input id="be-logo" class="field-input" value="${esc(b.logoNote)}" /></div><div style="grid-column:1/-1"><label class="field-label">品牌色说明</label><input id="be-colornote" class="field-input" value="${esc(b.colorNote)}" /></div><div><label class="field-label">禁用词 / 表达（逗号分隔）</label><input id="be-banned" class="field-input" value="${esc(b.banned.join(', '))}" /></div><div><label class="field-label">品牌风格标签（逗号分隔）</label><input id="be-style" class="field-input" value="${esc(b.styleTags.join(', '))}" /></div><div style="grid-column:1/-1"><label class="field-label">禁用词说明</label><input id="be-bannednote" class="field-input" value="${esc(b.bannedNote)}" /></div><div style="grid-column:1/-1"><label class="field-label">品牌风格说明</label><input id="be-stylenote" class="field-input" value="${esc(b.styleNote)}" /></div><div style="grid-column:1/-1"><label class="field-label">竞品参考说明</label><input id="be-competitor" class="field-input" value="${esc(b.competitorNote)}" /></div></div></div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">取消</button><button class="btn btn-primary" data-action="save-brand-edit">${icon('check')} 保存品牌素材</button></div>`, 'wide');
+}
+function saveBrandEdit() {
+  const name = (($('#be-name') || {}).value || '').trim(); if (!name) return toast('品牌名称不能为空');
+  BRAND_PUBLIC.name = name;
+  BRAND_PUBLIC.logoNote = (($('#be-logo') || {}).value || '').trim() || BRAND_PUBLIC.logoNote;
+  BRAND_PUBLIC.colors = (($('#be-colors') || {}).value || '').split(',').map(x => x.trim()).filter(Boolean);
+  BRAND_PUBLIC.colorNote = (($('#be-colornote') || {}).value || '').trim() || BRAND_PUBLIC.colorNote;
+  BRAND_PUBLIC.banned = (($('#be-banned') || {}).value || '').split(',').map(x => x.trim()).filter(Boolean);
+  BRAND_PUBLIC.bannedNote = (($('#be-bannednote') || {}).value || '').trim() || BRAND_PUBLIC.bannedNote;
+  BRAND_PUBLIC.styleTags = (($('#be-style') || {}).value || '').split(',').map(x => x.trim()).filter(Boolean);
+  BRAND_PUBLIC.styleNote = (($('#be-stylenote') || {}).value || '').trim() || BRAND_PUBLIC.styleNote;
+  BRAND_PUBLIC.competitorNote = (($('#be-competitor') || {}).value || '').trim() || BRAND_PUBLIC.competitorNote;
+  closeModal(); if (state.view === 'brand') renderBrand(); toast('品牌公共素材已保存（演示）');
+}
+
+/* ---------- Template entry (internal manual-template route) ---------- */
+function openTemplateEntry() {
+  openModal(`<div class="modal-head"><div><h2>${icon('layers')} 人工模板</h2><p>模板是 Glow 的另一条生产入口；洞察入口在「洞察」工作台。演示入口，完整字段/版本下一阶段接入。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
+    <div class="modal-body"><div class="template-grid">
+      <button class="template-card" data-action="apply-template" data-template="product"><span class="template-ic">${icon('box')}</span><b>产品卖点 · 15 秒</b><p>产品主角 / 开放式耳挂 / 40h 续航 / IPX5 / 4 麦通话降噪。</p><em>OpenPods → oraimo 尼日利亚官方号</em></button>
+      <button class="template-card" data-action="apply-template" data-template="store"><span class="template-ic">${icon('account')}</span><b>门店引流 · 15 秒</b><p>本人开场 / 本地通勤痛点 / 门店优惠 CTA。</p><em>OpenPods → 官方号（演示；门店版另册）</em></button>
+      <button class="template-card" data-action="apply-template" data-template="story"><span class="template-ic">${icon('sparkle')}</span><b>夜行电台 · 连续剧情</b><p>固定角色 / 夜班电台世界观 / 产品软性融入。</p><em>Lagos After Hours → 夜行电台</em></button>
+    </div><div class="form-inline-note">${icon('alert')} 本演示只提供模板入口与 3 个示例，不接完整模板字段、版本或批量调度；门店定制版的模板另行规划。</div></div>
+    <div class="modal-foot"><button class="btn" data-close-modal="true">关闭</button></div>`, 'wide');
+}
+function applyTemplate(id) {
+  const map = {
+    product: { prompt: '为 OpenPods 做 15 秒产品卖点视频，突出开放式耳挂、40h 续航、IPX5 和 4 麦通话降噪', productId: 'openpods', accountId: 'acc_ng', skillId: 'tvc' },
+    store: { prompt: '为尼日利亚门店做 15 秒到店引流视频，突出通勤场景和门店优惠', productId: 'openpods', accountId: 'acc_ng', skillId: 'talking' },
+    story: { prompt: '为 Lagos After Hours 做 EP13 连续剧情，固定角色 Ada，产品作为电台工作装备软性融入', productId: 'openpods', accountId: 'acc_lagos_story', skillId: 'drama' }
+  };
+  const t = map[id] || map.product;
+  state.creation.productId = t.productId; state.creation.accountId = t.accountId; state.creation.humanId = null;
+  state.agentSkillId = t.skillId; state.agentPrompt = t.prompt; state.agentMode = 'batch';
+  closeModal(); navTo('create'); toast('已填入人工模板；确认资产后可生成脚本');
+}
+
 /* ---------- Init ---------- */
 function init() {
   state.role = document.getElementById('roleSelect').value;
-  if (!location.hash) history.replaceState(null, '', '#create');
+  if (!location.hash) history.replaceState(null, '', '#insight');
   window.addEventListener('hashchange', route);
   updateHumanBadge(); updateAccountBadge();
   route();
+  updateVersionSwitch();
 }
 init();
 
