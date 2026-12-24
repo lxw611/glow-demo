@@ -1277,7 +1277,7 @@ p { margin-bottom: 0; }
 .video-panel-head span { color: #9aa6b7; font-size: 9px; }
 .video-generated-badge { display: inline-flex; align-items: center; gap: 4px; background: #ebf9f0; color: #19784c; border-radius: 6px; padding: 4px 6px; font-size: 9px; font-weight: 650; }
 .video-generated-badge .icon { width: 11px; height: 11px; }
-.video-stage { position: relative; height: min(62vh, 580px); background: #080a0f; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.video-stage { position: relative; height: min(56vh, 560px); background: #080a0f; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .video-stage video { width: 100%; height: 100%; object-fit: contain; background: #080a0f; display: block; }
 .video-selection-layer { position: absolute; inset: 0; cursor: default; touch-action: none; }
 .video-selection-layer.selecting { cursor: crosshair; background: rgba(255,255,255,.015); }
@@ -4005,7 +4005,7 @@ function renderVideoSelectionUI() {
 function renderVideoChatUI() {
   const list = document.getElementById('videoChatList');
   if (list) { list.innerHTML = videoChatMessagesHtml(); list.scrollTop = list.scrollHeight; }
-  const status = document.querySelector('.video-chat-status'); if (status) status.textContent = state.videoBusy ? '修改中…' : '在线';
+  const status = document.querySelector('.video-chat-status'); if (status) status.textContent = state.videoBusy ? '修改中…' : '评审模式';
   renderVideoMarkers();
   renderVideoSelectionUI();
 }
@@ -4074,7 +4074,7 @@ function renderVideoPage() {
   view.innerHTML = `
     <div class="video-page">
       <div class="video-page-head">
-        <div class="video-page-title"><button class="account-back" data-nav="script">${icon('arrow-left')} 返回脚本</button><h1>${esc(v.title)}</h1><p>${esc(v.fileName)} · ${v.duration} 秒 · 9:16 · ${esc(v.productName || v.accountName || 'Glow')}</p></div>
+        <div class="video-page-title"><button class="account-back" data-nav="script">${icon('arrow-left')} 返回脚本</button><h1>${esc(v.title)}</h1><p>${esc(v.fileName)} · ${v.duration} 秒 · 9:16 · ${esc(v.productName || v.accountName || 'Glow')} · 演示视频</p></div>
         <div class="video-page-actions">
           <button class="btn btn-small ${state.videoSelectMode ? 'active' : ''}" data-action="video-select-toggle" id="videoSelectBtn">${icon('crop')} ${state.videoSelectMode ? '退出框选' : '框选修改'}</button>
           <a class="btn btn-small" download="${esc(v.fileName)}" href="${esc(assetUrl(v.url))}">${icon('download')} 下载</a>
@@ -4101,12 +4101,12 @@ function renderVideoPage() {
           </div>
         </section>
         <aside class="video-chat-panel">
-          <div class="video-chat-head"><div><span class="eyebrow">AGENT REVIEW</span><h2>${icon('sparkle')} Agent 对话</h2><p>已带入之前的聊天内容；可以在左侧框选区域后继续修改。</p></div><span class="video-chat-status">${state.videoBusy ? '修改中…' : '在线'}</span></div>
+          <div class="video-chat-head"><div><span class="eyebrow">AGENT REVIEW</span><h2>${icon('sparkle')} Agent 对话</h2><p>已带入之前的聊天内容；可以在左侧框选区域后继续修改。</p></div><span class="video-chat-status">${state.videoBusy ? '修改中…' : '评审模式'}</span></div>
           <div class="video-chat-list" id="videoChatList"></div>
           <div class="video-chat-composer">
             <div id="videoSelectionPill" class="video-selection-pill" hidden></div>
             <textarea id="videoChatInput" class="video-chat-input" placeholder="告诉 Agent 你想怎么改视频…">${esc(state.videoInput || '')}</textarea>
-            <div class="video-chat-foot"><span>${icon('info')} 修改记录会按时间点保存</span><button class="video-chat-send" data-action="video-chat-send" id="videoSendBtn" ${state.videoBusy ? 'disabled' : ''}>${state.videoBusy ? '处理中…' : '发送'}</button></div>
+            <div class="video-chat-foot"><span>${icon('info')} 修改记录按时间点保存（演示，不重生成视频）</span><button class="video-chat-send" data-action="video-chat-send" id="videoSendBtn" ${state.videoBusy ? 'disabled' : ''}>${state.videoBusy ? '处理中…' : '发送'}</button></div>
           </div>
         </aside>
       </div>
