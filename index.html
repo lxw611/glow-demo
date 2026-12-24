@@ -1606,6 +1606,35 @@ p { margin-bottom: 0; }
 .insight-upload-files { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .insight-upload-files span { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #e0e9f5; background: #f5f8fd; color: #62748c; border-radius: 5px; padding: 3px 6px; font-size: 9px; }
 .insight-upload-files .icon { width: 11px; height: 11px; }
+/* inspiration: manual templates + insight outputs */
+.inspiration-template-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.inspiration-template-card { position: relative; min-height: 160px; }
+.inspiration-template-card.is-selected { border-color: #9db8ee; background: #f4f8ff; box-shadow: 0 0 0 2px rgba(53,107,255,.10); }
+.template-kind { display: inline-flex; align-items: center; margin-bottom: 7px; color: #85612e; background: #fff5df; border: 1px solid #f0dfbe; border-radius: 4px; padding: 2px 6px; font-size: 8.5px; font-weight: 650; }
+.template-selected { display: inline-flex; align-items: center; gap: 4px; color: #2b5e9f; background: #eaf2ff; border: 1px solid #cdddfa; border-radius: 5px; padding: 3px 6px; font-size: 9px; font-weight: 700; margin-left: 6px; }
+.template-selected .icon { width: 11px; height: 11px; }
+.insight-output-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.insight-output-card { display: flex; flex-direction: column; gap: 10px; text-align: left; border: 1px solid #e1e9f4; background: #fbfcff; border-radius: 12px; padding: 10px; color: #2f425b; transition: .16s ease; }
+.insight-output-card:hover { border-color: #b8cdf3; background: #f7faff; }
+.insight-output-card.is-selected { border-color: #9db8ee; background: #f4f8ff; box-shadow: 0 0 0 2px rgba(53,107,255,.10); }
+.insight-output-cover { position: relative; display: block; height: 170px; border-radius: 9px; overflow: hidden; background: #e8eef7; }
+.insight-output-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.insight-output-cover .insight-demo { position: absolute; left: 7px; bottom: 7px; margin: 0; background: rgba(255,255,255,.92); }
+.insight-output-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.io-kind { display: inline-flex; align-items: center; gap: 4px; color: #5a4a9b; background: #f2edff; border: 1px solid #e2d8ff; border-radius: 4px; padding: 2px 6px; font-size: 8.5px; font-weight: 650; width: max-content; }
+.io-kind .icon { width: 11px; height: 11px; }
+.insight-output-copy b { font-size: 12px; line-height: 1.35; }
+.insight-output-copy em { font-style: normal; color: #7a899d; font-size: 9.5px; line-height: 1.5; }
+.insight-output-copy small { color: #99a7b8; font-size: 9px; line-height: 1.4; }
+.io-selected { display: inline-flex; align-items: center; gap: 4px; color: #2b5e9f; background: #eaf2ff; border: 1px solid #cdddfa; border-radius: 5px; padding: 3px 6px; font-size: 9px; font-weight: 700; width: max-content; }
+.io-selected .icon { width: 11px; height: 11px; }
+.template-chip, .insight-output-chip { background: #fffaf3; border-color: #efddc5; }
+.insight-output-chip { background: #f8f5ff; border-color: #e6dbff; }
+.agent-chip.template-chip .icon, .agent-chip.insight-output-chip .icon { width: 15px; height: 15px; color: #a26a31; }
+.agent-chip.insight-output-chip .icon { color: #6f56b4; }
+.agent-chip.template-chip .chip-label, .agent-chip.insight-output-chip .chip-label { max-width: 220px; }
+@media (max-width: 1280px) { .insight-output-grid, .inspiration-template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .insight-output-grid, .inspiration-template-grid { grid-template-columns: 1fr; } }
 
 </style>
 </head>
@@ -2503,6 +2532,8 @@ const state = {
   accountId: null, accountEditing: false, accountDraft: null, accountSection: 'positioning', accountModeFilter: '全部',
   script: null,
   agentSkillId: 'general',
+  agentTemplateId: null,
+  agentInsightOutputId: null,
   agentMode: 'create',
   chatMessages: [],
   chatInput: '',
@@ -3299,8 +3330,8 @@ function handleAction(action, el) {
   if (action === 'insight-detail') return openInsightDetail(el.dataset.id);
   if (action === 'insight-arch') return openInsightArchitecture(el.dataset.id);
   if (action === 'insight-arch-confirm') return confirmInsightArchitecture(el.dataset.id);
-  if (action === 'open-template-entry') return openTemplateEntry();
   if (action === 'apply-template') return applyTemplate(el.dataset.template);
+  if (action === 'apply-insight-output') return applyInsightOutput(el.dataset.id);
   if (action === 'edit-product') return openProductEdit(el.dataset.id);
   if (action === 'save-product-edit') return saveProductEdit();
   if (action === 'edit-human') return openHumanEdit(el.dataset.id);
@@ -3445,7 +3476,14 @@ function handleAction(action, el) {
     if (!a) return toast('请先从资产库引用账号档案');
     if (checks.some(c => c.blocking)) return toast('脚本生成前检查有阻断项：请先补全产品真值或引用账号');
     const prompt = (state.agentPrompt || '').trim() || `为 ${p.name} 做一条 15 秒产品卖点视频`;
+    const sourceTemplate = state.agentTemplateId ? getCreationTemplate(state.agentTemplateId) : null;
+    const sourceOutput = state.agentInsightOutputId ? getInsightOutput(state.agentInsightOutputId) : null;
     state.script = buildScriptSession(p, ref, a, prompt);
+    if (sourceTemplate || sourceOutput) {
+      state.script.skillId = null; state.script.skillName = '';
+      state.script.templateSource = sourceTemplate ? { id: sourceTemplate.id, name: sourceTemplate.name, desc: sourceTemplate.desc } : null;
+      state.script.insightOutputSource = sourceOutput ? { id: sourceOutput.id, title: sourceOutput.title, desc: sourceOutput.desc, source: sourceOutput.source } : null;
+    }
     state.creation.humanId = null;
     closeModal();
     location.hash = 'script';
@@ -3453,8 +3491,8 @@ function handleAction(action, el) {
   }
   if (action === 'open-skill-gallery') { openSkillGallery(); return; }
   if (action === 'skill-select') {
-    state.agentSkillId = el.dataset.skillId; const skill = getSkill(state.agentSkillId);
-    closeModal(); toast('已选择风格技能：' + skill.name);
+    state.agentSkillId = el.dataset.skillId; state.agentTemplateId = null; state.agentInsightOutputId = null; const skill = getSkill(state.agentSkillId);
+    closeModal(); toast('已选择风格技能：' + skill.name + '（已取消模板 / 洞察产出）');
     if (state.view === 'inspiration') navTo('create');
     else if (state.view === 'agent-chat') renderAgentChat();
     else renderAgent();
@@ -4186,7 +4224,10 @@ function renderScriptPage() {
     return;
   }
   const p = getProduct(s.productId); const a = getAccount(s.accountId); const ref = p ? getRef(p, s.refSetId) : null;
-  const skill = getSkill(s.skillId || state.agentSkillId || 'general');
+  const sourceTemplate = s.templateSource ? getCreationTemplate(s.templateSource.id) || s.templateSource : null;
+  const sourceOutput = s.insightOutputSource ? getInsightOutput(s.insightOutputSource.id) || s.insightOutputSource : null;
+  const hasSeparateSource = !!(sourceTemplate || sourceOutput);
+  const skill = hasSeparateSource ? null : getSkill(s.skillId || state.agentSkillId || 'general');
   const mode = getContentMode(s.contentMode || (a && a.contentMode));
   const story = s.storyWorld;
   const selectedHuman = getHuman(s.humanId);
@@ -4203,6 +4244,8 @@ function renderScriptPage() {
   const skipped = s.skipped.map(x => `<div class="skip-line">${esc(x.kind)} · ${esc(x.name)} — ${esc(x.reason)}</div>`).join('');
   const selectedScenes = s.important.filter(x => x.selected);
   const contextChips = [
+    sourceTemplate ? `<span class="agent-chip template-chip">${icon('layers')}<span class="chip-label">${esc(sourceTemplate.name)}</span><span class="chip-sub">人工模板</span></span>` : '',
+    sourceOutput ? `<span class="agent-chip insight-output-chip">${icon('sparkle')}<span class="chip-label">${esc(sourceOutput.title)}</span><span class="chip-sub">洞察产出</span></span>` : '',
     s.insightSource ? `<span class="agent-chip insight-source-chip">${icon('sparkle')}<span class="chip-label">洞察 · ${esc(s.insightSource.title)}</span><span class="chip-sub">${esc(s.insightSource.source)}</span></span>` : '',
     p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产</span></span>` : '',
     a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(mode.short)} · ${esc(a.region)}</span></span>` : '',
@@ -4221,7 +4264,7 @@ function renderScriptPage() {
           <div class="script-card">
             <h2 class="script-card-title">${esc(s.title)}</h2>
             <div class="script-card-sub">${s.activeRequirement ? `业务需求：${esc(s.activeRequirement.title)} · ` : ''}${esc(s.voiceLanguage)} · 15 秒 / 9:16 · ${esc(a ? a.nameZh : '')}</div>
-            <div class="script-meta"><span class="meta-pill">时长 <strong>15 秒</strong></span><span class="meta-pill">比例 <strong>9:16</strong></span><span class="meta-pill">口播 <strong>${esc(s.voiceLanguage)}</strong></span><span class="meta-pill">定位 <strong>${esc(mode.label)}</strong></span><span class="meta-pill">风格 <strong>${esc(skill ? skill.name : '通用')}</strong></span>${ref ? `<span class="meta-pill">参考集 <strong>${esc(ref.name)}</strong></span>` : ''}</div>
+            <div class="script-meta"><span class="meta-pill">时长 <strong>15 秒</strong></span><span class="meta-pill">比例 <strong>9:16</strong></span><span class="meta-pill">口播 <strong>${esc(s.voiceLanguage)}</strong></span><span class="meta-pill">定位 <strong>${esc(mode.label)}</strong></span><span class="meta-pill">${skill ? `风格 <strong>${esc(skill.name)}</strong>` : `来源 <strong>${esc(sourceTemplate ? sourceTemplate.name : (sourceOutput ? sourceOutput.title : '通用'))}</strong>`}</span>${ref ? `<span class="meta-pill">参考集 <strong>${esc(ref.name)}</strong></span>` : ''}</div>
             ${story ? `<div class="script-world-strip"><div><span class="eyebrow">WORLD BIBLE</span><b>${esc(story.title || '')}${story.worldName ? ' · ' + esc(story.worldName) : ''}</b></div><div><span>当前弧线</span>${esc(story.currentArc || '—')}</div><div><span>集数</span>${esc(story.season || 'S1')} · 下一集 EP${esc(story.nextEpisode ?? '—')}</div><div><span>固定角色</span>${esc((story.cast || []).map(c => c.name || (getHuman(c.humanId) || {}).name || '').filter(Boolean).join(' / ') || '待定')}</div></div>` : ''}
             <div class="script-shots">${s.shots.map((shot, i) => `<div class="shot-row"><div class="shot-time">${esc(shot.time)}<span>SHOT ${String(i + 1).padStart(2, '0')}</span></div><div class="shot-body"><div class="shot-visual">${esc(shot.visual)}</div><div class="shot-voice"><b>VOICE</b>${esc(shot.voice)}</div><div class="shot-text"><span class="label">ON-SCREEN</span>${esc(shot.text)}</div></div></div>`).join('')}</div>
             <div class="script-constraints"><h4>脚本带入的约束</h4><div class="tags">${activeRule ? (activeRule.mandatory || []).slice(0, 4).map(x => `<span class="tag">${esc(x)}</span>`).join('') + (activeRule.forbidden || []).slice(0, 4).map(x => `<span class="tag bad">禁止 · ${esc(x)}</span>`).join('') : ''}${productRules.map(x => `<span class="tag ${x.sev === '高' ? 'bad' : ''}">${esc(x.text)}</span>`).join('')}</div></div>
@@ -4486,7 +4529,7 @@ function scriptFinalModal() {
 
 /* ---------- 灵感广场：风格技能 / 对话生成 / 爆款视频拆解 ---------- */
 function styleSkillCard(skill, recommended = false) {
-  const selected = state.agentSkillId === skill.id;
+  const selected = state.agentSkillId === skill.id && !state.agentTemplateId && !state.agentInsightOutputId;
   const img = skill.image
     ? image(skill.image, skill.name, 'style-img')
     : `<span class="style-fallback">${icon('upload')}</span>`;
@@ -4540,7 +4583,7 @@ function confirmSaveTaskSkill() {
     tags: [style ? style.name : '通用', '对话任务'], shots: s.shots, replaceable: ['产品', '账号', '数字人', '字幕', 'CTA'], createdAt: '刚刚'
   };
   CUSTOM_SKILLS.unshift(skill);
-  state.agentSkillId = skill.id;
+  state.agentSkillId = skill.id; state.agentTemplateId = null; state.agentInsightOutputId = null;
   s.skillId = skill.id; s.skillName = skill.name;
   const returnTo = state.skillSaveReturn;
   closeModal();
@@ -4622,7 +4665,7 @@ function saveUploadedSkill() {
   const f = state.skillUpload; if (!f || !f.result) return toast('先完成视频拆解');
   const r = f.result;
   const skill = { id: 'custom_upload_' + Date.now(), name: r.title, image: r.image || null, origin: 'upload', source: f.sample ? '示例爆款视频' : f.name, desc: r.desc, tags: r.tags, shots: r.shots, replaceable: r.replaceable, createdAt: '刚刚' };
-  CUSTOM_SKILLS.unshift(skill); state.agentSkillId = skill.id;
+  CUSTOM_SKILLS.unshift(skill); state.agentSkillId = skill.id; state.agentTemplateId = null; state.agentInsightOutputId = null;
   closeModal(); openSkillGallery();
   toast('已保存到灵感广场并设为当前风格');
 }
@@ -4680,9 +4723,13 @@ function renderBatchAgent() {
     if (first) { state.creation.refSetId = first.id; ref = first; }
   }
   const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
-  const skill = getSkill(state.agentSkillId);
+  const template = state.agentTemplateId ? getCreationTemplate(state.agentTemplateId) : null;
+  const insightOutput = state.agentInsightOutputId ? getInsightOutput(state.agentInsightOutputId) : null;
+  const skill = (template || insightOutput) ? null : getSkill(state.agentSkillId);
   const count = (p ? 1 : 0) + (a ? 1 : 0);
   const chips = [
+    template ? `<span class="agent-chip template-chip">${icon('layers')}<span class="chip-label">${esc(template.name)}</span><span class="chip-sub">人工模板</span></span>` : '',
+    insightOutput ? `<span class="agent-chip insight-output-chip">${icon('sparkle')}<span class="chip-label">${esc(insightOutput.title)}</span><span class="chip-sub">洞察产出</span></span>` : '',
     skill ? `<span class="agent-chip skill-chip">${skill.image ? image(skill.image, skill.name) : `<span class="chip-skill-fallback">${icon('sparkle')}</span>`}<span class="chip-label">${esc(skill.name)}</span><span class="chip-sub">风格技能</span></span>` : '',
     p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产 · ${ref ? `参考集 ${esc(ref.name)}` : '暂无参考集'}</span><button class="chip-x" data-action="remove-agent-product" title="移除产品">${icon('x')}</button></span>` : '',
     a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(getContentMode(a.contentMode).short)} · ${esc(a.region)}</span><button class="chip-x" data-action="remove-agent-account" title="移除账号">${icon('x')}</button></span>` : ''
@@ -4706,7 +4753,6 @@ function renderBatchAgent() {
             <button class="agent-icon-btn admin-only" data-action="open-add-menu" title="添加产品 / 账号">+</button>
             <button class="agent-tool-btn skill-gallery-btn" data-action="open-skill-gallery" title="灵感广场：选择风格技能 / 上传爆款视频">${icon('sparkle')} 灵感广场</button>
             <button class="agent-tool-btn ${count ? 'active' : ''}" data-action="open-agent-assets" title="参考集与资产">${icon('box')} 资产库 <span class="count">${count}</span></button>
-            <button class="agent-tool-btn" data-action="open-template-entry" title="人工模板入口">${icon('layers')} 人工模板</button>
             <span class="agent-tool-hint">风格 / 灵感 / 资产</span>
           </div>
           <div class="agent-send">
@@ -4751,8 +4797,12 @@ function renderAgentChat() {
   let ref = p ? getRef(p, state.creation.refSetId) : null;
   if (p && !ref && p.refSets.length) { const first = p.refSets.find(r => r.status === '已确认'); if (first) { state.creation.refSetId = first.id; ref = first; } }
   const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
-  const skill = getSkill(state.agentSkillId);
+  const template = state.agentTemplateId ? getCreationTemplate(state.agentTemplateId) : null;
+  const insightOutput = state.agentInsightOutputId ? getInsightOutput(state.agentInsightOutputId) : null;
+  const skill = (template || insightOutput) ? null : getSkill(state.agentSkillId);
   const chips = [
+    template ? `<span class="agent-chip template-chip">${icon('layers')}<span class="chip-label">${esc(template.name)}</span><span class="chip-sub">人工模板</span></span>` : '',
+    insightOutput ? `<span class="agent-chip insight-output-chip">${icon('sparkle')}<span class="chip-label">${esc(insightOutput.title)}</span><span class="chip-sub">洞察产出</span></span>` : '',
     skill ? `<span class="agent-chip skill-chip">${skill.image ? image(skill.image, skill.name) : `<span class="chip-skill-fallback">${icon('sparkle')}</span>`}<span class="chip-label">${esc(skill.name)}</span><span class="chip-sub">风格技能</span></span>` : '',
     p ? `<span class="agent-chip">${image(p.image, p.name)}<span class="chip-label">${esc(p.name)}</span><span class="chip-sub">产品资产</span><button class="chip-x" data-action="remove-agent-product" title="移除产品">${icon('x')}</button></span>` : '',
     a ? `<span class="agent-chip">${accountAvatar(a)}<span class="chip-label">${esc(a.nameZh)}</span><span class="chip-sub">账号档案 · ${esc(getContentMode(a.contentMode).short)} · ${esc(a.region)}</span><button class="chip-x" data-action="remove-agent-account" title="移除账号">${icon('x')}</button></span>` : ''
@@ -4822,7 +4872,7 @@ function agentChatSend() {
 function agentChatRespond() {
   const p = state.creation.productId ? getProduct(state.creation.productId) : null;
   const a = state.creation.accountId ? getAccount(state.creation.accountId) : null;
-  const skill = getSkill(state.agentSkillId);
+  const skill = (state.agentTemplateId || state.agentInsightOutputId) ? null : getSkill(state.agentSkillId);
   const lastUser = [...(state.chatMessages || [])].reverse().find(m => m.role === 'user');
   const ctx = { text: lastUser ? lastUser.text : '',
     product: p ? { name: p.name, sellingPoints: p.sellingPoints || '', category: p.category || '' } : null,
@@ -5284,6 +5334,19 @@ const INSIGHT_RANKINGS = [
   }
 ];
 
+const CREATION_TEMPLATES = [
+  { id: 'product', name: '产品卖点 · 15 秒', desc: '产品主角 / 开放式耳挂 / 40h 续航 / IPX5 / 4 麦通话降噪。', source: 'OpenPods → oraimo 尼日利亚官方号', prompt: '为 OpenPods 做 15 秒产品卖点视频，突出开放式耳挂、40h 续航、IPX5 和 4 麦通话降噪', productId: 'openpods', accountId: 'acc_ng' },
+  { id: 'store', name: '门店引流 · 15 秒', desc: '本人开场 / 本地通勤痛点 / 门店优惠 CTA。', source: 'OpenPods → 官方号（演示；门店版另册）', prompt: '为尼日利亚门店做 15 秒到店引流视频，突出通勤场景和门店优惠', productId: 'openpods', accountId: 'acc_ng' },
+  { id: 'story', name: '夜行电台 · 连续剧情', desc: '固定角色 / 夜班电台世界观 / 产品软性融入。', source: 'Lagos After Hours → 夜行电台', prompt: '为 Lagos After Hours 做 EP13 连续剧情，固定角色 Ada，产品作为电台工作装备软性融入', productId: 'openpods', accountId: 'acc_lagos_story' }
+];
+
+const INSIGHT_OUTPUTS = INSIGHT_RESULTS.map(r => ({
+  id: `out_${r.id}`, resultId: r.id, title: r.title, cover: r.cover, source: r.source,
+  desc: r.beats.join(' → '), productId: r.productId, accountId: r.accountId,
+  tags: ['洞察架构', '4 拍结构', '演示产出'],
+  prompt: `按洞察「${r.title}」的 4 拍结构生成完整脚本；保留洞察结构与账号上下文，产品/CTA 由人工确认。`
+}));
+
 const INSIGHT_OPTIONS = {
   goals: ['找近期爆款', '找社会热点', '找投放创意', '门店引流', '商品种草'],
   markets: ['尼日利亚', '孟加拉', '沙特', '巴西', '全球'],
@@ -5356,6 +5419,8 @@ function ensureInsightDraft() {
 
 function insightResult(id) { return INSIGHT_RESULTS.find(r => r.id === id) || INSIGHT_RESULTS[0]; }
 function insightRanking(id) { return INSIGHT_RANKINGS.find(r => r.id === id) || null; }
+function getCreationTemplate(id) { return CREATION_TEMPLATES.find(t => t.id === id) || null; }
+function getInsightOutput(id) { return INSIGHT_OUTPUTS.find(o => o.id === id) || null; }
 
 function insightAssetSelect(field, items, labelFn, current) {
   return `<select class="insight-select" data-insight-select="${field}"><option value="" ${!current ? 'selected' : ''}>不选择（泛发现）</option>${items.map(it => `<option value="${esc(it.id)}" ${current === it.id ? 'selected' : ''}>${esc(labelFn(it))}</option>`).join('')}</select>`;
@@ -5619,7 +5684,7 @@ function confirmInsightArchitecture(id) {
   const cta = (($('#insightArchCta') || {}).value) || '到店 / 购买';
   const ending = (($('#insightArchEnding') || {}).value) || '产品 / CTA 收束';
   state.creation.productId = p.id; state.creation.accountId = a.id; state.creation.refSetId = ref ? ref.id : null; state.creation.humanId = null;
-  state.agentSkillId = r.skillId || state.agentSkillId || 'general';
+  state.agentSkillId = r.skillId || state.agentSkillId || 'general'; state.agentTemplateId = null; state.agentInsightOutputId = null;
   state.script = buildScriptSession(p, ref, a, r.title);
   state.script.title = r.title;
   state.script.insightSource = { id: r.id, title: r.title, source: r.source, market: r.market, platform: r.platform };
@@ -5646,15 +5711,34 @@ function renderAssetTabs(view) {
 }
 function refreshAssetTabs(view) { renderAssetTabs(view); }
 
+function inspirationTemplateCard(t) {
+  const selected = state.agentTemplateId === t.id;
+  return `<button class="template-card inspiration-template-card ${selected ? 'is-selected' : ''}" data-action="apply-template" data-template="${esc(t.id)}">
+    <span class="template-ic">${icon('layers')}</span><span class="template-kind">人工模板</span><b>${esc(t.name)}</b><p>${esc(t.desc)}</p><em>${esc(t.source)}</em>${selected ? `<span class="template-selected">${icon('check')} 当前选择</span>` : ''}
+  </button>`;
+}
+
+function inspirationOutputCard(o) {
+  const selected = state.agentInsightOutputId === o.id;
+  return `<button class="insight-output-card ${selected ? 'is-selected' : ''}" data-action="apply-insight-output" data-id="${esc(o.id)}">
+    <span class="insight-output-cover"><img src="${esc(assetUrl(o.cover))}" alt="" /><span class="insight-demo">洞察产出</span></span>
+    <span class="insight-output-copy"><span class="io-kind">${icon('sparkle')} 洞察产出</span><b>${esc(o.title)}</b><em>${esc(o.desc)}</em><small>${esc(o.source)}</small>${selected ? `<span class="io-selected">${icon('check')} 当前选择</span>` : ''}</span>
+  </button>`;
+}
+
 function renderInspiration() {
   const view = currentViewEl('inspiration'); if (!view) return;
   const official = SKILLS.map(s => styleSkillCard(s)).join('');
   const custom = CUSTOM_SKILLS.map(s => styleSkillCard(s)).join('');
+  const templates = CREATION_TEMPLATES.map(inspirationTemplateCard).join('');
+  const outputs = INSIGHT_OUTPUTS.map(inspirationOutputCard).join('');
   view.innerHTML = `<div class="inspiration-page">
-    <div class="page-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>oraimo</span><span>风格技能 × 爆款拆解</span><span class="dot"></span><span>与洞察分工：风格决定视觉，洞察决定故事 / 结构</span></div><h1 class="page-title">灵感广场</h1><p class="page-subtitle">选择可复用的风格技能、上传爆款视频拆解或从 Agent 对话创建技能；创意内容洞察已归到「洞察」工作台。</p></div><div class="actions"><button class="btn admin-only" data-action="open-skill-upload">${icon('upload')} 上传爆款视频</button><button class="btn" data-nav="insight">${icon('sparkle')} 去洞察工作台</button></div></div>
+    <div class="page-head"><div><div class="eyebrow"><span class="brand-pill"><span class="brand-dot"></span>oraimo</span><span>风格技能 × 爆款拆解 × 人工模板 × 洞察产出</span><span class="dot"></span><span>单选 · 不可同时使用</span></div><h1 class="page-title">灵感广场</h1><p class="page-subtitle">选择可复用的风格技能、上传爆款视频拆解或从 Agent 对话创建技能；下方另设「人工模板」与「洞察产出」。风格技能 / 我的技能 / 人工模板 / 洞察产出只能选一个，选择一项会自动清空另一类。</p></div><div class="actions"><button class="btn admin-only" data-action="open-skill-upload">${icon('upload')} 上传爆款视频</button><button class="btn" data-nav="insight">${icon('sparkle')} 去洞察工作台</button></div></div>
     <div class="inspiration-section"><div class="inspiration-section-head"><div><h3>官方风格技能</h3><p>官方预设风格，选一个后会回到创作首页作为当前风格。</p></div><span class="skill-count">${SKILLS.length} 个</span></div><div class="style-grid">${official}</div></div>
     <div class="inspiration-section"><div class="inspiration-section-head"><div><h3>我的技能</h3><p>从 Agent 对话或上传爆款视频保存，只保留在当前演示会话。</p></div><span class="skill-count">${CUSTOM_SKILLS.length} 个</span></div>${custom ? `<div class="style-grid">${custom}</div>` : `<div class="inspiration-empty">${icon('sparkle')} 还没有我的技能；去创作或脚本页保存一个。</div>`}</div>
-    <div class="inspiration-note">${icon('alert')} 演示：视频拆解为预置/模拟结果；技能需人工确认后使用，请确保上传视频有可用授权。</div>
+    <div class="inspiration-section inspiration-template-section"><div class="inspiration-section-head"><div><h3>人工模板</h3><p>完整生产结构，不是风格技能；选择后进入创作，风格技能自动取消。</p></div><span class="skill-count">${CREATION_TEMPLATES.length} 个</span></div><div class="inspiration-template-grid">${templates}</div></div>
+    <div class="inspiration-section inspiration-output-section"><div class="inspiration-section-head"><div><h3>洞察产出</h3><p>由洞察结果确认的脚本结构沉淀；选择后进入创作，风格技能 / 人工模板自动取消。</p></div><span class="skill-count">${INSIGHT_OUTPUTS.length} 个</span></div><div class="insight-output-grid">${outputs}</div></div>
+    <div class="inspiration-note">${icon('alert')} 演示：视频拆解为预置/模拟结果；技能、模板、洞察产出均需人工确认后使用。洞察产出为预置演示数据；请确保上传视频有可用授权。</div>
   </div>`;
   applyRole();
 }
@@ -5685,7 +5769,7 @@ document.addEventListener('click', e => {
   if (nav) {
     e.preventDefault();
     const v = nav.dataset.nav;
-    if (v === 'templates') { openTemplateEntry(); return; }
+    if (v === 'templates') { navTo('inspiration'); return; }
     closeModal();
     navTo(v);
     return;
@@ -5858,26 +5942,20 @@ function saveBrandEdit() {
   closeModal(); if (state.view === 'brand') renderBrand(); toast('品牌公共素材已保存（演示）');
 }
 
-/* ---------- Template entry (internal manual-template route) ---------- */
-function openTemplateEntry() {
-  openModal(`<div class="modal-head"><div><h2>${icon('layers')} 人工模板</h2><p>模板是 Glow 的另一条生产入口；洞察入口在「洞察」工作台。演示入口，完整字段/版本下一阶段接入。</p></div><button class="modal-close" data-close-modal="true">${icon('x')}</button></div>
-    <div class="modal-body"><div class="template-grid">
-      <button class="template-card" data-action="apply-template" data-template="product"><span class="template-ic">${icon('box')}</span><b>产品卖点 · 15 秒</b><p>产品主角 / 开放式耳挂 / 40h 续航 / IPX5 / 4 麦通话降噪。</p><em>OpenPods → oraimo 尼日利亚官方号</em></button>
-      <button class="template-card" data-action="apply-template" data-template="store"><span class="template-ic">${icon('account')}</span><b>门店引流 · 15 秒</b><p>本人开场 / 本地通勤痛点 / 门店优惠 CTA。</p><em>OpenPods → 官方号（演示；门店版另册）</em></button>
-      <button class="template-card" data-action="apply-template" data-template="story"><span class="template-ic">${icon('sparkle')}</span><b>夜行电台 · 连续剧情</b><p>固定角色 / 夜班电台世界观 / 产品软性融入。</p><em>Lagos After Hours → 夜行电台</em></button>
-    </div><div class="form-inline-note">${icon('alert')} 本演示只提供模板入口与 3 个示例，不接完整模板字段、版本或批量调度；门店定制版的模板另行规划。</div></div>
-    <div class="modal-foot"><button class="btn" data-close-modal="true">关闭</button></div>`, 'wide');
-}
+/* ---------- Inspiration selections: manual templates / insight outputs ---------- */
 function applyTemplate(id) {
-  const map = {
-    product: { prompt: '为 OpenPods 做 15 秒产品卖点视频，突出开放式耳挂、40h 续航、IPX5 和 4 麦通话降噪', productId: 'openpods', accountId: 'acc_ng', skillId: 'tvc' },
-    store: { prompt: '为尼日利亚门店做 15 秒到店引流视频，突出通勤场景和门店优惠', productId: 'openpods', accountId: 'acc_ng', skillId: 'talking' },
-    story: { prompt: '为 Lagos After Hours 做 EP13 连续剧情，固定角色 Ada，产品作为电台工作装备软性融入', productId: 'openpods', accountId: 'acc_lagos_story', skillId: 'drama' }
-  };
-  const t = map[id] || map.product;
+  const t = getCreationTemplate(id); if (!t) return;
+  state.agentTemplateId = t.id; state.agentInsightOutputId = null; state.agentSkillId = '';
   state.creation.productId = t.productId; state.creation.accountId = t.accountId; state.creation.humanId = null;
-  state.agentSkillId = t.skillId; state.agentPrompt = t.prompt; state.agentMode = 'batch';
-  closeModal(); navTo('create'); toast('已填入人工模板；确认资产后可生成脚本');
+  state.agentPrompt = t.prompt; state.agentMode = 'batch';
+  closeModal(); navTo('create'); toast('已选择人工模板；已取消风格技能 / 洞察产出');
+}
+function applyInsightOutput(id) {
+  const o = getInsightOutput(id); if (!o) return;
+  state.agentInsightOutputId = o.id; state.agentTemplateId = null; state.agentSkillId = '';
+  state.creation.productId = o.productId; state.creation.accountId = o.accountId; state.creation.humanId = null;
+  state.agentPrompt = o.prompt; state.agentMode = 'batch';
+  closeModal(); navTo('create'); toast('已选择洞察产出；已取消风格技能 / 人工模板');
 }
 
 /* ---------- Init ---------- */

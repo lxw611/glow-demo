@@ -6,4 +6,6 @@ Internal edition: default entry is the Insight workbench (left team ranking / ri
 
 The top switch also opens a preview of the separate Bangladesh store-guide edition; that edition is next stage and its store-info / task flow is not implemented in this build. The two projects share the underlying product/digital-human/brand assets, insight generation, script and video services, but plans, front ends, permissions and backlogs are separate.
 
+The Inspiration Plaza now separates official style skills, my skills, manual templates, and insight outputs. Style skills, manual templates, and insight outputs are mutually exclusive when chosen in the creation context.
+
 Open: https://lxw611.github.io/glow-demo/
