@@ -1596,6 +1596,16 @@ p { margin-bottom: 0; }
   .version-tab { font-size: 10px; padding: 4px 6px; }
   .inspiration-section .style-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* optional upload area in insight form */
+.insight-upload-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
+.insight-upload-btn { position: relative; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; border: 1px dashed #c8d6ea; background: #fbfdff; color: #536b8d; border-radius: 7px; padding: 5px 8px; font-size: 9.5px; font-weight: 650; overflow: hidden; }
+.insight-upload-btn:hover { border-color: #9db6e4; background: #f5f9ff; }
+.insight-upload-btn .icon { width: 13px; height: 13px; }
+.insight-upload-btn input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.insight-upload-hint { color: #9aa8b8; font-size: 9px; line-height: 1.4; }
+.insight-upload-files { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.insight-upload-files span { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #e0e9f5; background: #f5f8fd; color: #62748c; border-radius: 5px; padding: 3px 6px; font-size: 9px; }
+.insight-upload-files .icon { width: 11px; height: 11px; }
 
 </style>
 </head>
@@ -5233,7 +5243,7 @@ const INSIGHT_RESULTS = [
     source: 'TikTok · 尼日利亚 · 14 天前', status: '深析完成',
     tags: ['高潜可复刻', '产品软性融入', '来源可信', '30 天内'],
     cover: 'assets/products/openpods-6.jpeg', productId: 'openpods', accountId: 'acc_lagos_story',
-    platform: 'TikTok', market: '尼日利亚', goal: '找可复用结构', skillId: 'drama',
+    platform: 'TikTok', market: '尼日利亚', goal: '找近期爆款', skillId: 'drama',
     hook: '凌晨 1:13 的电台热线 / 主角是夜班电台主播 Ada', metrics: '2 个品牌引用 · 互动率 11.2%（演示）',
     beats: ['冷开场：凌晨电台热线', '角色接听电话，故事推进', '产品在真实工作节点出现', '结尾留下下集悬念']
   },
@@ -5253,7 +5263,7 @@ const INSIGHT_RESULTS = [
     source: 'YouTube Shorts · 巴西 · 30 天前', status: '深析完成',
     tags: ['竞品参考', '产品可插入', '结构化信息'],
     cover: 'assets/products/openpods-5.jpeg', productId: 'openpods', accountId: 'acc_br',
-    platform: 'YouTube Shorts', market: '巴西', goal: '找竞品参考', skillId: 'detail',
+    platform: 'YouTube Shorts', market: '巴西', goal: '找投放创意', skillId: 'detail',
     hook: '3 个维度，先给结论，再做对比', metrics: '评论讨论度高 · 竞品结构清晰（演示）',
     beats: ['先给结论 / 问题', '佩戴与舒适度对比', '续航 / 防水证据', '购买建议与 CTA']
   }
@@ -5262,7 +5272,7 @@ const INSIGHT_RESULTS = [
 const INSIGHT_RANKINGS = [
   {
     id: 'rank_story', title: 'EP13 · 夜班频率', meta: '故事线 · 2 个品牌引用 · 30 天内', tag: '可复用结构',
-    cover: 'assets/products/openpods-6.jpeg', resultId: 'ins_ng_story', productId: 'openpods', accountId: 'acc_lagos_story', goal: '找可复用结构', mine: true
+    cover: 'assets/products/openpods-6.jpeg', resultId: 'ins_ng_story', productId: 'openpods', accountId: 'acc_lagos_story', goal: '找近期爆款', mine: true
   },
   {
     id: 'rank_o2o', title: '门店导购 · 15 秒到店引流', meta: 'TikTok · 尼日利亚 · 本地优惠', tag: '可复用结构',
@@ -5270,12 +5280,12 @@ const INSIGHT_RANKINGS = [
   },
   {
     id: 'rank_review', title: '多维对比 · 开放式耳机评测', meta: 'YouTube Shorts · 巴西 · 竞品参考', tag: '竞品参考',
-    cover: 'assets/products/openpods-5.jpeg', resultId: 'ins_br_review', productId: 'openpods', accountId: 'acc_br', goal: '找竞品参考', mine: false
+    cover: 'assets/products/openpods-5.jpeg', resultId: 'ins_br_review', productId: 'openpods', accountId: 'acc_br', goal: '找投放创意', mine: false
   }
 ];
 
 const INSIGHT_OPTIONS = {
-  goals: ['找可复用结构', '找近期爆款', '找社会热点', '找竞品参考', '找投放创意', '门店引流', '商品种草'],
+  goals: ['找近期爆款', '找社会热点', '找投放创意', '门店引流', '商品种草'],
   markets: ['尼日利亚', '孟加拉', '沙特', '巴西', '全球'],
   platforms: ['TikTok', 'Instagram', 'Facebook', 'YouTube Shorts'],
   timeWindows: ['7 天', '30 天', '60 天', '自定义'],
@@ -5309,8 +5319,8 @@ const INSIGHT_CONTEXT_KEYS = ['audience', 'languages', 'insightTypes', 'duration
 
 function insightDefaultDraft() {
   return {
-    productId: 'openpods', accountId: 'acc_lagos_story',
-    goal: '找可复用结构', market: '尼日利亚', platforms: ['TikTok'], timeWindow: '30 天',
+    productId: '', accountId: '',
+    goal: '找近期爆款', market: '尼日利亚', platforms: ['TikTok'], timeWindow: '30 天',
     category: '开放式耳机', contentTypes: ['剧情短片', '探店'], resultCount: '10',
     audience: ['通勤', '夜班'], languages: ['English', 'Nigerian Pidgin'], offer: '', competitor: '',
     insightTypes: ['故事线', '社会热点'], multiBrand: '≥2 个品牌', durations: ['15–30 秒', '30–60 秒'],
@@ -5319,7 +5329,7 @@ function insightDefaultDraft() {
     metrics: ['播放', '互动率'], percentile: '前 20%', recency: '30 天', completeness: '允许缺失但降置信',
     depth: '自动（先快后深）', quality: ['可复用结构', '产品可插入'], exclusions: ['重复', '敏感'],
     rights: '仅内部分析', sources: ['自动'], runMode: '立即', speed: '标准', outputs: ['洞察卡', '脚本架构'],
-    project: '', reference: '', demand: '', aiSummary: '', aiQuestions: []
+    project: '', reference: '', uploads: [], demand: '', aiSummary: '', aiQuestions: []
   };
 }
 
@@ -5340,6 +5350,7 @@ function ensureInsightDraft() {
   if (!Array.isArray(d.outputs)) d.outputs = [];
   if (!Array.isArray(d.platforms)) d.platforms = [];
   if (!Array.isArray(d.contentTypes)) d.contentTypes = [];
+  if (!Array.isArray(d.uploads)) d.uploads = [];
   return d;
 }
 
@@ -5347,7 +5358,7 @@ function insightResult(id) { return INSIGHT_RESULTS.find(r => r.id === id) || IN
 function insightRanking(id) { return INSIGHT_RANKINGS.find(r => r.id === id) || null; }
 
 function insightAssetSelect(field, items, labelFn, current) {
-  return `<select class="insight-select" data-insight-select="${field}">${items.map(it => `<option value="${esc(it.id)}" ${current === it.id ? 'selected' : ''}>${esc(labelFn(it))}</option>`).join('')}</select>`;
+  return `<select class="insight-select" data-insight-select="${field}"><option value="" ${!current ? 'selected' : ''}>不选择（泛发现）</option>${items.map(it => `<option value="${esc(it.id)}" ${current === it.id ? 'selected' : ''}>${esc(labelFn(it))}</option>`).join('')}</select>`;
 }
 function insightSelect(field, values, current) {
   return `<select class="insight-select" data-insight-select="${field}">${values.map(v => `<option value="${esc(v)}" ${current === v ? 'selected' : ''}>${esc(v)}</option>`).join('')}</select>`;
@@ -5360,8 +5371,8 @@ function insightChips(field, values, current, single = false) {
 function renderInsight() {
   const view = currentViewEl('insight'); if (!view) return;
   const d = ensureInsightDraft();
-  const p = getProduct(d.productId) || PRODUCTS[0];
-  const a = getAccount(d.accountId) || ACCOUNTS[0];
+  const p = d.productId ? getProduct(d.productId) : null;
+  const a = d.accountId ? getAccount(d.accountId) : null;
   const tab = state.insightRankTab || 'team';
   const rankings = INSIGHT_RANKINGS.filter(r => tab === 'all' ? true : tab === 'mine' ? r.mine : true);
   const statusText = state.insightRunning ? '获取中 / 快筛中' : state.insightTaskStatus;
@@ -5390,9 +5401,9 @@ function renderInsight() {
     </button>`;
   }).join('') : `<div class="insight-empty">这个 Tab 下还没有榜单。</div>`;
   const readOnly = [
-    ['账号定位 / 内容模式', a.positioningTitle || getContentMode(a.contentMode).label],
-    ['产品真值', `${p.name} · ${(p.tags || []).slice(0, 4).join(' / ')}`],
-    ['品牌公共规则', 'oraimo · 禁用词 / 品牌风格 / 视觉基准自动带入'],
+    ['账号定位 / 内容模式', a ? (a.positioningTitle || getContentMode(a.contentMode).label) : '未选择账号（可不选，也可上传信息）'],
+    ['产品真值', p ? `${p.name} · ${(p.tags || []).slice(0, 4).join(' / ')}` : '未选择产品（可不选，也可上传信息）'],
+    ['品牌公共规则', `${BRAND_PUBLIC.name} · 禁用词 / 品牌风格 / 视觉基准自动带入`],
   ];
   view.innerHTML = `
     <div class="insight-page">
@@ -5416,10 +5427,12 @@ function renderInsight() {
         </aside>
         <main class="insight-main">
           <section class="insight-task-card">
-            <div class="insight-task-head"><div><h3>${icon('sparkle')} 新建洞察</h3><p>条件由「资产 + 选项 + 短需求」组成；先跑洞察，再走脚本架构确认。</p></div><span class="insight-task-status">${esc(statusText)}</span></div>
-            <div class="insight-core-head"><span>核心 8 项</span><small>资产 / 目标 / 市场 / 平台 / 时间 / 品类 / 形态 / 结果量</small></div>
+            <div class="insight-task-head"><div><h3>${icon('sparkle')} 新建洞察</h3><p>可选资产 + 选项 + 短需求（或上传信息）；不上传也能直接跑洞察。</p></div><span class="insight-task-status">${esc(statusText)}</span></div>
+            <div class="insight-core-head"><span>核心 8 项</span><small>资产（可选） / 目标 / 市场 / 平台 / 时间 / 品类 / 形态 / 结果量</small></div>
             <div class="insight-core-grid">
-              <div class="insight-field insight-field-wide"><label>引用资产</label><div class="insight-asset-selects"><span>产品</span>${insightAssetSelect('productId', PRODUCTS, x => `${x.name} · ${x.model}`, d.productId)}<span>账号</span>${insightAssetSelect('accountId', ACCOUNTS, x => `${x.nameZh} · ${getContentMode(x.contentMode).short}`, d.accountId)}</div></div>
+              <div class="insight-field insight-field-wide"><label>引用资产 <small>可选 · 支持不选 / 上传信息</small></label><div class="insight-asset-selects"><span>产品</span>${insightAssetSelect('productId', PRODUCTS, x => `${x.name} · ${x.model}`, d.productId)}<span>账号</span>${insightAssetSelect('accountId', ACCOUNTS, x => `${x.nameZh} · ${getContentMode(x.contentMode).short}`, d.accountId)}</div>
+                <div class="insight-upload-row"><label class="insight-upload-btn" title="选填；Demo 只记录文件名">${icon('upload')} 上传信息（选填）<input type="file" data-insight-upload multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg,.webp,.mp4" /></label><span class="insight-upload-hint">产品资料 / 账号截图 / 参考资料；也可以不选、不上传。</span></div>
+                ${(d.uploads || []).length ? `<div class="insight-upload-files">${d.uploads.map(name => `<span>${icon('link')} ${esc(name)}</span>`).join('')}</div>` : ''}</div>
               <div class="insight-field"><label>研究目标</label>${insightSelect('goal', INSIGHT_OPTIONS.goals, d.goal)}</div>
               <div class="insight-field"><label>目标市场</label>${insightSelect('market', INSIGHT_OPTIONS.markets, d.market)}</div>
               <div class="insight-field insight-field-wide"><label>平台 <small>可多选</small></label>${insightChips('platforms', INSIGHT_OPTIONS.platforms, d.platforms)}</div>
@@ -5523,10 +5536,12 @@ function insightAiFill() {
   else if (has(/60\s*天|两个月/)) d.timeWindow = '60 天';
   else if (has(/30\s*天|近三十|最近一个月/)) d.timeWindow = '30 天';
   if (has(/门店|到店|导购|优惠/)) { d.goal = '门店引流'; add('contentTypes', ['引流', '探店']); add('audiences', ['通勤']); }
-  if (has(/竞品|对比/)) { d.goal = '找竞品参考'; add('contentTypes', ['多维对比评测']); add('insightTypes', ['竞品策略']); }
-  if (has(/可复用|结构|复刻/)) { d.goal = '找可复用结构'; add('insightTypes', ['故事线']); }
+  if (has(/竞品|对比/)) { d.goal = '找投放创意'; add('contentTypes', ['多维对比评测']); add('insightTypes', ['竞品策略']); }
+  if (has(/可复用|结构|复刻/)) { d.goal = '找近期爆款'; add('insightTypes', ['故事线']); }
   if (has(/热点|趋势|social|事件/)) { d.goal = '找社会热点'; add('insightTypes', ['社会热点']); }
   if (has(/爆款|热门/)) { d.goal = '找近期爆款'; add('insightTypes', ['视频']); }
+  if (has(/种草/)) { d.goal = '商品种草'; add('contentTypes', ['口播', '测评']); }
+  if (has(/广告|投放|top\s*ads/)) { if (!d.goal) d.goal = '找投放创意'; }
   if (has(/剧情|故事|微剧|夜班/)) { add('contentTypes', ['剧情短片']); add('insightTypes', ['故事线']); }
   if (has(/多品牌|多个品牌|跨品牌|2\s*个品牌/)) d.multiBrand = '≥2 个品牌';
   if (has(/3\s*个品牌|三个品牌/)) d.multiBrand = '≥3 个品牌';
@@ -5539,7 +5554,7 @@ function insightAiFill() {
   if (d.goal === '门店引流' && !d.offer) d.aiQuestions.push('门店 / 优惠 / CTA 是什么？');
   if (!d.competitor && /竞品|对比/.test(text)) d.aiQuestions.push('要对标哪个竞品品牌？');
   if (!d.platforms.length) d.aiQuestions.push('平台需要限定吗？');
-  if (d.goal === '找可复用结构' || d.goal === '找社会热点') d.aiQuestions.push('脚本架构里产品是主角还是软性融入？');
+  if (d.goal === '找近期爆款' || d.goal === '找社会热点') d.aiQuestions.push('脚本架构里产品是主角还是软性融入？');
   d.aiSummary = `${d.goal} · ${d.market} · ${d.platforms.join(' / ') || '平台待定'} · ${d.timeWindow} · ${d.multiBrand}${/广告|投放|top\s*ads/.test(text) ? ' · 广告参考' : ' · 自然内容'}`;
   state.insightTaskStatus = '待条件确认';
   renderInsight();
@@ -5549,7 +5564,6 @@ function insightAiFill() {
 function startInsightRun() {
   if (state.insightRunning) return;
   const d = ensureInsightDraft();
-  if (!d.productId || !d.accountId) return toast('先选择产品与账号上下文');
   if (!d.platforms.length) return toast('请至少选择一个平台');
   state.insightRunning = true; state.insightTaskStatus = '获取中';
   renderInsight();
@@ -5725,6 +5739,14 @@ document.addEventListener('click', e => {
 });
 
 document.addEventListener('change', e => {
+  const fileInput = e.target.closest('[data-insight-upload]');
+  if (fileInput) {
+    const d = ensureInsightDraft();
+    d.uploads = Array.from(fileInput.files || []).map(f => f.name);
+    if (state.view === 'insight') renderInsight();
+    toast(d.uploads.length ? `已记录 ${d.uploads.length} 个上传文件（演示不解析）` : '已清除上传');
+    return;
+  }
   const sel = e.target.closest('[data-insight-select]');
   if (!sel) return;
   const d = ensureInsightDraft(); const field = sel.dataset.insightSelect;
